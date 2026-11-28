@@ -19,6 +19,7 @@ export function constructMetadata({
   canonical,
   keywords,
   article,
+  languages,
 }: {
   title?: string;
   description?: string;
@@ -27,6 +28,11 @@ export function constructMetadata({
   noIndex?: boolean;
   canonical?: string;
   keywords?: string[];
+  /**
+   * hreflang map for translated pages, e.g. { es: "/es/slug", "x-default": "/es/slug" }.
+   * Optional: callers that omit it produce byte-identical metadata to before.
+   */
+  languages?: Record<string, string>;
   article?: {
     publishedTime?: string;
     modifiedTime?: string;
@@ -67,7 +73,12 @@ export function constructMetadata({
   return {
     title,
     description,
-    ...(canonical && { alternates: { canonical } }),
+    ...((canonical || languages) && {
+      alternates: {
+        ...(canonical ? { canonical } : {}),
+        ...(languages ? { languages } : {}),
+      },
+    }),
     keywords: keywords ?? [
       "Wappkit",
       "software tools",

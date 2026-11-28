@@ -18,6 +18,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   renameSync,
   rmSync,
   writeFileSync,
@@ -119,6 +120,40 @@ function copyPagesFunctions() {
   console.log("[export] _worker.js + _routes.json copied");
 }
 
+// 静态导出只有一个根布局，<html lang> 是构建期写死的 "en"。
+// 西语页在 out/es/ 下，构建后只改这些文件的 lang，其余页面一个字节不动。
+function collectHtml(dir, acc = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) collectHtml(full, acc);
+    else if (entry.name.endsWith(".html")) acc.push(full);
+  }
+  return acc;
+}
+
+function fixSpanishLang() {
+  const esDir = join(outDir, "es");
+  if (!existsSync(esDir)) {
+    console.log("[export] no out/es/, lang rewrite skipped");
+    return;
+  }
+  const files = collectHtml(esDir);
+  let changed = 0;
+  for (const file of files) {
+    const html = readFileSync(file, "utf8");
+    const next = html.replace('<html lang="en"', '<html lang="es"');
+    if (next !== html) {
+      writeFileSync(file, next, "utf8");
+      changed++;
+    }
+  }
+  console.log(`[export] lang=es on ${changed}/${files.length} file(s) under out/es/`);
+  if (files.length > 0 && changed === 0) {
+    // 属性顺序变了就会走到这里。宁可让构建显形，也不上线一个 lang="en" 的西语页。
+    console.error("[export] warning: no <html lang=\"en\"> found in out/es/; check root layout");
+  }
+}
+
 moveOut();
 let failed = false;
 try {
@@ -147,4 +182,5 @@ if (!existsSync(outDir)) {
 writeRedirects();
 writeHeaders();
 copyPagesFunctions();
+fixSpanishLang();
 console.log("[export] done: out/ ready for Cloudflare Pages");

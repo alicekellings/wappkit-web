@@ -3,7 +3,9 @@ import { allDocs, allPosts } from "contentlayer/generated";
 
 import { BLOG_CATEGORIES } from "@/config/blog";
 import { siteConfig } from "@/config/site";
+import { CARNET_COPY } from "@/lib/carnet-copy";
 import { IMAGE_SPECS } from "@/lib/image-specs";
+import { PHOTO_SPECS } from "@/lib/photo-specs";
 import { tools } from "@/lib/tools";
 
 const baseUrl = siteConfig.url;
@@ -166,6 +168,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  // 西语线（/es/）：证件照工具与两篇配套说明。hreflang 由页面自身的 metadata 输出，
+  // 这里只负责让这三个 URL 被发现；lastmod 用规格核对日，不是每次构建日。
+  const esVerified = PHOTO_SPECS[0]?.source.consulted ?? "2026-11-27";
+  const carnetRoutes: MetadataRoute.Sitemap = CARNET_COPY.map((page) => ({
+    url: toAbsoluteUrl(`/es/${page.slug}`),
+    lastModified: new Date(esVerified),
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   const blogCategoryRoutes: MetadataRoute.Sitemap = BLOG_CATEGORIES.map((category) => ({
     url: toAbsoluteUrl(`/blog/category/${category.slug}`),
     lastModified: now,
@@ -194,6 +206,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...freeToolRoutes,
+    ...carnetRoutes,
     ...toolRoutes,
     ...blogCategoryRoutes,
     ...blogPostRoutes,
