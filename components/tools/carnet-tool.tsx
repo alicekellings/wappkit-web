@@ -14,6 +14,7 @@ import {
   type BackgroundVerdict,
   type ResolutionVerdict,
 } from "@/lib/photo-audit";
+import { trackEvent } from "@/lib/analytics";
 import type { PhotoSpec } from "@/lib/photo-specs";
 
 /** Width of the crop viewport in CSS pixels. Height follows the spec ratio. */
@@ -62,6 +63,8 @@ export function CarnetTool({ spec }: { spec: PhotoSpec }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  /** Last image already reported to analytics; the report recomputes on every pan. */
+  const reportedRef = useRef<HTMLImageElement | null>(null);
 
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [minScale, setMinScale] = useState(1);
@@ -79,23 +82,6 @@ export function CarnetTool({ spec }: { spec: PhotoSpec }) {
   const exportH = mmToPx(spec.heightMm, spec.dpi);
 
   /* ---------------- image loading ---------------- */
-
-  const adopt = useCallback(
-    (source: string) => {
-      const next = new Image();
-      next.onload = () => {
-        setImg(next);
-        setError("");
-        const fit = Math.max(FRAME_WIDTH / next.naturalWidth, frameH / next.naturalHeight);
-        setMinScale(fit);
-        setScale(fit);
-        setOffset({ x: 0, y: 0 });
-      };
-      next.onerror = () => setError("No se pudo leer la imagen. Prueba con un JPEG o un PNG.");
-      next.src = source;
-    },
-    [frameH],
-  );
 
   const loadFromFile = useCallback(
     (file: File | null | undefined) => {
@@ -312,6 +298,20 @@ export function CarnetTool({ spec }: { spec: PhotoSpec }) {
         bytes: blob.size,
         headPct: Math.round((guides.chin - guides.top) * 100),
       });
+
+      // One event per uploaded image. The report recomputes on every pan and zoom,
+      // so without this guard a single photo would log dozens of rows and the
+      // distribution of outcomes would be meaningless.
+      if (reportedRef.current !== img) {
+        reportedRef.current = img;
+        trackEvent("carnet_audit_completed", {
+          slot: spec.id,
+          bg: background ? background.color : "unknown",
+          uniform: background ? background.uniformity : "unknown",
+          tinted: background && background.tinted ? "1" : "0",
+          dpi_band: classifyResolution(dpi),
+        });
+      }
     }, 220);
 
     return () => {
@@ -329,6 +329,12 @@ export function CarnetTool({ spec }: { spec: PhotoSpec }) {
     try {
       const blob = await toJpeg(photo.canvas, spec.dpi, 0.92);
       saveBlob(blob, `foto-carnet-${spec.widthMm}x${spec.heightMm}mm-${spec.dpi}dpi.jpg`);
+      // An export is the strongest free-tool signal: the reader took the file to a printer.
+      trackEvent("carnet_export_completed", {
+        slot: spec.id,
+        kind: "photo",
+        dpi: String(spec.dpi),
+      });
     } finally {
       setBusy(false);
     }
@@ -360,6 +366,11 @@ export function CarnetTool({ spec }: { spec: PhotoSpec }) {
       }
       const blob = await toJpeg(sheet, spec.dpi, 0.92);
       saveBlob(blob, `hoja-10x15-${g.cols * g.rows}-fotos-${spec.dpi}dpi.jpg`);
+      trackEvent("carnet_export_completed", {
+        slot: spec.id,
+        kind: "sheet",
+        dpi: String(spec.dpi),
+      });
     } finally {
       setBusy(false);
     }
