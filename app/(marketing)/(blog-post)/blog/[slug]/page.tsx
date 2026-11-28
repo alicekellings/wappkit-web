@@ -24,6 +24,7 @@ import { BlogProductPromo } from "@/components/content/blog-product-promo";
 import { BlogInstallBar } from "@/components/content/blog-install-bar";
 import { FaqBlock } from "@/components/content/faq-block";
 import { FaqSchema } from "@/components/content/faq-schema";
+import { SubscribeForm } from "@/components/forms/subscribe-form";
 import { parseFaqFromBody } from "@/lib/mdx-faq";
 import { getPromotedTool } from "@/lib/tools";
 import { getFaq } from "@/lib/faq";
@@ -299,6 +300,28 @@ export default async function PostPage({
           </MarketingCard>
         </section>
       )}
+
+      {/*
+        Placed last on purpose: a reader who reaches this point has finished the
+        article, which is the only moment they have a reason to want the next
+        one. This is the site's one durable asset - a search visitor who leaves
+        is gone for good, a subscriber can be reached again.
+      */}
+      <section className="mt-6">
+        <MarketingCard tone="soft" className="p-6 md:p-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            Stay in the loop
+          </p>
+          <h2 className="mt-3 font-heading text-2xl text-foreground">
+            New Reddit research tools, when they ship
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+            Occasional notes on new Wappkit tools and the research workflows
+            behind them. No account, and you can leave whenever you like.
+          </p>
+          <SubscribeForm source="blog_post" className="mt-4 max-w-md" />
+        </MarketingCard>
+      </section>
     </MarketingPageShell>
   );
 }
