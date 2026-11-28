@@ -19,6 +19,7 @@ import { serializeError } from "@/lib/error-utils";
  */
 
 const LIST_ID = 7; // "Wappkit Updates"
+const CONFIRMATION_TEMPLATE_ID = 6; // "Wappkit — Subscribe confirmation"
 
 const subscribeSchema = z.object({
   email: z.string().trim().email().max(254),
@@ -59,13 +60,17 @@ async function overDailyLimit(ip: string) {
   return count > 5;
 }
 
-async function addToBrevo(email: string, source: string) {
+async function sendConfirmation(email: string, source: string) {
   const apiKey = getTrimmedEnv("BREVO_API_KEY");
   if (!apiKey) {
     throw new Error("BREVO_API_KEY is not configured");
   }
 
-  const res = await fetch("https://api.brevo.com/v3/contacts", {
+  // Double opt-in: Brevo sends the confirmation mail and only adds the address
+  // to the list after the recipient clicks the link. An address that is typed
+  // in by someone else therefore never gets subscribed, which also protects the
+  // sending domain's reputation.
+  const res = await fetch("https://api.brevo.com/v3/contacts/doubleOptinConfirmation", {
     method: "POST",
     headers: {
       "api-key": apiKey,
@@ -74,21 +79,28 @@ async function addToBrevo(email: string, source: string) {
     },
     body: JSON.stringify({
       email,
-      listIds: [LIST_ID],
-      updateEnabled: true,
+      templateId: CONFIRMATION_TEMPLATE_ID,
+      redirectionUrl: "https://www.wappkit.com/subscribe/confirmed",
+      includeListIds: [LIST_ID],
       attributes: { SOURCE: source },
     }),
     cache: "no-store",
   });
 
-  // 201 = created. 204 = already existed and was updated. Both are success from
-  // the visitor's point of view, and we must not reveal which one happened.
+  // 201 = confirmation mail queued. Brevo answers 400 with
+  // "Contacts already in list" when the address is already a confirmed member;
+  // from the visitor's point of view that is still success, and saying anything
+  // else would leak whether an address is on the list.
   if (res.status === 201 || res.status === 204) {
     return;
   }
 
   const detail = await res.text();
-  throw new Error(`Brevo rejected the contact (${res.status}): ${detail.slice(0, 200)}`);
+  if (/already in list|already exists/i.test(detail)) {
+    return;
+  }
+
+  throw new Error(`Brevo rejected the confirmation (${res.status}): ${detail.slice(0, 200)}`);
 }
 
 export async function POST(request: NextRequest) {
@@ -122,7 +134,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    await addToBrevo(normalizeEmail(email), (source ?? "site").slice(0, 64));
+    await sendConfirmation(normalizeEmail(email), (source ?? "site").slice(0, 64));
 
     return NextResponse.json({ ok: true });
   } catch (error) {

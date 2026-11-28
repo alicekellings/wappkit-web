@@ -48,7 +48,7 @@ export function SubscribeForm({
 
       if (res.ok && data.ok) {
         setState("ok");
-        setMessage("You're on the list.");
+        setMessage("Check your inbox.");
         setEmail("");
       } else {
         setState("error");
@@ -63,8 +63,9 @@ export function SubscribeForm({
   if (state === "ok") {
     return (
       <p className={cn("text-sm leading-6 text-muted-foreground", className)}>
-        {message} We only write when there is something worth reading, and every
-        email has an unsubscribe link.
+        {message} We sent a confirmation link &mdash; click it and you are
+        subscribed. If it does not arrive in a few minutes, check your spam
+        folder.
       </p>
     );
   }
