@@ -23,8 +23,10 @@ const LIST_ID = 7; // "Wappkit Updates"
 const subscribeSchema = z.object({
   email: z.string().trim().email().max(254),
   source: z.string().trim().max(64).optional(),
-  // Honeypot. Real users never see or fill this.
-  company: z.string().max(0).optional(),
+  // Honeypot. Real users never see it, but browser autofill does sometimes
+  // target fields named "company" - so this must NOT reject on length here.
+  // A filled value is handled silently in the handler below instead.
+  company: z.string().optional(),
 });
 
 function normalizeEmail(value: string) {
