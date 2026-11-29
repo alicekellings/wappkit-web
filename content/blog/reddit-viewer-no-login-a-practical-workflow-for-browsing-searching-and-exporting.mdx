@@ -72,7 +72,7 @@ No workflow is universal. This one has specific failure modes worth knowing abou
 
 **Rate limits and access restrictions.** Reddit's public API has been progressively restricted since 2023. No-login access to the web interface is generally unaffected for normal browsing, but tools making rapid repeated requests can run into throttling. The free tier of Reddit Toolbox allows 20 scrapes per day - enough for focused research sessions, but not for high-frequency automated pulls.
 
-**Deleted and removed content.** Once a post is removed by a moderator or deleted by the author, it is gone from the live API. No-login viewers cannot surface it. If tracking deleted content matters for your use case, you need an archive-focused tool like PeekVault or Ghostddit, which pull from cached snapshots rather than the live API.
+**Deleted and removed content.** Once a post is removed by a moderator or deleted by the author, it is gone from the live API. No-login viewers cannot surface it. If tracking deleted content matters for your use case, you need an archive-focused tool like PeekVault or Ghostddit, which pull from cached snapshots rather than the live API. We checked which of these services still return data in 2026 in [our guide to viewing deleted and removed Reddit posts](/blog/how-to-view-deleted-reddit-posts-2026).
 
 **Comment thread analysis.** This workflow is entirely post-level. Reddit Toolbox does not read or export comment data. If the actual insight you need lives in comment threads rather than post titles and scores, this workflow only gets you to the door. You would need to follow individual post links and read comments manually, or use a different tool category.
 

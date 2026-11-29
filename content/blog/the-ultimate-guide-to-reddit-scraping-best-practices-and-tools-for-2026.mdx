@@ -68,7 +68,7 @@ If you're scraping thousands of posts, you'll hit the limit unless you add delay
 
 Noisy data is another problem. Reddit posts include bot comments, deleted content, and spam that pollutes your dataset.
 
-Filter out posts with low scores, comments from known bot accounts, and threads marked as spam or removed by moderators. Check the author field for [deleted] or [removed] and exclude those rows. If you're scraping comments, filter by comment depth to avoid nested replies that don't add value.
+Filter out posts with low scores, comments from known bot accounts, and threads marked as spam or removed by moderators. Check the author field for [deleted] or [removed] and exclude those rows. If you need the removed content itself rather than a clean dataset, [this guide covers the methods that still work](/blog/how-to-view-deleted-reddit-posts-2026). If you're scraping comments, filter by comment depth to avoid nested replies that don't add value.
 
 Pagination is a hidden failure point. Reddit's pagination uses after tokens that expire or change unpredictably. If your scraper loses the token mid-run, it can't resume from where it stopped.
 

@@ -64,7 +64,7 @@ The rate limit problem hits fast if you're doing this manually at scale. Free ti
 
 The noise problem is subtler. High-volume subreddits produce a lot of posts that look relevant but aren't. A post with 2,000 upvotes about a tool you're researching might be a one-off meme, not a signal about user sentiment. Sorting by score alone is a trap - combine it with post age and comment volume to get a more honest read on what's actually resonating.
 
-The deleted content problem is worth understanding clearly. Some tools like Redveal and Rosint claim to surface deleted posts by pulling from cached sources like Pushshift or Wayback Machine snapshots. This works inconsistently. If a post was indexed before deletion, you might recover it; if it was removed quickly, you won't. Don't build a workflow that depends on deleted post recovery as a reliable data source.
+The deleted content problem is worth understanding clearly. Some tools like Redveal and Rosint claim to surface deleted posts by pulling from cached sources like Pushshift or Wayback Machine snapshots. This works inconsistently. If a post was indexed before deletion, you might recover it; if it was removed quickly, you won't. Don't build a workflow that depends on deleted post recovery as a reliable data source. For the methods that still work, see [how to view deleted or removed Reddit posts](/blog/how-to-view-deleted-reddit-posts-2026).
 
 Finally, some communities require account age or karma thresholds to view content, or they're simply set to private. A subreddit viewer won't get you into those spaces, so if your target community is behind a wall, you need a different approach.
 
