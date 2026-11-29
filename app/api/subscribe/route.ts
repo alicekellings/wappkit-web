@@ -3,36 +3,32 @@ import { z } from "zod";
 
 import { getTrimmedEnv } from "@/lib/env-utils";
 import { serializeError } from "@/lib/error-utils";
+import { sendConfirmationEmail } from "@/lib/newsletter-email";
+import { createNewsletterToken, newsletterLink } from "@/lib/newsletter-token";
 
 /**
- * Newsletter signup.
+ * Newsletter signup, step 1: send a confirmation link.
  *
- * Sends the address to Brevo and adds it to the "Wappkit Updates" list. This is
- * the only durable asset the site builds: a search visitor who leaves is gone,
- * a subscriber can be reached again.
+ * The address is NOT added to any list here. It enters "Wappkit Updates" only
+ * when the confirmation link is opened (see /api/subscribe/confirm), which
+ * means an address typed in by someone else never gets subscribed and the
+ * sending domain only mails people who asked for it.
  *
  * Two anti-abuse measures, both deliberately quiet:
- * - a honeypot field (`company`) that humans never fill; if it is present the
- *   call returns success without touching Brevo, so bots get no signal
- * - a per-IP daily cap stored in Upstash, so a script cannot add thousands of
- *   junk addresses and burn the free-tier sending quota
+ * - a honeypot field ("company") that humans never fill; if present the call
+ *   returns success without sending anything, so bots learn nothing
+ * - a per-IP daily cap in Upstash so a script cannot burn the sending quota
  */
 
-const LIST_ID = 7; // "Wappkit Updates"
-const CONFIRMATION_TEMPLATE_ID = 6; // "Wappkit — Subscribe confirmation"
+const DAILY_CAP = 5;
 
 const subscribeSchema = z.object({
   email: z.string().trim().email().max(254),
   source: z.string().trim().max(64).optional(),
-  // Honeypot. Real users never see it, but browser autofill does sometimes
-  // target fields named "company" - so this must NOT reject on length here.
-  // A filled value is handled silently in the handler below instead.
+  // Browser autofill sometimes targets fields named "company", so this must not
+  // reject on length here; a filled value is handled silently below.
   company: z.string().optional(),
 });
-
-function normalizeEmail(value: string) {
-  return value.trim().toLowerCase();
-}
 
 async function upstash(command: string[]) {
   const url = getTrimmedEnv("UPSTASH_REDIS_REST_URL");
@@ -49,58 +45,15 @@ async function upstash(command: string[]) {
   return data.result;
 }
 
-/** Returns true when this IP has already used up its daily allowance. */
+/** True when this IP has used up its daily allowance. Fails open on error. */
 async function overDailyLimit(ip: string) {
   const key = `wappkit:subscribe:${ip}`;
   const count = await upstash(["INCR", key]);
-  if (typeof count !== "number") return false; // fail open: never block a real signup
+  if (typeof count !== "number") return false;
   if (count === 1) {
     await upstash(["EXPIRE", key, "86400"]);
   }
-  return count > 5;
-}
-
-async function sendConfirmation(email: string, source: string) {
-  const apiKey = getTrimmedEnv("BREVO_API_KEY");
-  if (!apiKey) {
-    throw new Error("BREVO_API_KEY is not configured");
-  }
-
-  // Double opt-in: Brevo sends the confirmation mail and only adds the address
-  // to the list after the recipient clicks the link. An address that is typed
-  // in by someone else therefore never gets subscribed, which also protects the
-  // sending domain's reputation.
-  const res = await fetch("https://api.brevo.com/v3/contacts/doubleOptinConfirmation", {
-    method: "POST",
-    headers: {
-      "api-key": apiKey,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      email,
-      templateId: CONFIRMATION_TEMPLATE_ID,
-      redirectionUrl: "https://www.wappkit.com/subscribe/confirmed",
-      includeListIds: [LIST_ID],
-      attributes: { SOURCE: source },
-    }),
-    cache: "no-store",
-  });
-
-  // 201 = confirmation mail queued. Brevo answers 400 with
-  // "Contacts already in list" when the address is already a confirmed member;
-  // from the visitor's point of view that is still success, and saying anything
-  // else would leak whether an address is on the list.
-  if (res.status === 201 || res.status === 204) {
-    return;
-  }
-
-  const detail = await res.text();
-  if (/already in list|already exists/i.test(detail)) {
-    return;
-  }
-
-  throw new Error(`Brevo rejected the confirmation (${res.status}): ${detail.slice(0, 200)}`);
+  return count > DAILY_CAP;
 }
 
 export async function POST(request: NextRequest) {
@@ -115,9 +68,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { email, source, company } = parsed.data;
+    const { email, company } = parsed.data;
 
-    // Honeypot hit: pretend it worked, do nothing.
+    // Honeypot hit: pretend it worked, send nothing.
     if (company) {
       return NextResponse.json({ ok: true });
     }
@@ -134,7 +87,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    await sendConfirmation(normalizeEmail(email), (source ?? "site").slice(0, 64));
+    const normalized = email.trim().toLowerCase();
+    const token = createNewsletterToken(normalized, "confirm");
+    const confirmUrl = newsletterLink("/subscribe/confirmed", token);
+
+    await sendConfirmationEmail(normalized, confirmUrl);
 
     return NextResponse.json({ ok: true });
   } catch (error) {
