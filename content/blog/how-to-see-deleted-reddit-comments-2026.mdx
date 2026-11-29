@@ -1,0 +1,135 @@
+---
+title: "How to See Deleted Reddit Comments in 2026"
+description: "Four ways to read comments that were removed or deleted on Reddit, tested in November 2026, including the archive API that still answers and the three tools that no longer do."
+date: "2026-11-29"
+published: true
+image: "/images/blog/how-to-see-deleted-reddit-comments-2026-cover.jpg"
+authors: ["wappkit-research"]
+categories: ["guides"]
+---
+
+A deleted comment leaves a very specific hole. The thread still loads, the replies are still there, and one branch in the middle says "[removed]" or "[deleted]" with nothing under it. The conversation around that hole usually still makes sense, which is exactly why people go looking for what was said.
+
+Comments are a harder recovery problem than posts, for a structural reason. A post is one object with one URL. A comment lives inside a tree that Reddit assembles per request, and a removed comment is simply dropped from that response. There is no separate page to cache and no stable URL to paste into an archive. Whatever you recover comes from a third party that copied the thread before the removal happened.
+
+Below is what I tested in November 2026, in the order I would actually try it.
+
+## Why the placeholder is not proof of deletion
+
+Two different events produce the same visible result, and they have different recovery odds.
+
+A moderator removal hides the comment from the public listing and marks it removed. The text typically still exists inside Reddit, and an archive that copied the thread earlier can still show it. This is the recoverable case, and most of the tools below are built for it.
+
+An author deletion removes the content itself. Reddit stops serving it, and no amount of retrying brings it back from Reddit's own systems. Recovery depends entirely on someone else having saved a copy.
+
+There is a third case that fools people: the comment is fine, but the parent comment was removed and Reddit collapses the whole branch. Expanding the thread on the live site shows nothing because the removal happened higher up, not on the comment you are trying to read.
+
+## Method 1: reveddit, the fastest check
+
+reveddit takes a thread URL and re-renders the page with removed material filled back in from its archive. Load it, paste the URL, and look at the same branch that showed the placeholder.
+
+It answered normally on a plain page load during testing. It needs no account and no setup.
+
+What it does not do: it is built around moderator removals, so an author-deleted comment is not what it promises. Its coverage depends on whether the archive pass saw the thread before the removal, which for a comment removed within minutes is often not the case. Small subreddits are covered worse than large ones, and brand new threads worse than week old ones.
+
+The practical value is speed. If a comment disappeared and you want to know whether it was moderated or self-deleted, this takes about fifteen seconds and usually tells you which problem you have.
+
+## Method 2: the Arctic Shift API for a specific thread
+
+Once you know a thread is worth the effort, the useful move is asking an archive directly rather than reading a rendered page.
+
+Arctic Shift serves archived Reddit records in the shape Pushshift used to use:
+
+```
+https://arctic-shift.photon-reddit.com/api/comments/search?link_id=<base36_id>&limit=100
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskReddit&limit=2
+```
+
+Both endpoints returned complete objects during testing, with author, body, score and timestamps, and no key or waiting period. The comment endpoint is the one that matters here, because it returns the branch as it existed when the archive copied it, which is where removed comments still live.
+
+The base36 id is the part of the thread URL after `/comments/`, for example `1b0m9zq` in `reddit.com/r/AskReddit/comments/1b0m9zq/...`.
+
+An empty `{"data":[]}` is a real answer, not an error. It means the archive has nothing for that id, usually because the thread was never captured or was too new when you asked. Repeating the request does not change it.
+
+Two limits worth knowing before you write a loop. There is no bulk export, so you page with `limit` plus `before` or `after` timestamps. And the archive is a copy, so a comment deleted before any capture pass is simply not there.
+
+## Method 3: a Wayback capture of the thread
+
+The Internet Archive stores rendered Reddit pages. A capture taken before the removal keeps the comment tree exactly as it looked, including the text of comments that are gone now.
+
+Look up the exact thread URL, not the subreddit. If a capture exists, this is the only method that gives you the conversation in context rather than a list of comment objects.
+
+It is also the least predictable. Popular threads in large subreddits get captured, small ones mostly do not, and there is no way to request a capture for a page that is already gone. Treat it as a coin flip and check it last.
+
+## Method 4: read the replies, not the comment
+
+A surprising share of "deleted" comments can be reconstructed from the people who answered them. Reply chains routinely quote the parent, restate the argument, or address the exact claim that was made.
+
+Sort the thread by newest or by controversial to change which branches Reddit loads, then expand every reply under the placeholder. On mobile this often requires switching to the desktop site, because the app collapses deep branches by default.
+
+This is not recovery, it is inference, and it fails when the removed comment was short. It costs nothing, which is why it belongs in the list anyway.
+
+## What no longer works
+
+Three recommendations still appear in most articles on this topic, and all three are dead.
+
+**removeddit.com** now redirects to a domain parking page that serves advertising. The tool that popularised this whole category is gone, and its name is still in nearly every tool list.
+
+**unddit.com** was the successor people moved to after removeddit. When I requested it during testing, the connection failed outright. No response, no redirect.
+
+**pushshift** has not served public queries since 2023. Guides that still show its endpoint were written before that and never updated.
+
+**pullpush** is a special case. It still loads in a browser, but a scripted request now returns a fixed refusal on the first call:
+
+```
+{"error":"Rate limit exceeded. This website does not provide free scraping resources for agents."}
+```
+
+That is not a throttle you can wait out. Treat pullpush as a page a person can open, not as an API.
+
+## Comparing the options
+
+| Method | Moderator removals | Author deletions | Works without a key | Effort |
+|---|---|---|---|---|
+| reveddit | Yes | Generally no | Yes | Paste a URL |
+| Arctic Shift API | Yes, if archived | Sometimes, if archived | Yes | One request per thread |
+| Wayback capture | Yes, if captured | Yes, if captured | Yes | One lookup, often empty |
+| Reading replies | Partly | Partly | Yes | Manual, slow |
+| removeddit | No | No | Not applicable | Dead |
+| unddit | No | No | Not applicable | Dead |
+| pullpush | Browser only | Browser only | No | Refuses scripts |
+
+## A check that takes a minute
+
+Run these in order and stop at the first one that answers.
+
+1. Open the thread and confirm the placeholder is on the comment you care about, not on a parent. A collapsed parent hides a whole branch that may be intact.
+2. Paste the thread URL into reveddit. Fifteen seconds, and it separates moderator removals from author deletions.
+3. Pull the base36 id from the URL and query Arctic Shift for that `link_id`. This is the step that gives you actual text rather than a rendered page.
+4. Check the Internet Archive on the exact thread URL if the API returned an empty array.
+5. Read the replies under the placeholder. If three people quote the comment, you have most of it.
+
+If all five come back empty, the comment was never copied before it disappeared. Nothing reconstructs it afterwards, whatever a tool page claims.
+
+## What a viewer does and does not do
+
+A Reddit viewer renders what Reddit still serves. It will not bring back a removed comment, and any product that says otherwise is describing a cache it does not have. What a viewer is genuinely good at is the surrounding work: reading a full thread without an account, and exporting a comment tree for research so you have your own copy before anything gets removed. That is what [Reddit Reader](/reddit-viewer) does.
+
+If your job is auditing a subreddit rather than recovering one comment, the [Reddit toolbox](/tools/reddit-toolbox) covers the browsing side, and [the post version of this guide](/blog/how-to-view-deleted-reddit-posts-2026) covers whole submissions rather than comments.
+
+## FAQ
+
+**Can I see a comment the author deleted?**
+Rarely. The author deleting a comment removes it from Reddit's own data, so only a copy taken before the deletion can show it. The Internet Archive and Arctic Shift are the two places to check, and both depend on whether a capture happened in time.
+
+**Why does a removed comment still show replies?**
+Because removal hides the comment, not the conversation. Reddit drops the removed body from the response but keeps the branch, which is why the replies stay visible under a placeholder.
+
+**Does reveddit show every removed comment?**
+No. It shows what its archive captured. A comment removed within minutes of posting, or in a small subreddit with light coverage, is often missing.
+
+**Is there a free API for deleted Reddit comments?**
+Arctic Shift answers without a key. pullpush still loads in a browser but returns a fixed refusal to scripted requests, so it is not usable as an API.
+
+**Can I bulk check a whole subreddit?**
+Partially. Arctic Shift accepts a `subreddit` parameter with `before` and `after` timestamps, so you can page through a window of comments. There is no single bulk export, and the archive only has what it captured.

@@ -25,10 +25,12 @@ If you are not sure which happened, check the author line. A missing username wi
 | Method | Shows moderator removals | Shows author deletions | Reliability | Effort |
 |---|---|---|---|---|
 | reveddit | Yes | Generally no | Good for recent removals in busy subreddits | Low, paste a URL |
-| pullpush API | Yes | Sometimes, if archived | Uneven, will rate limit you | Medium, needs a script for volume |
+| pullpush API | Yes | Sometimes, if archived | Refuses scripted calls as of 2026 | Medium, needs a script for volume |
+| Arctic Shift API | Yes | Sometimes, if archived | Answers scripted calls, no key needed | Medium, paged with timestamps |
 | Wayback Machine | Yes | Sometimes | Depends on whether a capture exists | Low, one URL at a time |
 | Username tools (rosint) | Partly | Partly | Varies by account | Low |
 | unddit | No | No | Dead as of 2026 | None |
+| removeddit | No | No | Redirects to a parking page | None |
 | Google cache | No | No | Retired in 2024 | None |
 
 The table is the short version. The sections below explain where each one breaks.
@@ -43,7 +45,7 @@ The practical use is checking whether a thread you are researching was quietly m
 
 ## Method 2: the pullpush API for bulk lookups
 
-pullpush.io is the surviving Pushshift-style archive. You query it directly:
+pullpush.io was the surviving Pushshift-style archive. It still serves a browser session, but scripted access is refused now, which is what the next method covers. You query it directly:
 
 ```
 https://api.pullpush.io/reddit/search/submission/?ids=<base36_id>
@@ -55,7 +57,28 @@ The catch is rate limiting, and it is aggressive. A single test query during thi
 
 Second catch: coverage is uneven by date and by subreddit. A post from a large subreddit last week is likely present. A post from a small subreddit two hours ago may not be, because the archive pass has not reached it.
 
-## Method 3: the Wayback Machine
+## Method 3: Arctic Shift when pullpush refuses
+
+pullpush no longer treats a 429 as a throttle. It answers scripted traffic with a fixed refusal, and the body is worth seeing once:
+
+```
+{"error":"Rate limit exceeded. This website does not provide free scraping resources for agents. Please contact the administrator on Discord if you're interested in a paid scraping service."}
+```
+
+That is the service saying it does not serve automated queries for free any more. A person clicking through the site still works. A script firing requests gets that sentence back, on the first call, without a partial result to fall back on.
+
+Arctic Shift is the archive that still answers. Same Pushshift-shaped records, different host:
+
+```
+https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=AskReddit&limit=2
+https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AskReddit&limit=2
+```
+
+Both returned full objects during testing, with author, body or title, and timestamps, and no key or wait. For comments specifically this is now the more useful archive, because comment deletion is where the gap between what a thread shows and what was actually said is widest.
+
+Two things it does not do. There is no bulk export, so you page through with `limit` and `before` or `after` timestamps. And the archive is still a copy, so a comment that disappeared before any capture pass is not there either.
+
+## Method 4: the Wayback Machine
 
 The Internet Archive captures some Reddit thread pages, and a capture taken before deletion keeps the full text including comments. Look up the exact thread URL.
 
@@ -63,9 +86,11 @@ This is the only method that preserves the rendered page, comments and all, rath
 
 ## What stopped working, and why it still shows up in guides
 
-Two recommendations that appear in most articles on this topic are dead in 2026.
+Three recommendations that appear in most articles on this topic are dead in 2026.
 
 **unddit.com** was the popular successor to removeddit, and a lot of content still points to it. When I requested it during this write-up, the connection failed outright. No response, no redirect, nothing to fall back on.
+
+**removeddit.com** no longer resolves to the site it used to be. It redirects to a domain parking page that serves advertising. The tool itself is gone, though its name is still in most tool lists.
 
 **Google's cache link** is also gone. Google retired the "Cached" option in 2024, so the old advice to search the URL and click the cached copy no longer applies to any site.
 
@@ -91,7 +116,7 @@ Most recovery attempts fail because the post was never archived, not because the
 
 1. Open the thread and read the placeholder. A body marked "[removed]" usually points to a moderator action, which is the recoverable case. A body marked "[deleted]" usually points to the author deleting it, which is the case that rarely comes back. Some subreddits render both the same way, so treat this as a hint rather than proof.
 2. If it looks like a removal, paste the thread URL into reveddit. This is the fastest path and takes a few seconds.
-3. If you need the raw record, pull the thread's base36 ID from its URL and query pullpush with it. One request, one retry on 429, then move on.
+3. If you need the raw record, pull the thread's base36 ID from its URL and query Arctic Shift with it. One request usually answers. Reach for pullpush only if Arctic Shift returns nothing, and expect the refusal body rather than a result.
 4. If both come back empty, try the Wayback Machine on the exact thread URL. This is the last real chance, and it only works when someone captured the page.
 5. When all four return nothing, the content was not captured before it disappeared. No tool can reconstruct it after the fact, and anything that claims to is guessing.
 
@@ -100,13 +125,13 @@ That sequence matters because the alternatives are ordered by cost. Steps one an
 ## FAQ
 
 **Can I see a post that the author deleted?**
-Usually no. Once the author deletes it, Reddit stops serving the content, and only a third-party snapshot taken before deletion can show it. The Wayback Machine and pullpush are the two places to check, and both depend on whether a copy was captured in time.
+Usually no. Once the author deletes it, Reddit stops serving the content, and only a third-party snapshot taken before deletion can show it. The Wayback Machine and Arctic Shift are the two places to check, and both depend on whether a copy was captured in time.
 
 **Why does reveddit show nothing for a thread I know was moderated?**
 Most likely the removal happened before any archive pass saw the post, or the removal was an author deletion rather than a moderator action. reveddit works from captured data, so a thread that was removed fast leaves nothing to show.
 
 **Is there a free API for archived Reddit posts?**
-pullpush.io is the accessible one, and it requires no key. Expect HTTP 429 under any real load and build retries into whatever you write against it.
+Arctic Shift is the one that answers without a key. pullpush still exists, but a scripted request now comes back with a fixed message saying it does not provide free scraping, so treat it as a browser tool rather than an API.
 
 **Does a Reddit viewer let me see removed comments?**
-No. A viewer shows what the Reddit API returns, and removed comments are not in that response. For removed comments, reveddit or an archived page capture is the path, with the same coverage caveats.
+No. A viewer shows what the Reddit API returns, and removed comments are not in that response. Comments are a different recovery problem, covered in [the comment version of this guide](/blog/how-to-see-deleted-reddit-comments-2026).
