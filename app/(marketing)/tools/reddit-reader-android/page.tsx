@@ -223,7 +223,7 @@ export default function RedditReaderAndroidPage() {
           title="Three steps, about a minute"
           description="The app is distributed as a direct APK. Android will ask you to allow installs from the browser or file manager you use; that is expected for any app outside the Play Store."
         />
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-3 lg:grid-cols-4">
           {installSteps.map((step, index) => (
             <MarketingCard key={step.title} className="p-7">
               <span className="inline-flex size-9 items-center justify-center rounded-full bg-orange-500 font-heading text-lg text-white">
@@ -234,6 +234,72 @@ export default function RedditReaderAndroidPage() {
               </h3>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 {step.description}
+              </p>
+            </MarketingCard>
+          ))}
+
+          {/*
+            Reading this page on a computer and want the app on your phone?
+            Typing the URL by hand is the step people skip, so give them a scan
+            target that lands on this same page (with the install steps) rather
+            than jumping straight into a download warning.
+          */}
+          <MarketingCard className="flex flex-col items-center justify-center p-7 text-center">
+            <Image
+              src="/images/reddit-reader-android/qr.png"
+              alt="QR code that opens the Reddit Reader Android page on a phone"
+              width={492}
+              height={492}
+              className="size-32 rounded-lg"
+              data-umami-event="apk_qr_shown"
+            />
+            <h3 className="mt-4 font-heading text-lg text-foreground">
+              Reading this on a computer?
+            </h3>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              Point your phone camera here to continue on the phone.
+            </p>
+          </MarketingCard>
+        </div>
+      </section>
+
+      {/*
+        Side-loading fails in a handful of predictable ways, and every failure
+        looks like "the app is broken" to the reader. Naming the messages they
+        will actually see is what turns a dead end into a completed install.
+      */}
+      <section className="mt-14">
+        <MarketingSectionIntro
+          eyebrow="If the install does not go through"
+          title="Four messages and what each one means"
+          description="These are the warnings Android shows for any app installed outside the Play Store. None of them indicate a problem with this file specifically."
+        />
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {[
+            {
+              symptom:
+                '"For your security, your phone is not allowed to install unknown apps"',
+              fix: "Open the prompt and allow installs for the browser or file manager you downloaded with. Android asks once per app, so a second download from a different browser asks again.",
+            },
+            {
+              symptom: 'Play Protect says the app is unsafe',
+              fix: 'Play Protect flags every app it did not distribute. Choose "Install anyway". The APK is signed, and its SHA-256 is published at the bottom of this page so you can verify the file you got.',
+            },
+            {
+              symptom: '"App not installed"',
+              fix: "Usually an earlier copy built with a different signing key is still on the phone. Uninstall the old Reddit Reader first, then install this one.",
+            },
+            {
+              symptom: "The download finishes but the file will not open",
+              fix: "Check the file ends in .apk and is about 105 KB. A dropped connection leaves a truncated file that Android refuses; download it again.",
+            },
+          ].map((item) => (
+            <MarketingCard key={item.symptom} className="p-6">
+              <h3 className="font-heading text-base leading-6 text-foreground">
+                {item.symptom}
+              </h3>
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                {item.fix}
               </p>
             </MarketingCard>
           ))}
