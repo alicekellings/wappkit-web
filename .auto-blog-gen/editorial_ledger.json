@@ -98,6 +98,13 @@
       "type": "tutorial",
       "template": "step_sequence",
       "date": "2026-11-28"
+    },
+    {
+      "slug": "reddit-toolbox-3-network-and-cookie-errors-explained",
+      "title": "Reddit Toolbox: 3 Network and Cookie Errors Explained",
+      "type": "troubleshooting",
+      "template": "diagnostic_tree",
+      "date": "2026-11-29"
     }
   ]
 }

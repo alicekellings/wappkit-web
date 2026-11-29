@@ -1503,7 +1503,16 @@
       "type": "tutorial",
       "date": "2026-11-28",
       "status": "published"
+    },
+    {
+      "id": "I-0168",
+      "intent": "cookie error explain network reddit toolbox",
+      "title": "Reddit Toolbox: 3 Network and Cookie Errors Explained",
+      "slug": "reddit-toolbox-3-network-and-cookie-errors-explained",
+      "type": "troubleshooting",
+      "date": "2026-11-29",
+      "status": "published"
     }
   ],
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
 }

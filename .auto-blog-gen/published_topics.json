@@ -220,7 +220,8 @@
     "ecom_image:topic:ebay listing image 12mb size limit",
     "reddit_toolbox:intent:worked example building an obsidian research vault from reddit threads",
     "ecom_image:topic:shopify product image 5000px maximum dimension",
-    "ecom_image:topic:tiktok shop product image 600px minimum"
+    "ecom_image:topic:tiktok shop product image 600px minimum",
+    "reddit_toolbox:intent:reddit toolbox cannot reach reddit network cookie and ratelimit causes"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -449,7 +450,8 @@
     "how-to-fix-ebay-listing-images-over-12mb-without-losing-quality",
     "from-20-threads-to-an-obsidian-vault-a-reddit-export-walkthrough",
     "shopify-product-image-size-why-5000px-is-rarely-the-right-choice",
-    "tiktok-shop-600px-image-minimum-why-it-fails"
+    "tiktok-shop-600px-image-minimum-why-it-fails",
+    "reddit-toolbox-3-network-and-cookie-errors-explained"
   ],
   "events": [
     {
@@ -2078,6 +2080,22 @@
       "source_type": "topic",
       "slug": "tiktok-shop-600px-image-minimum-why-it-fails",
       "title": "TikTok Shop 600px Image Minimum: Why It Fails"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit reader shows a challenge page instead of a thread",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'reddit reader shows a challenge page instead of a thread' overlaps existing posts: How to Export a Reddit Thread to Markdown (3 Ways) (0.57); AI-Powered Reddit Research: Practical Strategies for Audience Analysis, Pain Point Discovery, and Growth in 2026 (0.43); Reddit Reader Free Tier: What 3 Markdown Exports Cover (0.43)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit toolbox cannot reach reddit network cookie and ratelimit causes",
+      "source_type": "intent",
+      "slug": "reddit-toolbox-3-network-and-cookie-errors-explained",
+      "title": "Reddit Toolbox: 3 Network and Cookie Errors Explained"
     }
   ],
   "skipped_topics": [
@@ -2085,6 +2103,7 @@
     "reddit_toolbox:topic:saving reddit posts to csv for excel analysis",
     "reddit_toolbox:topic:reddit search operators you can use logged out",
     "ecom_image:keyword:listing image requirements",
-    "reddit_toolbox:intent:reddit comments markdown export fidelity"
+    "reddit_toolbox:intent:reddit comments markdown export fidelity",
+    "reddit_toolbox:intent:reddit reader shows a challenge page instead of a thread"
   ]
 }
