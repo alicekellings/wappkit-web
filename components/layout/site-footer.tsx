@@ -4,6 +4,7 @@ import Link from "next/link";
 import { footerLinks, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ModeToggle } from "@/components/layout/mode-toggle";
+import { SubscribeForm } from "@/components/forms/subscribe-form";
 import { Icons } from "@/components/shared/icons";
 
 export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
@@ -46,20 +47,26 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             </a>
             .
           </p>
+          <div className="mt-6">
+            <p className="text-sm font-medium text-foreground">
+              Get new tools by email
+            </p>
+            <SubscribeForm source="footer" className="mt-3" />
+          </div>
         </div>
       </div>
 
       <div className="border-t py-4">
         <div className="container flex max-w-6xl items-center justify-between">
           <p className="text-left text-sm text-muted-foreground">
-            Built for GitHub and{" "}
+            Served from{" "}
             <Link
-              href="https://vercel.com"
+              href="https://www.cloudflare.com"
               target="_blank"
               rel="noreferrer"
               className="font-medium underline underline-offset-4"
             >
-              Vercel
+              Cloudflare
             </Link>
             . Source available on{" "}
             <Link
