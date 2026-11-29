@@ -1,0 +1,112 @@
+---
+title: "How to View Deleted or Removed Reddit Posts in 2026"
+description: "Deleted and removed posts are two different problems. Here is what still recovers each one in 2026, including the tools that died and the API that keeps rate limiting you."
+date: "2026-11-29"
+published: true
+image: "/images/blog/how-to-view-deleted-reddit-posts-2026-cover.jpg"
+authors: ["wappkit-research"]
+categories: ["guides"]
+---
+
+A Reddit post disappears in two ways, and the difference decides whether you can still read it. When the author deletes their own post, Reddit removes it from the API within minutes and the content is gone from Reddit's own systems. When a moderator removes a post, the text usually stays in Reddit's database and only the listing is hidden, which means a third party that copied it earlier can still show it to you.
+
+That distinction is the whole game. Most guides blur the two together and then recommend tools that no longer exist. Below is what I actually tested in November 2026, what responded, what did not, and how to work around the parts that fail.
+
+## Deleted by the author vs removed by a moderator
+
+Both look identical to a visitor. The thread loads, the body says "[removed]" or "[deleted]", and the comments are missing. Behind that identical surface:
+
+- **Author deletion** wipes the record. Reddit's API stops returning it, and there is no official recovery path.
+- **Moderator removal** hides the post from feeds and search, but the underlying text often survives in Reddit's data and in any archive that copied it before removal.
+- **Account deletion** is a third case. The posts sometimes remain with an "[deleted]" username attached, so the text is still readable even though the profile is gone.
+
+If you are not sure which happened, check the author line. A missing username with body text still present usually means author deletion. A username that still exists next to a removed body usually means a moderator action.
+
+| Method | Shows moderator removals | Shows author deletions | Reliability | Effort |
+|---|---|---|---|---|
+| reveddit | Yes | Generally no | Good for recent removals in busy subreddits | Low, paste a URL |
+| pullpush API | Yes | Sometimes, if archived | Uneven, will rate limit you | Medium, needs a script for volume |
+| Wayback Machine | Yes | Sometimes | Depends on whether a capture exists | Low, one URL at a time |
+| Username tools (rosint) | Partly | Partly | Varies by account | Low |
+| unddit | No | No | Dead as of 2026 | None |
+| Google cache | No | No | Retired in 2024 | None |
+
+The table is the short version. The sections below explain where each one breaks.
+
+## Method 1: reveddit for moderator removals
+
+reveddit is the most direct option for the removed case. It takes a thread URL or a username and shows content that was removed after it was posted. As of this writing it responded normally on a plain page load.
+
+Two limits matter. It focuses on removals rather than author deletions, so a self-deleted post will generally not appear. And it can only show what it captured, so a post removed quickly, before any archive pass, may be missing.
+
+The practical use is checking whether a thread you are researching was quietly moderated. That happens often in product and review subreddits, and it changes how much weight you should give the visible replies.
+
+## Method 2: the pullpush API for bulk lookups
+
+pullpush.io is the surviving Pushshift-style archive. You query it directly:
+
+```
+https://api.pullpush.io/reddit/search/submission/?ids=<base36_id>
+```
+
+It returns the archived body, score, and timestamps for posts it captured. This is the only method here that scales, which makes it the right choice if you need to check hundreds of threads rather than one.
+
+The catch is rate limiting, and it is aggressive. A single test query during this write-up came back with HTTP 429, not a result. If you script against it, treat 429 as normal rather than exceptional: back off, retry after a pause, and do not fire parallel requests. A loop with a short delay between calls will finish; a burst will not.
+
+Second catch: coverage is uneven by date and by subreddit. A post from a large subreddit last week is likely present. A post from a small subreddit two hours ago may not be, because the archive pass has not reached it.
+
+## Method 3: the Wayback Machine
+
+The Internet Archive captures some Reddit thread pages, and a capture taken before deletion keeps the full text including comments. Look up the exact thread URL.
+
+This is the only method that preserves the rendered page, comments and all, rather than just the submission body. It is also the most random one. Popular threads in large subreddits get captured. Threads in smaller communities usually do not, and there is no way to request a capture for a page that is already gone.
+
+## What stopped working, and why it still shows up in guides
+
+Two recommendations that appear in most articles on this topic are dead in 2026.
+
+**unddit.com** was the popular successor to removeddit, and a lot of content still points to it. When I requested it during this write-up, the connection failed outright. No response, no redirect, nothing to fall back on.
+
+**Google's cache link** is also gone. Google retired the "Cached" option in 2024, so the old advice to search the URL and click the cached copy no longer applies to any site.
+
+If a guide recommends either one without a date on it, the rest of that guide is probably stale too. That is worth remembering before you follow its tool list.
+
+## Checking a username instead of a thread
+
+Some deleted content is easier to reach through the account than through the thread. Tools built around a username, such as rosint.dev, surface posts and comments attributed to that account, including some that no longer appear on the live profile. It responded normally during testing.
+
+Coverage varies by account and by how active the account was, so treat it as a lead rather than a record. If a username shows up in a thread that has since been cleaned out, that is the direction to search.
+
+## What a viewer can and cannot do
+
+Worth stating plainly, because this is where most tool pages overpromise: a Reddit viewer does not resurrect deleted content. It renders what Reddit still serves. That is genuinely useful for reading threads without an account, searching a subreddit, or exporting a comment tree for research, and it is what [Reddit Reader](/reddit-viewer) does.
+
+If your actual goal is auditing a subreddit rather than recovering one post, pairing a viewer with the archive lookups above covers more ground than either alone. The [Reddit toolbox](/tools/reddit-toolbox) is the place to start if you want the browsing side handled without logging in.
+
+The honest summary for recovery specifically: moderator removals are often recoverable, author deletions usually are not, and the archive that does the recovering is rate limited and incomplete by design.
+
+## A 60 second check before you spend an hour on it
+
+Most recovery attempts fail because the post was never archived, not because the tool was wrong. Run these steps in order and stop as soon as one of them answers.
+
+1. Open the thread and read the placeholder. A body marked "[removed]" usually points to a moderator action, which is the recoverable case. A body marked "[deleted]" usually points to the author deleting it, which is the case that rarely comes back. Some subreddits render both the same way, so treat this as a hint rather than proof.
+2. If it looks like a removal, paste the thread URL into reveddit. This is the fastest path and takes a few seconds.
+3. If you need the raw record, pull the thread's base36 ID from its URL and query pullpush with it. One request, one retry on 429, then move on.
+4. If both come back empty, try the Wayback Machine on the exact thread URL. This is the last real chance, and it only works when someone captured the page.
+5. When all four return nothing, the content was not captured before it disappeared. No tool can reconstruct it after the fact, and anything that claims to is guessing.
+
+That sequence matters because the alternatives are ordered by cost. Steps one and two cost nothing. Step three needs a request. Step four is a coin flip. Doing them in reverse wastes the most time on the least likely outcome.
+
+## FAQ
+
+**Can I see a post that the author deleted?**
+Usually no. Once the author deletes it, Reddit stops serving the content, and only a third-party snapshot taken before deletion can show it. The Wayback Machine and pullpush are the two places to check, and both depend on whether a copy was captured in time.
+
+**Why does reveddit show nothing for a thread I know was moderated?**
+Most likely the removal happened before any archive pass saw the post, or the removal was an author deletion rather than a moderator action. reveddit works from captured data, so a thread that was removed fast leaves nothing to show.
+
+**Is there a free API for archived Reddit posts?**
+pullpush.io is the accessible one, and it requires no key. Expect HTTP 429 under any real load and build retries into whatever you write against it.
+
+**Does a Reddit viewer let me see removed comments?**
+No. A viewer shows what the Reddit API returns, and removed comments are not in that response. For removed comments, reveddit or an archived page capture is the path, with the same coverage caveats.
