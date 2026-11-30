@@ -221,7 +221,8 @@
     "reddit_toolbox:intent:worked example building an obsidian research vault from reddit threads",
     "ecom_image:topic:shopify product image 5000px maximum dimension",
     "ecom_image:topic:tiktok shop product image 600px minimum",
-    "reddit_toolbox:intent:reddit toolbox cannot reach reddit network cookie and ratelimit causes"
+    "reddit_toolbox:intent:reddit toolbox cannot reach reddit network cookie and ratelimit causes",
+    "ecom_image:topic:amazon image 10000px maximum resolution"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -451,7 +452,8 @@
     "from-20-threads-to-an-obsidian-vault-a-reddit-export-walkthrough",
     "shopify-product-image-size-why-5000px-is-rarely-the-right-choice",
     "tiktok-shop-600px-image-minimum-why-it-fails",
-    "reddit-toolbox-3-network-and-cookie-errors-explained"
+    "reddit-toolbox-3-network-and-cookie-errors-explained",
+    "10000px-amazon-image-compression-workflow"
   ],
   "events": [
     {
@@ -2096,6 +2098,49 @@
       "source_type": "intent",
       "slug": "reddit-toolbox-3-network-and-cookie-errors-explained",
       "title": "Reddit Toolbox: 3 Network and Cookie Errors Explained"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "amazon product photo pure white 255 background",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'amazon product photo pure white 255 background' overlaps existing posts: Fixing Amazon's 2000px Main Image Requirement (0.57); 2200px Square: Walmart Image Workflow (0.43); How to Fix eBay Listing Images Over 12MB Without Losing Quality (0.29)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "tiktok shop 10mb image limit versus 5mb video limit",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.50 >= 0.50, shared=3): 'TikTok Shop 600px Image Minimum: Why It Fails' [tiktok-shop-600px-image-minimum-why-it-fails]. Candidate: 'tiktok shop 10mb image limit versus 5mb video limit'"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "walmart product image size",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'walmart product image size' overlaps existing posts: Compress 2200px Walmart Images Under 5MB (0.75); 2200px Square: Walmart Image Workflow (0.50); Shopify Product Image Size: Why 5000px Is Rarely the Right Choice (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "walmart image requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'walmart image requirements' overlaps existing posts: 2200px Square: Walmart Image Workflow (1.00); Compress 2200px Walmart Images Under 5MB (0.67); Fixing Amazon's 2000px Main Image Requirement (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "amazon image 10000px maximum resolution",
+      "source_type": "topic",
+      "slug": "10000px-amazon-image-compression-workflow",
+      "title": "10000px Amazon Image Compression Workflow"
     }
   ],
   "skipped_topics": [
@@ -2104,6 +2149,10 @@
     "reddit_toolbox:topic:reddit search operators you can use logged out",
     "ecom_image:keyword:listing image requirements",
     "reddit_toolbox:intent:reddit comments markdown export fidelity",
-    "reddit_toolbox:intent:reddit reader shows a challenge page instead of a thread"
+    "reddit_toolbox:intent:reddit reader shows a challenge page instead of a thread",
+    "ecom_image:topic:amazon product photo pure white 255 background",
+    "ecom_image:topic:tiktok shop 10mb image limit versus 5mb video limit",
+    "ecom_image:keyword:walmart product image size",
+    "ecom_image:keyword:walmart image requirements"
   ]
 }

@@ -105,6 +105,13 @@
       "type": "troubleshooting",
       "template": "diagnostic_tree",
       "date": "2026-11-29"
+    },
+    {
+      "slug": "10000px-amazon-image-compression-workflow",
+      "title": "10000px Amazon Image Compression Workflow",
+      "type": "teardown",
+      "template": "measurement_report",
+      "date": "2026-11-30"
     }
   ]
 }
