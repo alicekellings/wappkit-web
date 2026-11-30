@@ -16,44 +16,52 @@ const sections = [
   {
     title: "Which sites the extension can see",
     body: [
-      "The extension has no access to any website when you install it. It declares no content scripts and no default host permissions for web pages.",
-      "A site becomes available to the extension only when you switch it on in the popup. At that moment the browser asks you to allow that one site, and the refresh script is registered for that origin only. Turning the site off, or removing it from the options page, releases the permission again.",
+      "The extension can read the active tab's address when you open its popup. It does not install a refresh script on all websites. It has a fixed host permission for its own licence service at license.wappkit.com.",
+      "When you first turn on refresh for a site, your browser asks you to grant access to that site. The refresh script is then registered for that origin. Off stops scheduled refreshes and keeps the saved rule and permission. Remove in Manage sites deletes the rule and asks the browser to revoke the optional permission. You can also review site access in your browser's extension settings.",
     ],
   },
   {
     title: "What the refresh script does",
     body: [
       "On an enabled site the script runs a timer and calls location.reload() when the interval is reached. That is its whole job.",
-      "If you turn on conditional refresh, the script also fetches the same page address from your browser and compares a fingerprint of the response with the previous one. The comparison happens on your device; the fetched copy never leaves it.",
+      "If you turn on conditional refresh, the script starts a request at the page's own address using any same-origin session credentials managed by your browser, then compares a fingerprint of the returned HTML on your device. It keeps that fingerprint in local storage for the site. The extension does not upload the HTML or fingerprint for analytics or licence checks.",
       "The script stores your scroll position for the current tab in the browser's session storage so it can return you to the same place after a reload.",
     ],
   },
   {
     title: "What is stored on your device",
     body: [
-      "Your per-site rules are kept in browser extension storage: which sites are on, the interval for each one, and the conditional, timing and scroll options you picked.",
-      "Clearing the extension's storage or uninstalling the extension removes all of it.",
+      "The extension stores per-site rules in the current browser profile. Successful Pro activation saves the licence key, verification time and any Creem activation ID locally. The Chromium edition also saves whether you enabled licence checks; Firefox manages that permission in the browser. Version 1.0.0 may have saved a random installation ID.",
+      "Clearing extension storage or uninstalling removes the data saved in extension storage, not your purchase or activation records. Clear a site's browser data separately to remove any stored response fingerprint. Scroll state is kept in the tab's session storage.",
     ],
   },
   {
-    title: "License activation",
+    title: "Pro checkout and licence checks",
     body: [
-      "If you buy Pro and activate a license, the extension sends the license key, a random device identifier generated on first use, and the fixed device name \"Auto Refresh extension\" to https://www.wappkit.com/api/license/validate. Wappkit uses that request to confirm the key is valid and to bind it to this browser profile.",
-      "The request does not include the addresses of the sites you enabled and does not include page content. Wappkit's web server may log standard request data such as IP address and timestamp for security and rate limiting.",
+      "Buy now opens the checkout hosted by Creem. You enter your details on Creem's page, not in the extension. Wappkit receives order information for fulfilment, support and recordkeeping, not your payment card details.",
+      "In version 1.0.1, when you allow Pro licence checks, the extension sends your licence key and, if available for that key, its existing Creem activation ID to https://license.wappkit.com/. Wappkit uses Creem to activate or verify the key. On first activation the service assigns a random activation label; the extension does not send a device ID in 1.0.1. The extension may recheck a saved key when you open the popup and its last verification is near expiry or expired. These requests do not include the sites you enabled or their content. The service may process standard connection data such as IP address and request time.",
+      "You can stop future licence checks in Manage sites. A cached verification remains usable until it expires. Stopping checks does not cancel your purchase. You can enable checks again to restore Pro.",
+    ],
+  },
+  {
+    title: "Earlier release (1.0.0)",
+    body: [
+      "Version 1.0.0 sends the product name identifier and the type of interaction when you open the Pro offer or select Buy now. The events go to https://license.wappkit.com/track and are counted to measure interest in the paid version. They do not include your licence key, site addresses or page content. Version 1.0.1 no longer sends these events.",
+      "Version 1.0.0 also included a random installation ID with licence checks. It was generated by the extension, not read from your hardware. Its licence checks ran after activating a key without the separate on/off controls added in 1.0.1. To stop all extension transmission in 1.0.0, disable or uninstall the extension.",
     ],
   },
   {
     title: "What the extension does not do",
     body: [
-      "It does not collect analytics, does not show advertising, does not sell data, and does not send page content anywhere.",
-      "It does not click, type, submit forms, or interact with page content. It reloads the page and restores your scroll position.",
+      "It does not show ads, sell personal data, or send the content of the pages you refresh to Wappkit or Creem.",
+      "It does not click, type or fill in forms. It reloads the page and can restore your scroll position; it does not save unsent form entries.",
       "It does not bypass logins or access content you are not already able to view.",
     ],
   },
   {
     title: "Contact",
     body: [
-      "Questions about this policy can go to support@wappkit.com.",
+      "Contact support@wappkit.com for questions about this policy, to access information associated with your purchase, or to request correction or deletion. You do not need to email your licence key or payment card details.",
     ],
   },
 ];
@@ -64,7 +72,7 @@ export default function AutoRefreshPrivacyPage() {
       <MarketingHero
         eyebrow="Privacy policy"
         title="Auto Refresh privacy policy"
-        description="A short, plain-language description of what the Auto Refresh extension can see, stores, and sends. Last updated November 23, 2026."
+        description="What the Auto Refresh extension accesses, stores and sends. Covers versions 1.0.0 and 1.0.1. Last revised November 28, 2026."
       />
 
       <div className="mt-8 grid gap-4">
@@ -86,7 +94,20 @@ export default function AutoRefreshPrivacyPage() {
       </div>
 
       <p className="mt-8 text-sm text-muted-foreground">
-        See also the Reddit Reader policy at{" "}
+        The Wappkit website measures visits with Umami, separately from the
+        extension. See the{" "}
+        <Link href="/privacy" className="text-orange-700 underline underline-offset-4">
+          Wappkit website privacy policy
+        </Link>
+        {" "}and the{" "}
+        <a href="https://www.creem.io/privacy" className="text-orange-700 underline underline-offset-4">
+          Creem privacy notice
+        </a>
+        {" "}for details on visits to those sites and purchases on Creem.
+      </p>
+
+      <p className="mt-4 text-sm text-muted-foreground">
+        The Reddit Reader extension has its own policy at{" "}
         <Link
           href="/privacy/reddit-reader"
           className="text-orange-700 underline underline-offset-4"
