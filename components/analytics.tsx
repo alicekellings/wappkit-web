@@ -4,9 +4,9 @@ import Script from "next/script";
 
 const umamiWebsiteId =
   process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ??
-  "0faee38f-350a-479a-b5a3-e442914b17c5";
+  "8ccad5df-5dff-4730-8bf8-8d0e5da87f69";
 const umamiScriptUrl =
-  process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ?? "https://cloud.umami.is/script.js";
+  process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ?? "https://stats.wappkit.com/script.js";
 
 /**
  * Page-view analytics, Umami only.
