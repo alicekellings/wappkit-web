@@ -12,6 +12,7 @@ import {
   placeholderBlurhash,
 } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { BlogCtaTracker } from "@/components/analytics/blog-cta-tracker";
 import { ArticleSchema } from "@/components/content/article-schema";
 import {
   MarketingCard,
@@ -133,6 +134,7 @@ export default async function PostPage({
 
   return (
     <MarketingPageShell>
+      <BlogCtaTracker slug={post.slugAsParams} />
       <ArticleSchema post={post} category={category} />
       {faqItems ? null : <FaqSchema items={parsedFaq} />}
       <MarketingHero
