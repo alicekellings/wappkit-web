@@ -1530,6 +1530,15 @@
       "type": "case_study",
       "date": "2026-12-01",
       "status": "published"
+    },
+    {
+      "id": "I-0171",
+      "intent": "1000px crop css fit imag object product square",
+      "title": "Crop 1000px Product Images to Square with CSS object-fit",
+      "slug": "crop-1000px-product-images-to-square-with-css-object-fit",
+      "type": "comparison",
+      "date": "2026-12-01",
+      "status": "published"
     }
   ],
   "updated": "2026-12-01"

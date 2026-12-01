@@ -223,7 +223,8 @@
     "ecom_image:topic:tiktok shop product image 600px minimum",
     "reddit_toolbox:intent:reddit toolbox cannot reach reddit network cookie and ratelimit causes",
     "ecom_image:topic:amazon image 10000px maximum resolution",
-    "reddit_toolbox:intent:worked example validating subreddit posts for a launch decision"
+    "reddit_toolbox:intent:worked example validating subreddit posts for a launch decision",
+    "ecom_image:topic:square product image crop without stretching"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -455,7 +456,8 @@
     "tiktok-shop-600px-image-minimum-why-it-fails",
     "reddit-toolbox-3-network-and-cookie-errors-explained",
     "10000px-amazon-image-compression-workflow",
-    "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough"
+    "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough",
+    "crop-1000px-product-images-to-square-with-css-object-fit"
   ],
   "events": [
     {
@@ -2168,6 +2170,13 @@
       "source_type": "intent",
       "slug": "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough",
       "title": "500 Posts to 3 Feature Ideas: A Reddit Validation Walkthrough"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "square product image crop without stretching",
+      "source_type": "topic",
+      "slug": "crop-1000px-product-images-to-square-with-css-object-fit",
+      "title": "Crop 1000px Product Images to Square with CSS object-fit"
     }
   ],
   "skipped_topics": [
