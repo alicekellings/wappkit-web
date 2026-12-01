@@ -222,7 +222,8 @@
     "ecom_image:topic:shopify product image 5000px maximum dimension",
     "ecom_image:topic:tiktok shop product image 600px minimum",
     "reddit_toolbox:intent:reddit toolbox cannot reach reddit network cookie and ratelimit causes",
-    "ecom_image:topic:amazon image 10000px maximum resolution"
+    "ecom_image:topic:amazon image 10000px maximum resolution",
+    "reddit_toolbox:intent:worked example validating subreddit posts for a launch decision"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -453,7 +454,8 @@
     "shopify-product-image-size-why-5000px-is-rarely-the-right-choice",
     "tiktok-shop-600px-image-minimum-why-it-fails",
     "reddit-toolbox-3-network-and-cookie-errors-explained",
-    "10000px-amazon-image-compression-workflow"
+    "10000px-amazon-image-compression-workflow",
+    "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough"
   ],
   "events": [
     {
@@ -2141,6 +2143,31 @@
       "source_type": "topic",
       "slug": "10000px-amazon-image-compression-workflow",
       "title": "10000px Amazon Image Compression Workflow"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "chrome extension to read reddit",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'chrome extension to read reddit' overlaps existing posts: Best Reddit Viewers in 2026: Clean, Fast, No-Login Options (1.00); How to Browse Reddit Without an Account or Logging In (2026) (0.75); How to Read Reddit on a Chromebook Without the App (Browser-Based Methods That Work in 2026) (0.75)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit keyword alerts windows desktop",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'reddit keyword alerts windows desktop' overlaps existing posts: Reddit Alerts in 2026: What Works, What Breaks, and How to Cut the Noise (0.80); Reddit Keyword Alerts Workflow: Set Up Monitoring That Cuts Noise and Surfaces Real Opportunities (0.80); Setting Up Reddit Monitoring Alerts for Real-Time Market Signals in 2026 (0.80)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "worked example validating subreddit posts for a launch decision",
+      "source_type": "intent",
+      "slug": "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough",
+      "title": "500 Posts to 3 Feature Ideas: A Reddit Validation Walkthrough"
     }
   ],
   "skipped_topics": [
@@ -2153,6 +2180,8 @@
     "ecom_image:topic:amazon product photo pure white 255 background",
     "ecom_image:topic:tiktok shop 10mb image limit versus 5mb video limit",
     "ecom_image:keyword:walmart product image size",
-    "ecom_image:keyword:walmart image requirements"
+    "ecom_image:keyword:walmart image requirements",
+    "reddit_toolbox:intent:chrome extension to read reddit",
+    "reddit_toolbox:intent:reddit keyword alerts windows desktop"
   ]
 }

@@ -1521,7 +1521,16 @@
       "type": "teardown",
       "date": "2026-11-30",
       "status": "published"
+    },
+    {
+      "id": "I-0170",
+      "intent": "500 feature idea post reddit validation walkthrough",
+      "title": "500 Posts to 3 Feature Ideas: A Reddit Validation Walkthrough",
+      "slug": "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough",
+      "type": "case_study",
+      "date": "2026-12-01",
+      "status": "published"
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }
