@@ -18,6 +18,7 @@ import { constructMetadata } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { TrackedDownloadLink } from "@/components/analytics/tracked-download-link";
 import { CheckoutButton } from "@/components/forms/checkout-button";
+import { PlatformNotice } from "@/components/marketing/platform-notice";
 
 export const dynamicParams = false;
 
@@ -756,6 +757,8 @@ export default function ToolDetailPage({
                   </div>
                 ))}
               </div>
+
+              {tool.slug === "reddit-toolbox" ? <PlatformNotice /> : null}
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 {tool.checkoutEnabled ? (
