@@ -35,15 +35,13 @@ export function RedditReaderInstallLinks({
             className={buttonVariants({
               rounded: "full",
               size: compact ? "sm" : "default",
-              variant: id === "chrome" ? "default" : "outline",
+              variant: "default",
             })}
             data-umami-event="extension_install_clicked"
             data-umami-event-store={id}
             data-umami-event-source={source}
           >
-            {id === "chrome" && (
-              <Download aria-hidden="true" className="mr-1.5 size-4" />
-            )}
+            <Download aria-hidden="true" className="mr-1.5 size-4" />
             Add to {label}
           </a>
         ))}
