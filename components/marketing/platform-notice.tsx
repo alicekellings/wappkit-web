@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type Platform = "windows" | "mac" | "linux" | "phone" | "tablet" | "other";
+type Platform = "windows" | "mac" | "linux" | "android" | "ios" | "other";
 
 function detect(): Platform {
   const ua = navigator.userAgent;
   const touch = navigator.maxTouchPoints > 1;
 
-  // iPadOS 13+ reports a desktop Mac UA, so touch has to break the tie.
-  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && touch)) return "tablet";
-  if (/iPhone|iPod/.test(ua)) return "phone";
-  if (/Android/.test(ua)) return touch ? "tablet" : "phone";
+  // iPadOS 13+ sends a desktop Mac UA, so touch has to break the tie.
+  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && touch)) return "ios";
+  if (/iPhone|iPod/.test(ua)) return "ios";
+  if (/Android/.test(ua)) return "android";
   if (/Windows/.test(ua)) return "windows";
   if (/Macintosh|Mac OS X/.test(ua)) return "mac";
   if (/Linux|X11|CrOS/.test(ua)) return "linux";
@@ -31,22 +31,22 @@ const NOTICE: Record<
     target: "extension",
   },
   linux: {
-    body: "The Reddit Toolbox download on this page is a Windows installer. On Linux, the Reddit Reader extension is the supported path, and it installs from the Chrome Web Store in Firefox or Chromium.",
+    body: "The Reddit Toolbox download on this page is a Windows installer. On Linux, the Reddit Reader extension is the supported path, and it installs in Firefox or Chromium.",
     href: "/tools/reddit-viewer-extension",
     label: "Get the browser extension",
     target: "extension",
   },
-  phone: {
-    body: "Reddit Toolbox is a Windows desktop program, so it will not install on a phone. On Android, the free Reddit Reader APK reads public threads and RSS feeds without an account. It is 105 KB.",
+  android: {
+    body: "Reddit Toolbox is a Windows desktop program, so it will not install on a phone or tablet. The free Reddit Reader APK reads public threads and RSS feeds without an account. It is 105 KB.",
     href: "/tools/reddit-reader-android",
     label: "Get the Android build",
     target: "android",
   },
-  tablet: {
-    body: "Reddit Toolbox is a Windows desktop program, so it will not install on a tablet. On Android tablets the free Reddit Reader APK works the same way, at 105 KB and without an account.",
-    href: "/tools/reddit-reader-android",
-    label: "Get the Android build",
-    target: "android",
+  ios: {
+    body: "Reddit Toolbox is a Windows desktop program, and there is no iOS build. Safari can still read public threads and RSS feeds without an account, and the guide walks through the five methods that work.",
+    href: "/blog/browse-reddit-without-account-2025",
+    label: "Read the no-account guide",
+    target: "guide",
   },
   other: {
     body: "The download on this page is a Windows installer. If you are not on Windows, the Reddit Reader extension covers public threads in Chrome, Edge and Firefox instead.",
@@ -58,7 +58,7 @@ const NOTICE: Record<
 
 /**
  * Tells visitors on a non-Windows device that the .exe will not run for them,
- * and hands them the product that does work there.
+ * and hands them the option that does work there.
  *
  * Why this exists: the funnel showed 14 sessions landing on the Reddit Toolbox
  * page and none downloading. Their devices were 6 phones or tablets and 4 Macs,
