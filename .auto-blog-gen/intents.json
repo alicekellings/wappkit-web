@@ -1512,7 +1512,16 @@
       "type": "troubleshooting",
       "date": "2026-11-29",
       "status": "published"
+    },
+    {
+      "id": "I-0169",
+      "intent": "10000px amazon compression image workflow",
+      "title": "10000px Amazon Image Compression Workflow",
+      "slug": "10000px-amazon-image-compression-workflow",
+      "type": "teardown",
+      "date": "2026-11-30",
+      "status": "published"
     }
   ],
-  "updated": "2026-11-29"
+  "updated": "2026-11-30"
 }
