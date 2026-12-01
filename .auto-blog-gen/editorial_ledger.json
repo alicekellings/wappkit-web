@@ -112,6 +112,13 @@
       "type": "teardown",
       "template": "measurement_report",
       "date": "2026-11-30"
+    },
+    {
+      "slug": "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough",
+      "title": "500 Posts to 3 Feature Ideas: A Reddit Validation Walkthrough",
+      "type": "case_study",
+      "template": "measurement_report",
+      "date": "2026-12-01"
     }
   ]
 }
