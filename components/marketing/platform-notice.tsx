@@ -56,14 +56,23 @@ const NOTICE: Record<
   },
 };
 
+const WINDOWS_NOTICE = {
+  title: "This is a research tool, not a reader",
+  body: "Reddit Toolbox pulls subreddit activity into a desktop workflow for tracking and export. If you came here to read public threads without an account, the Reddit Reader extension opens them in your browser and installs in one click.",
+  href: "/tools/reddit-viewer-extension",
+  label: "Open threads in your browser instead",
+  target: "extension",
+};
+
 /**
  * Tells visitors on a non-Windows device that the .exe will not run for them,
  * and hands them the option that does work there.
  *
- * Why this exists: the funnel showed 14 sessions landing on the Reddit Toolbox
- * page and none downloading. Their devices were 6 phones or tablets and 4 Macs,
- * against a Windows-only installer. The page was not missing a call to action,
- * it was offering the wrong file.
+ * On Windows the same block explains what the product actually is. The funnel
+ * showed seven Windows sessions landing here and none clicking download: they
+ * arrive from an article about reading Reddit without an account, and the page
+ * answers a different question, so they leave in under a minute. The extension
+ * converts at 29% because it is the reader those visitors expected.
  *
  * Renders nothing on the server, so the static HTML stays identical for
  * crawlers and there is no hydration mismatch.
@@ -75,7 +84,26 @@ export function PlatformNotice() {
     setPlatform(detect());
   }, []);
 
-  if (!platform || platform === "windows") return null;
+  if (!platform) return null;
+
+  if (platform === "windows") {
+    return (
+      <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 text-sm leading-6 text-slate-900">
+        <p className="font-semibold">{WINDOWS_NOTICE.title}</p>
+        <p className="mt-1.5 text-slate-700">{WINDOWS_NOTICE.body}</p>
+        <Link
+          href={WINDOWS_NOTICE.href}
+          className="mt-3 inline-flex items-center gap-1.5 font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-black"
+          data-umami-event="intent_notice_clicked"
+          data-umami-event-platform={platform}
+          data-umami-event-target={WINDOWS_NOTICE.target}
+        >
+          {WINDOWS_NOTICE.label}
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
+    );
+  }
 
   const notice = NOTICE[platform];
 
