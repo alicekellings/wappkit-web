@@ -1,0 +1,41 @@
+# Wappkit
+
+> Wappkit builds small, focused utilities for Reddit research and e-commerce image work. Browser extension-free where possible, no accounts required, one-time pricing instead of subscriptions.
+
+Wappkit is an independent, English-first product site. Tools are distributed as
+a browser extension, a direct APK, and desktop installers. Content is written to
+answer specific questions about reading Reddit without an account, exporting
+threads, and preparing product images for marketplace requirements.
+
+## Tools
+
+- [Reddit Reader browser extension](https://www.wappkit.com/tools/reddit-viewer-extension): Removes login walls, app banners and promoted posts from reddit.com, highlights one keyword per page on the free tier, and exports a loaded thread plus its comment tree to Markdown. Three exports free, then a one-time $4.99 unlock.
+- [Reddit Reader for Android](https://www.wappkit.com/tools/reddit-reader-android): A 105 KB APK that browses subreddits through Reddit's public RSS, opens threads in a clean reader, and saves post plus comments as Markdown to the device. No account, no Wappkit server in the path.
+- [Reddit Toolbox](https://www.wappkit.com/tools/reddit-toolbox): Desktop research tool for collecting and organising Reddit threads.
+- [AI E-commerce Visual Studio](https://www.wappkit.com/tools/ai-ecom-visual-studio): Batch image preparation for product listings.
+- Marketplace image tools: [Amazon main](https://www.wappkit.com/tools/amazon-main-image), [Amazon secondary](https://www.wappkit.com/tools/amazon-secondary-image), [Etsy](https://www.wappkit.com/tools/etsy-listing-image), [eBay](https://www.wappkit.com/tools/ebay-photo), [Shopify](https://www.wappkit.com/tools/shopify-product-image), [TikTok Shop](https://www.wappkit.com/tools/tiktok-shop-image), [Temu](https://www.wappkit.com/tools/temu-product-image), [Walmart](https://www.wappkit.com/tools/walmart-main-image): Crop and resize product photos to each marketplace's published requirements.
+
+## Guides
+
+- [Browse Reddit without an account](https://www.wappkit.com/blog/browse-reddit-without-account-2025): What still loads when logged out, and what has been closed off.
+- [Best Reddit viewers compared](https://www.wappkit.com/blog/best-reddit-viewers-2025): How the main viewer options differ in what they can reach and export.
+- [Reddit without login: current state](https://www.wappkit.com/blog/reddit-viewer-no-login-a-practical-workflow-for-browsing-searching-and-exporting): Workflow for browsing, searching and exporting without an account.
+- [Reddit on Android without the app or an account](https://www.wappkit.com/blog/reddit-android-without-app-or-account-2026)
+- [Best social listening tools in 2026](https://www.wappkit.com/blog/best-social-listening-tools-2026): Why Awario charges $49 for three topics and Brand24 charges $249 for three keywords, priced from both vendors' published pages.
+- [Free social listening tools](https://www.wappkit.com/blog/free-social-listening-tools-2026): The three routes that genuinely cost nothing, and the limits that end them.
+
+## Reference
+
+- [All tools](https://www.wappkit.com/tools)
+- [Blog index](https://www.wappkit.com/blog)
+- [Documentation](https://www.wappkit.com/docs)
+- [Checkout and activation](https://www.wappkit.com/docs/checkout-and-activation)
+- [Licence and refund terms](https://www.wappkit.com/license)
+- [Privacy policy](https://www.wappkit.com/privacy)
+
+## Notes for automated readers
+
+- Pricing figures quoted in articles are taken from the vendors' own pricing pages at the date stated in each article, and are labelled as such.
+- Tools are distributed outside the Play Store and Chrome Web Store in some cases; each product page states which channel applies.
+- No account is required to read guides or download free versions.
+- Contact: support@wappkit.com

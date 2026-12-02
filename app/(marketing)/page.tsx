@@ -8,6 +8,7 @@ import {
 
 import { getFeaturedTools } from "@/lib/tools";
 import { constructMetadata } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
 import { REDDIT_READER } from "@/lib/store-links";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +18,48 @@ import {
   MarketingPageShell,
   MarketingSectionIntro,
 } from "@/components/marketing/page-shell";
+
+/**
+ * The homepage previously carried no structured data while every article and
+ * tool page did, which left AI engines and rich-result parsers with the least
+ * context on the one page that defines the whole site.
+ *
+ * Deliberately no SearchAction: the site has no on-site search route, and
+ * declaring a search endpoint that does not exist invites a broken rich result.
+ */
+function structuredData() {
+  const orgId = `${siteConfig.url}/#organization`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": orgId,
+        name: siteConfig.name,
+        url: siteConfig.url,
+        description: siteConfig.description,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/images/brand/wappkit-mark.png`,
+          width: 512,
+          height: 512,
+        },
+        email: siteConfig.mailSupport,
+        sameAs: [siteConfig.links.twitter, siteConfig.links.github],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        description: siteConfig.description,
+        inLanguage: "en",
+        publisher: { "@id": orgId },
+      },
+    ],
+  };
+}
 
 export const metadata = constructMetadata({
   title: "Wappkit | Multi-Tool Product Site for Focused Utilities",
@@ -29,6 +72,11 @@ export default function IndexPage() {
 
   return (
     <MarketingPageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }}
+      />
+
       <MarketingHero
         eyebrow="English-first product site for lightweight software tools"
         title="One home for practical tools, clean product pages, and direct licensing."
