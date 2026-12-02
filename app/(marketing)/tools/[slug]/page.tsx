@@ -740,6 +740,15 @@ export default function ToolDetailPage({
                 </p>
               ) : null}
 
+              {/*
+                Above the trust cards on purpose. On a phone the three cards push
+                this past the fold, and by the time a mobile reader reaches it
+                they have already been offered a Windows .exe they cannot run.
+                The extension page puts its banner above the hero for the same
+                reason.
+              */}
+              {tool.slug === "reddit-toolbox" ? <PlatformNotice /> : null}
+
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {marketing.trustPoints.map((point) => (
                   <div
@@ -758,8 +767,6 @@ export default function ToolDetailPage({
                 ))}
               </div>
 
-              {tool.slug === "reddit-toolbox" ? <PlatformNotice /> : null}
-
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 {tool.checkoutEnabled ? (
                   <CheckoutButton
@@ -777,18 +784,16 @@ export default function ToolDetailPage({
                   </Link>
                 )}
                 {tool.slug === "reddit-toolbox" ? (
-                  <Link href="/api/desktop/reddit-toolbox/download?source=product-page">
-                    <Button
-                      rounded="full"
-                      size="lg"
-                      variant="outline"
-                      data-umami-event="download_clicked"
-                      data-umami-event-tool={tool.slug}
-                    >
-                      <Download className="mr-2 size-4" />
-                      {tool.downloadLabel}
-                    </Button>
-                  </Link>
+                  <TrackedDownloadLink
+                    href="/api/desktop/reddit-toolbox/download?source=product-page"
+                    toolSlug={tool.slug}
+                    rounded="full"
+                    size="lg"
+                    variant="outline"
+                  >
+                    <Download className="mr-2 size-4" />
+                    {tool.downloadLabel}
+                  </TrackedDownloadLink>
                 ) : tool.slug === "ai-ecom-visual-studio" ? (
                   <TrackedDownloadLink
                     href={tool.downloadHref}
