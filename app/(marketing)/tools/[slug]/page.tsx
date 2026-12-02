@@ -702,6 +702,20 @@ export default function ToolDetailPage({
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.2),transparent_28%),radial-gradient(circle_at_top_right,rgba(249,115,22,0.14),transparent_24%),linear-gradient(to_bottom,#ffffff,#fffbf5_42%,#ffffff)]" />
 
       <div className="container max-w-6xl py-16 md:py-20">
+        {/*
+          Same component as the in-hero notice below, shown only on phones.
+          Measured on a 390x844 viewport: the badge row, headline and
+          description alone fill ~830px, so the in-hero copy lands below the
+          fold no matter where it sits inside the card. A phone reader needs
+          the alternative before that, and PlatformNotice is the only thing
+          that knows an iPhone must get the guide instead of the APK.
+        */}
+        {tool.slug === "reddit-toolbox" ? (
+          <div className="mb-6 md:hidden">
+            <PlatformNotice />
+          </div>
+        ) : null}
+
         <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/90 p-8 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.22)] md:p-10 lg:p-12">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-300 to-transparent" />
 
@@ -741,13 +755,15 @@ export default function ToolDetailPage({
               ) : null}
 
               {/*
-                Above the trust cards on purpose. On a phone the three cards push
-                this past the fold, and by the time a mobile reader reaches it
-                they have already been offered a Windows .exe they cannot run.
-                The extension page puts its banner above the hero for the same
-                reason.
+                Desktop/tablet placement, above the trust cards. On a phone the
+                copy above is the one that shows, so this is hidden there to
+                avoid saying the same thing twice.
               */}
-              {tool.slug === "reddit-toolbox" ? <PlatformNotice /> : null}
+              {tool.slug === "reddit-toolbox" ? (
+                <div className="hidden md:block">
+                  <PlatformNotice />
+                </div>
+              ) : null}
 
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {marketing.trustPoints.map((point) => (
