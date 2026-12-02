@@ -126,6 +126,13 @@
       "type": "comparison",
       "template": "decision_matrix",
       "date": "2026-12-01"
+    },
+    {
+      "slug": "reader-mode-res-old-reddit-which-reading-setup-fits-you",
+      "title": "Reader Mode, RES, Old Reddit: Which Reading Setup Fits You",
+      "type": "glossary",
+      "template": "decision_matrix",
+      "date": "2026-12-02"
     }
   ]
 }

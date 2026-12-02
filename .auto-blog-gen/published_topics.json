@@ -224,7 +224,8 @@
     "reddit_toolbox:intent:reddit toolbox cannot reach reddit network cookie and ratelimit causes",
     "ecom_image:topic:amazon image 10000px maximum resolution",
     "reddit_toolbox:intent:worked example validating subreddit posts for a launch decision",
-    "ecom_image:topic:square product image crop without stretching"
+    "ecom_image:topic:square product image crop without stretching",
+    "reddit_toolbox:intent:reader mode vs res vs old reddit picking a reddit reading setup"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -457,7 +458,8 @@
     "reddit-toolbox-3-network-and-cookie-errors-explained",
     "10000px-amazon-image-compression-workflow",
     "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough",
-    "crop-1000px-product-images-to-square-with-css-object-fit"
+    "crop-1000px-product-images-to-square-with-css-object-fit",
+    "reader-mode-res-old-reddit-which-reading-setup-fits-you"
   ],
   "events": [
     {
@@ -2177,6 +2179,13 @@
       "source_type": "topic",
       "slug": "crop-1000px-product-images-to-square-with-css-object-fit",
       "title": "Crop 1000px Product Images to Square with CSS object-fit"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reader mode vs res vs old reddit picking a reddit reading setup",
+      "source_type": "intent",
+      "slug": "reader-mode-res-old-reddit-which-reading-setup-fits-you",
+      "title": "Reader Mode, RES, Old Reddit: Which Reading Setup Fits You"
     }
   ],
   "skipped_topics": [

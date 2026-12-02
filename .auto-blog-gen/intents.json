@@ -1539,7 +1539,16 @@
       "type": "comparison",
       "date": "2026-12-01",
       "status": "published"
+    },
+    {
+      "id": "I-0172",
+      "intent": "fits mode old read reader reddit res setup",
+      "title": "Reader Mode, RES, Old Reddit: Which Reading Setup Fits You",
+      "slug": "reader-mode-res-old-reddit-which-reading-setup-fits-you",
+      "type": "glossary",
+      "date": "2026-12-02",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-01"
+  "updated": "2026-12-02"
 }
