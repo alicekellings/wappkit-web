@@ -1548,6 +1548,15 @@
       "type": "glossary",
       "date": "2026-12-02",
       "status": "published"
+    },
+    {
+      "id": "I-0173",
+      "intent": "etsy landscape sizing square thumbnail",
+      "title": "Square vs. Landscape: Etsy Thumbnail Sizing",
+      "slug": "square-vs-landscape-etsy-thumbnail-sizing",
+      "type": "comparison",
+      "date": "2026-12-02",
+      "status": "published"
     }
   ],
   "updated": "2026-12-02"

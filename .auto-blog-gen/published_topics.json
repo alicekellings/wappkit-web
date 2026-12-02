@@ -225,7 +225,8 @@
     "ecom_image:topic:amazon image 10000px maximum resolution",
     "reddit_toolbox:intent:worked example validating subreddit posts for a launch decision",
     "ecom_image:topic:square product image crop without stretching",
-    "reddit_toolbox:intent:reader mode vs res vs old reddit picking a reddit reading setup"
+    "reddit_toolbox:intent:reader mode vs res vs old reddit picking a reddit reading setup",
+    "ecom_image:topic:etsy thumbnail square crop versus landscape"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -459,7 +460,8 @@
     "10000px-amazon-image-compression-workflow",
     "500-posts-to-3-feature-ideas-a-reddit-validation-walkthrough",
     "crop-1000px-product-images-to-square-with-css-object-fit",
-    "reader-mode-res-old-reddit-which-reading-setup-fits-you"
+    "reader-mode-res-old-reddit-which-reading-setup-fits-you",
+    "square-vs-landscape-etsy-thumbnail-sizing"
   ],
   "events": [
     {
@@ -2186,6 +2188,13 @@
       "source_type": "intent",
       "slug": "reader-mode-res-old-reddit-which-reading-setup-fits-you",
       "title": "Reader Mode, RES, Old Reddit: Which Reading Setup Fits You"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "etsy thumbnail square crop versus landscape",
+      "source_type": "topic",
+      "slug": "square-vs-landscape-etsy-thumbnail-sizing",
+      "title": "Square vs. Landscape: Etsy Thumbnail Sizing"
     }
   ],
   "skipped_topics": [
