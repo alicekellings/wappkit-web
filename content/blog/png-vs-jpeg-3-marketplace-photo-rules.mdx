@@ -1,0 +1,88 @@
+---
+title: "PNG vs JPEG: 3 Marketplace Photo Rules"
+description: "Stop guessing between JPEG and PNG. Learn which format prevents white-background banding on Amazon and eBay, and how to export images that pass 2026."
+date: "2026-12-03"
+published: true
+image: "/images/blog/png-vs-jpeg-3-marketplace-photo-rules-cover.jpg"
+authors: ["wappkit-editorial"]
+categories: ["guides"]
+---
+JPEG is the correct default for marketplace product photos. PNG isn't a safer substitute  -  it just trades one failure for another, swapping visible banding for file-size rejections or background-removal errors you won't spot until the listing is already live.
+
+The usual advice tells sellers to switch to PNG the moment gray streaks or stepped gradients show up on a white background on Amazon or eBay. That treats the symptom instead of the cause. Banding comes from how an image is compressed and how the marketplace's own servers re-process it after upload  -  not from the three letters at the end of the filename. Fix the actual mechanism with three specific export rules, and PNG, used indiscriminately, usually makes things worse.
+
+## Why "PNG Is Always Safer" Gets the Mechanism Backwards
+
+The logic sounds reasonable on the surface. PNG is lossless, JPEG is lossy, so lossless must preserve more detail and avoid the artifacts that show up on smooth white backgrounds. True in a vacuum. Incomplete the moment you upload to a real marketplace.
+
+Amazon, eBay, Etsy, and Walmart all accept multiple formats, but none of them guarantee your file survives untouched. Amazon's own image help page lists accepted formats including JPEG, TIFF, GIF, and PNG, and recommends JPEG for most product photography ([sellercentral.amazon.com/gp/help/external/G1881](https://sellercentral.amazon.com/gp/help/external/G1881)). That recommendation exists because JPEG at a sane quality setting produces smaller, more predictable files that survive the platform's own compression pipeline without stacking a second generation of artifacts on top of yours.
+
+What sellers miss: banding is a chroma subsampling problem, not a lossy-versus-lossless problem. Most JPEG exports default to 4:2:0 chroma subsampling, which throws away color resolution to shrink file size. On a flat white or light-gray background with a subtle gradient, that compression shows up as visible steps. Switching to PNG sidesteps subsampling, but it doesn't touch the setting that caused the problem  -  and it introduces a new one: file size.
+
+## The Three Rules That Prevent Banding and Rejection
+
+Separate "format" from "export settings" and the fix stops being a format war. Three rules cover almost every banding and rejection case we've seen in marketplace image specs across Amazon, eBay, and Temu.
+
+First, export photographic images - including white-background product shots - as JPEG at quality 90 or higher, with chroma subsampling turned off or set to 4:4:4 if your editor allows it. This keeps smooth gradients intact without ballooning file size. Second, reserve PNG for images that need true transparency or contain flat vector elements, hard edges, or text overlays - size charts, swatch grids, anything where lossless edges actually matter.
+
+Third, before uploading, zoom into the background at 200% and check file size against the platform's cap. eBay's picture requirements page confirms images must meet clear resolution and format standards before they'll display correctly in listings ([ebay.com/help/selling/listings/adding-pictures-listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)).
+
+That third rule is the one most sellers skip, and it's the one that actually catches banding before a customer does. A zoom test on a gradient area takes fifteen seconds and tells you more than guessing at a format ever will.
+
+For sellers running listings across multiple marketplaces, spec differences compound the problem. Temu's image requirements include a strict file-size ceiling that a careless PNG export can blow past instantly  -  which is why running a dedicated [Temu Product Image Checker](/tools/temu-product-image) before a batch upload beats finding out from a rejection email.
+
+## The Honest Case for PNG
+
+The strongest counter-argument isn't "PNG looks sharper." It's generational loss. Every time a JPEG gets opened, edited, and re-saved, it loses a little more information. If your workflow involves multiple rounds of editing, background removal, resizing, and template placement across different tools, starting from a lossless PNG master and exporting to JPEG only once, at the very end, genuinely avoids compounding artifacts.
+
+This matters most for sellers using automated background-removal tools or batch editors that save intermediate files. If your pipeline re-encodes a JPEG three or four times before the final upload, each pass adds new compression noise on top of the last. A PNG master skips that entirely, and the final JPEG export  -  done once  -  comes out objectively cleaner than one that's been through four lossy round-trips.
+
+This is also the right call for logos, size charts, infographic overlays, and any product image with transparency, like swatches meant to sit on a template background. PNG's lossless compression preserves hard edges and flat color fields that JPEG's block-based compression tends to smear. Anyone defending PNG on those grounds is right, and "just use JPEG for everything" is bad advice in that context.
+
+## Where JPEG Wins, Where PNG Wins, and the Test That Proves It
+
+The case for JPEG holds in the majority case: single-product photography on white or lifestyle backgrounds, which makes up most Amazon, eBay, Etsy, and Walmart main and secondary images. Walmart's own imagery guidelines emphasize clean, accurately represented product photos without specifying PNG as a requirement, which tracks with JPEG being the practical default across its platform ([marketplacelearn.walmart.com](https://marketplacelearn.walmart.com/guides/Item+setup/Item+content,+imagery,+and+media/Product-detail-page:-Image-guidelines-&-requirements)).
+
+It breaks down for transparent cutouts needed by template systems, swatch or color-chip grids, and any image carrying text or line art that needs crisp edges at small sizes. TikTok Shop's image specifications, for instance, combine strict file-size caps with resolution floors that differ from Amazon's, and getting the format wrong there creates the same silent rejection risk as it does elsewhere ([seller.tiktokglobalshop.com](https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6837857193281282)).
+
+A [TikTok Shop Image Checker](/tools/tiktok-shop-image) catches format mismatches like this before upload, which a human eye usually won't.
+
+Here's the falsifiable test. Take one white-background product photo. Export it two ways: JPEG at quality 95 with subsampling disabled, and PNG-24. Upload both through a tool that simulates marketplace compression, or directly to a sandbox listing, then zoom to 200% on the background near the product's shadow edge. If the JPEG shows visible stepping and the PNG doesn't, the export setting - not the format - was the problem, and disabling subsampling should fix the JPEG without needing PNG at all.
+
+If both show identical banding, the issue is upstream, in your original render or lighting, and no format change will fix it.
+
+For sellers who need a reliable way to cut a product cleanly off a background or fix an export that keeps failing automated checks, a desktop tool built for the job beats manual guesswork in an image editor. [AI Ecom Visual Studio](/tools/ai-ecom-visual-studio) handles the cases a browser-based checker can only flag, like removing a gray cast from a background or re-exporting a batch at the correct quality and subsampling settings in one pass.
+
+## FAQ
+
+### Why does my white background look gray or banded on Amazon?
+
+Most banding comes from JPEG chroma subsampling at low or default quality settings, not from the JPEG format itself. Re-exporting at quality 90 or higher with subsampling disabled usually resolves it without switching formats.
+
+### Can I use PNG for all my product photos to be safe?
+
+You can, but it's not actually safer for photographic shots. PNG files for detailed photos are often much larger than a well-exported JPEG, which risks hitting file-size caps on platforms like Temu or TikTok Shop, and most marketplaces recompress large PNGs anyway.
+
+### What is the ideal file size for marketplace product images in 2026?
+
+There's no single number across platforms. Amazon, eBay, Temu, and TikTok Shop each publish their own caps and minimums, which is why checking the specific marketplace's current image requirements page before a batch upload matters more than following a generic rule.
+
+### Does using PNG slow down my store's loading speed?
+
+It can. PNG files for photographic content are typically heavier than JPEG equivalents, and larger files take longer to load on product pages, which affects both customer experience and, on some platforms, search ranking signals tied to page speed.
+
+## Sources
+
+- [JPEGversusPNG: The Best Choice forProductPhotography](https://dw-images.com/jpeg-versus-png-files/)
+- [PNGvsJPGfor Logos andProductImages - PolishMyPixel](https://polishmypixel.com/png-vs-jpg-for-logos-and-product-images)
+- [JPGvs.PNG: Which is Better? | TechSmith](https://www.techsmith.com/blog/jpg-vs-png/)
+
+- [Amazon Seller Central: Product Image Requirements](https://sellercentral.amazon.com/gp/help/external/G1881)
+- [eBay: Adding Pictures to Listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)
+- [Etsy Help: Listing Photo Guidelines](https://help.etsy.com/hc/en-us/articles/115015663347)
+- [Walmart Marketplace: Image Guidelines and Requirements](https://marketplacelearn.walmart.com/guides/Item+setup/Item+content,+imagery,+and+media/Product-detail-page:-Image-guidelines-&-requirements)
+- [TikTok Shop Seller University: Image and Media Specs](https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6837857193281282)
+
+## Conclusion
+
+JPEG remains the right default for marketplace product photography because the real cause of banding is compression settings, not the file extension. PNG earns its place only for transparency, flat graphics, and multi-step editing workflows where generational loss is a real cost. Run the zoom test on your own images before assuming you need to switch formats. If the banding disappears once you disable chroma subsampling, you've confirmed the mechanism  -  and you can stop guessing between JPEG and PNG for good.

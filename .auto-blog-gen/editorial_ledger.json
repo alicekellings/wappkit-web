@@ -147,6 +147,13 @@
       "type": "data_study",
       "template": "measurement_report",
       "date": "2026-12-03"
+    },
+    {
+      "slug": "png-vs-jpeg-3-marketplace-photo-rules",
+      "title": "PNG vs JPEG: 3 Marketplace Photo Rules",
+      "type": "opinion",
+      "template": "narrative_argument",
+      "date": "2026-12-03"
     }
   ]
 }

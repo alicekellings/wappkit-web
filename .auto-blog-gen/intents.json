@@ -1566,6 +1566,15 @@
       "type": "data_study",
       "date": "2026-12-03",
       "status": "published"
+    },
+    {
+      "id": "I-0175",
+      "intent": "jpeg marketplace photo png rule",
+      "title": "PNG vs JPEG: 3 Marketplace Photo Rules",
+      "slug": "png-vs-jpeg-3-marketplace-photo-rules",
+      "type": "opinion",
+      "date": "2026-12-03",
+      "status": "published"
     }
   ],
   "updated": "2026-12-03"

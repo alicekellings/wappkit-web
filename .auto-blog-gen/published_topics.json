@@ -227,7 +227,8 @@
     "ecom_image:topic:square product image crop without stretching",
     "reddit_toolbox:intent:reader mode vs res vs old reddit picking a reddit reading setup",
     "ecom_image:topic:etsy thumbnail square crop versus landscape",
-    "reddit_toolbox:intent:fields in a reddit post json response for spreadsheet users"
+    "reddit_toolbox:intent:fields in a reddit post json response for spreadsheet users",
+    "ecom_image:topic:jpeg versus png for marketplace product photos"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -463,7 +464,8 @@
     "crop-1000px-product-images-to-square-with-css-object-fit",
     "reader-mode-res-old-reddit-which-reading-setup-fits-you",
     "square-vs-landscape-etsy-thumbnail-sizing",
-    "inside-a-reddit-post-json-the-fields-a-spreadsheet-actually-needs"
+    "inside-a-reddit-post-json-the-fields-a-spreadsheet-actually-needs",
+    "png-vs-jpeg-3-marketplace-photo-rules"
   ],
   "events": [
     {
@@ -2204,6 +2206,22 @@
       "source_type": "intent",
       "slug": "inside-a-reddit-post-json-the-fields-a-spreadsheet-actually-needs",
       "title": "Inside a Reddit Post JSON: The Fields a Spreadsheet Actually Needs"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image resizer",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'product image resizer' overlaps existing posts: 10000px Amazon Image Compression Workflow (0.67); Compress 2200px Walmart Images Under 5MB (0.67); Crop 1000px Product Images to Square with CSS object-fit (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "jpeg versus png for marketplace product photos",
+      "source_type": "topic",
+      "slug": "png-vs-jpeg-3-marketplace-photo-rules",
+      "title": "PNG vs JPEG: 3 Marketplace Photo Rules"
     }
   ],
   "skipped_topics": [
@@ -2218,6 +2236,7 @@
     "ecom_image:keyword:walmart product image size",
     "ecom_image:keyword:walmart image requirements",
     "reddit_toolbox:intent:chrome extension to read reddit",
-    "reddit_toolbox:intent:reddit keyword alerts windows desktop"
+    "reddit_toolbox:intent:reddit keyword alerts windows desktop",
+    "ecom_image:keyword:product image resizer"
   ]
 }
