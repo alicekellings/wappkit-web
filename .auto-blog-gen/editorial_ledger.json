@@ -140,6 +140,13 @@
       "type": "comparison",
       "template": "decision_matrix",
       "date": "2026-12-02"
+    },
+    {
+      "slug": "inside-a-reddit-post-json-the-fields-a-spreadsheet-actually-needs",
+      "title": "Inside a Reddit Post JSON: The Fields a Spreadsheet Actually Needs",
+      "type": "data_study",
+      "template": "measurement_report",
+      "date": "2026-12-03"
     }
   ]
 }

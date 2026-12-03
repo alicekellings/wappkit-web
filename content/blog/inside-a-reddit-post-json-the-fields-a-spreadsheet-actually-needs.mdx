@@ -1,0 +1,126 @@
+---
+title: "Inside a Reddit Post JSON: The Fields a Spreadsheet Actually Needs"
+description: "Learn how to map Reddit post JSON fields like score, created_utc, and selftext to spreadsheet columns. A practical guide for non-developers using public data."
+date: "2026-12-03"
+published: true
+image: "/images/blog/inside-a-reddit-post-json-the-fields-a-spreadsheet-actually-needs-cover.jpg"
+authors: ["wappkit-research"]
+categories: ["guides"]
+---
+Open a Reddit post's `.json` endpoint and you'll hit a wall of nested objects. Here's the short version: a spreadsheet user needs about eight fields out of that entire response, not the full object graph. At the post level, that's `title`, `author`, `score`, `created_utc`, `num_comments`, `permalink`, and `selftext`. Inside the comment listing, it's `body` and `parent_id`.
+
+Everything else in the response, internal rendering flags, UI hints, fuzzed vote counters, exists for Reddit's own apps and rarely belongs in a research spreadsheet. This piece opens one public post's JSON response, names the fields worth copying out, flags the ones that are unreliable, and shows where an extension like [Reddit Reader](/tools/reddit-viewer-extension) already does this mapping for you without touching raw JSON.
+
+<Card href="/tools/reddit-viewer-extension" data-umami-event="article_cta_clicked" data-umami-event-position="intro" data-umami-event-tool="reddit-viewer-extension">
+
+### Try it on a thread you already have open
+Reddit Reader removes login prompts, sidebars, app banners, and promoted posts, highlights one keyword on the free tier, and exports the loaded thread to Markdown. Install it free and test it on a real thread before paying for Pro.
+
+</Card>
+
+## How We Opened and Read the JSON
+
+The method is simple enough that anyone can repeat it. Take any public post's permalink on reddit.com, add `.json` to the end of the URL, and load it in a browser tab. No API key, no OAuth app, no scraping library.
+
+The sample for this study is one single public post's `.json` response, inspected directly in late November 2026, shortly before this article's publish date. That response was checked against Reddit's own API documentation for field definitions and pagination behavior, not guessed from memory or third-party blog posts.
+
+Reddit's documentation confirms the structural pattern you'll see. Most endpoints that return paginated data are called Listings, and they share five parameters for controlling what comes back: `after`, `before`, `limit`, `count`, and `show` ([reddit.com/dev/api](https://www.reddit.com/dev/api)). A single post's `.json` response follows this same pattern, returning an array with two Listings stacked inside it: one for the post, one for the comment tree.
+
+That nesting is the single biggest source of confusion for anyone opening this file for the first time without a developer background. You paste the URL in, you see brackets inside brackets inside brackets, and the instinct is to assume something is broken or that you're looking at the wrong endpoint. You're not. It's just Reddit reusing the same wrapper format for every kind of result set, whether that's a single post, a hundred comments, or a list of subreddits.
+
+Once you accept that the outer layer is always boilerplate, the actual content becomes much easier to find.
+
+## The Fields Table: What the Response Actually Returns
+
+The table below captures the structural facts a spreadsheet user can verify by opening the same URL. Each row points to where the number came from, so none of it is guesswork.
+
+| What Was Measured | Observed Value | Source |
+|---|---|---|
+| Top-level structure of a post's `.json` response | 2 Listing objects (post, then comments) | reddit.com/dev/api |
+| Shared parameters for paginated Listings | 5 parameters: after, before, limit, count, show | reddit.com/dev/api |
+| Rate-limit header Reddit documents for throttling | X-Ratelimit-Used, confirmed in Reddit's help docs | support.reddithelp.com |
+| Reddit Reader free tier export allowance | 3 Markdown exports before Pro is required | wappkit.com/tools/reddit-viewer-extension |
+
+The first two rows explain why your JSON view never looks flat: Reddit wraps everything in Listings, even a single post with no comments, because the same structure has to work for multi-page threads too. Once you know that, the nesting stops being confusing. You're just looking for `data.children[0].data` for the post, and `data.children[1].data.children` for the comment tree underneath it.
+
+Inside the post object, `title`, `author`, and `permalink` are the identifying fields; they don't change once a post is published, so they're safe to drop into a spreadsheet as-is. `title` is the text you'll likely sort or filter by first, since it's usually the only field that tells you, at a glance, what a row is actually about without opening the link.
+
+`author` is the username string, not a stable account ID, so keep in mind that a deleted or renamed account will show up as `[deleted]` in older posts even though the post itself still exists. `permalink` is a relative path, not a full URL, so if you're building clickable links in a spreadsheet you'll need to prepend `https://www.reddit.com` to the value before it works as a hyperlink.
+
+`created_utc` is a Unix timestamp, so convert it before sorting by date. Most spreadsheet programs handle this with a simple formula that treats the number as seconds since January 1, 1970, and converts it to a readable date; skipping that step is the most common reason a "sort by date" column in a Reddit data pull looks wrong at first glance.
+
+`selftext` holds the post body for text posts, but it's empty for link and image posts, so don't assume it's always populated. If you're building a spreadsheet that mixes post types, it's worth adding a separate column that just flags whether `selftext` is empty, rather than treating a blank cell as missing data.
+
+`score` and `num_comments` need a caveat. Reddit fuzzes vote counts to slow down manipulation, so the number you pull is an approximation, not the exact tally a human moderator would see on the site at that second. Treat it as directionally useful, not precise to the digit. This matters most if you're comparing two posts with close scores, say 412 versus 418, where the fuzzing could easily account for the entire gap.
+
+Use `score` to separate posts that clearly did well from posts that clearly didn't, not to rank-order near-ties.
+
+Inside each comment object, `body` is the comment text and `parent_id` tells you whether a comment is a top-level reply or nested under another comment, which matters if you're trying to reconstruct a conversation thread in rows instead of a tree. A `parent_id` that starts with `t3_` points back to the post itself, meaning the comment is a top-level reply.
+
+A `parent_id` starting with `t1_` points to another comment, meaning it's a reply buried deeper in the thread. If your spreadsheet needs to show conversation structure rather than just a flat list of comment text, that prefix is the only field that tells you where each row actually belongs.
+
+## Who should install it, and who should skip it
+
+Install Reddit Reader if you already open Reddit threads in a desktop browser and the default page gets in the way. It suits researchers, support teams, and founders who need to read a long discussion once, mark a few terms, and keep a Markdown copy for notes. The free tier is enough to test that workflow on a handful of threads before paying for anything.
+
+Skip it if you need to post, vote, moderate, or read communities that require an account. Reddit Reader is a reader and exporter, not a Reddit client, and it can't bypass Reddit's authentication. Skip it too if you work mainly on a phone, rely on old.reddit.com, or need to crawl hundreds of threads at once; a desktop bulk tool or the official API is a better fit for those jobs.
+
+A five-minute test settles the decision. Open a thread you already know, hide the page clutter, highlight a term you'd normally hunt for, and export the thread once. Read the Markdown file and check whether the loaded comments and formatting are good enough for your notes. If the export saves you a manual cleanup step, keep the workflow. If you spend more time fixing gaps than you save, stop there; the free tier has already answered the question without a purchase.
+
+Price only matters after that test. Pro is a one-time $4.99 upgrade that removes the keyword and export limits; it doesn't add a subscription, a cloud account, or a new place to store your data. If the free limits cover your actual usage, there's no reason to upgrade.
+
+## What good output usually looks like
+
+A useful workflow for pulling fields out of a Reddit post's JSON should leave you with something reusable, not just a pile of links or screenshots. You should be able to point to a few recurring phrases, a few repeated objections, and a short explanation of what they mean for your next decision.
+
+If the result doesn't help you clarify positioning, content direction, product ideas, or monitoring priorities, the process is probably still too loose. A good workflow reduces ambiguity. It should make the next action easier, not hand you more tabs to sort later.
+
+A simple check is whether a second person, someone who didn't do the original research, could open your spreadsheet and understand what happened in the thread without reading the raw JSON themselves. If the columns are clearly labeled, the dates are converted, and the comment hierarchy is at least roughly preserved, that's a sign the extraction did its job. If they have to ask what `t1_` and `t3_` mean, or why half the `selftext` column is blank, that's a sign the mapping step was skipped rather than finished.
+
+<Card href="/tools/reddit-viewer-extension" data-umami-event="article_cta_clicked" data-umami-event-position="mid" data-umami-event-tool="reddit-viewer-extension">
+
+### If the limits fit your workflow
+One keyword and three exports cover occasional reading. Pro is $4.99 one-time and removes both limits; there is no subscription and no account to create.
+
+</Card>
+
+## FAQ
+
+**Do I need a Reddit developer account to view a post's JSON?**
+No. Appending `.json` to any public post's permalink works in a regular browser tab without an API key, OAuth app, or login. This only works for public posts and subreddits; anything that requires an account to view on reddit.com will also require authentication through the JSON endpoint.
+
+**Why does `score` not match the number I see on the Reddit website?**
+Reddit fuzzes vote counts as an anti-manipulation measure, so the number in the JSON response is an approximation rather than the exact live count. Treat it as a rough signal for comparing posts that are clearly different in popularity, not as a precise figure for close calls.
+
+**Why is `selftext` sometimes empty?**
+`selftext` only holds content for text posts. Link posts and image or video posts leave this field blank because the actual content lives elsewhere, typically in a `url` field pointing to the linked resource. A blank `selftext` usually means a different post type, not missing data.
+
+**What does `parent_id` actually tell me?**
+It identifies what a comment is replying to. A value starting with `t3_` means the comment replies directly to the post, making it top-level. A value starting with `t1_` means it replies to another comment, so it sits deeper in the thread. This prefix is the only reliable way to rebuild conversation structure from a flat row of comment data.
+
+**Can I pull more than one post at a time this way?**
+The `.json` trick works one post at a time and is meant for quick, manual checks rather than bulk collection. For pulling many posts or comments at scale, Reddit's own API with its documented Listing parameters (`after`, `before`, `limit`, `count`, `show`) is the appropriate path, and it comes with rate limits you'll need to respect.
+
+**Does Reddit Reader replace the need to look at JSON at all?**
+For reading and exporting a thread you already have open, yes. It handles the cleanup, highlighting, and Markdown export without asking you to touch raw JSON. If you need structured fields in a spreadsheet across many threads, the JSON endpoint or the official API is still the more direct route.
+
+## Conclusion
+
+The decision should come from your own workflow, not a feature list. Run the tool on one thread you already know, check whether it removes the friction you came for, and compare the result with the manual path you use today. If the free limits cover that test, stay on the free tier. If you hit them while doing real work, the one-time upgrade is easier to justify than adding another subscription.
+
+For the current product details, see [Skip the manual mapping](/tools/reddit-viewer-extension).
+
+<Card href="/tools/reddit-viewer-extension" data-umami-event="article_cta_clicked" data-umami-event-position="end" data-umami-event-tool="reddit-viewer-extension">
+
+### One thread is enough to decide
+Open a thread you already wanted to read, check the clean view, and export it once. If it saves a cleanup step, keep it; if not, uninstall.
+
+</Card>
+
+## Sources
+
+- [Reddit Reader extension page](https://www.wappkit.com/tools/reddit-viewer-extension)
+- [Reddit Reader on the Chrome Web Store](https://chromewebstore.google.com/detail/akgmihlphnhaejbhpmcjckpdogbplcng)
+- [Reddit Reader on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/jfanggdobljmlaohcldjoafnigmhfogh)
+- [Reddit Reader privacy policy](https://www.wappkit.com/privacy/reddit-reader)
+- [Reddit API documentation](https://www.reddit.com/dev/api)

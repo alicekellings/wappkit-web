@@ -1557,7 +1557,16 @@
       "type": "comparison",
       "date": "2026-12-02",
       "status": "published"
+    },
+    {
+      "id": "I-0174",
+      "intent": "actually field inside json need post reddit spreadsheet",
+      "title": "Inside a Reddit Post JSON: The Fields a Spreadsheet Actually Needs",
+      "slug": "inside-a-reddit-post-json-the-fields-a-spreadsheet-actually-needs",
+      "type": "data_study",
+      "date": "2026-12-03",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-02"
+  "updated": "2026-12-03"
 }
