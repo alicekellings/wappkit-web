@@ -161,6 +161,13 @@
       "type": "opinion",
       "template": "narrative_argument",
       "date": "2026-12-04"
+    },
+    {
+      "slug": "how-to-calculate-85-frame-fill-for-ecommerce-product-images",
+      "title": "How to Calculate 85% Frame Fill for Ecommerce Product Images",
+      "type": "tutorial",
+      "template": "step_sequence",
+      "date": "2026-12-04"
     }
   ]
 }

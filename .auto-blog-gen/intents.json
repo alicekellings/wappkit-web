@@ -1584,6 +1584,15 @@
       "type": "opinion",
       "date": "2026-12-04",
       "status": "published"
+    },
+    {
+      "id": "I-0177",
+      "intent": "calculate ecommerce fill frame imag product",
+      "title": "How to Calculate 85% Frame Fill for Ecommerce Product Images",
+      "slug": "how-to-calculate-85-frame-fill-for-ecommerce-product-images",
+      "type": "tutorial",
+      "date": "2026-12-04",
+      "status": "published"
     }
   ],
   "updated": "2026-12-04"

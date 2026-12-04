@@ -1,0 +1,103 @@
+---
+title: "How to Calculate 85% Frame Fill for Ecommerce Product Images"
+description: "Learn the exact math to scale product photos to 85% frame fill. Avoid Amazon and Etsy rejections with this practical workflow for marketplace sellers."
+date: "2026-12-04"
+published: true
+image: "/images/blog/how-to-calculate-85-frame-fill-for-ecommerce-product-images-cover.jpg"
+authors: ["wappkit-product"]
+categories: ["guides"]
+---
+Scaling a product photo to 85% frame fill comes down to two measurements and one division. Measure the longest edge of your product in pixels, divide by the canvas size you're exporting to, and multiply by 100. Land somewhere between roughly 80% and 90%, and most marketplace checkers will pass it. Once you know where to find your pixel dimensions, the whole thing takes under two minutes.
+
+It matters because Amazon, Etsy, and the rest reject images that are too small or too tightly cropped. A shirt floating in the middle third of a white square gets flagged as often as one cropped at the sleeve. Get the math right the first time and you skip a re-upload cycle that can stall a listing for a day or more while support reviews it.
+
+## What 85% Frame Fill Actually Means (and the Math Behind It)
+
+Frame fill is the percentage of the canvas your product occupies along its longest dimension  -  not its total pixel area. On a 2000x2000 canvas, a product with a 1700-pixel longest edge gives you 1700  2000  100, or 85%.
+
+Amazon's own imaging guidance says the product should fill most of the frame so it's clearly visible without crop marks or excess white space. The 85% figure has become the industry's de facto benchmark because it leaves roughly 7-8% padding on each side  -  enough to avoid edge-cropping when thumbnails get generated.
+
+This is a longest-edge calculation, not an area calculation. A product that's 85% of the frame width but only 40% of the frame height  -  a long, thin item like a spatula, for instance  -  still passes, because the checker measures the dominant dimension against the canvas, not total pixel coverage.
+
+## Before You Calculate: Prerequisites and What Breaks Without Them
+
+Three things need to be in place before you touch a scaling slider: the exact pixel dimensions of your current image, the target canvas size for the marketplace you're uploading to, and a tool that scales without resampling blur.
+
+Skip the pixel check and you'll eyeball the fill percentage  -  which is how most sellers end up at 72% or 94% instead of landing in the accepted band. Skip the canvas-size check and you're calculating against the wrong denominator entirely, assuming a 1600px canvas, say, when Amazon actually wants 2000px minimum on the longest side for zoom to activate.
+
+Each missing prerequisite fails differently. Without a pixel measurement, you're guessing at fill percentage, and the automated checker rejects the image with a vague "product too small" or "excess white space" message, no number attached to fix against. With the wrong canvas assumption, you might scale the product correctly against 1600px while the marketplace evaluates against a 2000px export, so your real fill drops below the floor even though your math looked right on paper.
+
+And if you resample without re-exporting at full resolution, you scale the product up in your editor but export at the old, smaller canvas size, keeping the pixel count below Amazon's recommended minimum.
+
+The step people usually skip is confirming the export resolution *after* scaling, not before. You can get the crop and fill percentage perfect in your editor and still ship a file that's 900px on the longest side because the export dialog defaulted back to "original size."
+
+## The Four-Phase Workflow to Hit 85% Frame Fill
+
+This is the sequence that turns a rejected image into a passing one. Each phase has one output you can verify before moving to the next.
+
+**Phase 1: Measure your current frame fill.** Open the image in any editor with a pixel ruler or crop tool that shows dimensions  -  Photoshop's rectangular marquee or free tools like GIMP both work. Draw a selection tight around the product's longest visible edge (top to bottom, or left to right, whichever is longer) and read the pixel count. Divide that by the full canvas dimension on the same axis, then multiply by 100.
+
+Checkpoint: a single percentage, say 68%, and you know which axis it was measured on.
+
+**Phase 2: Calculate your target scale factor.** If your current fill is 68% and you want 85%, divide 85 by 68 to get 1.25  -  scale the product up by 25% relative to the canvas. The math runs the other way if your product is already too large: a product at 96% fill needs a scale factor of 85  96, or about 0.885, meaning you shrink it roughly 11.5%.
+
+Checkpoint: one multiplier (above 1 to enlarge, below 1 to shrink) ready to apply.
+
+**Phase 3: Apply the scale and recenter.** Select the product layer  -  ideally already isolated on a transparent or white background  -  and apply the scale factor from Phase 2 using Free Transform or equivalent, holding the proportional-lock constraint so the item doesn't distort. Recenter the product afterward, since enlarging from a corner anchor point pushes it off-center.
+
+Checkpoint: the product is centered and the new longest-edge measurement, divided by canvas size, lands between 80% and 90%.
+
+**Phase 4: Export at the correct canvas and format.** Export at the marketplace's required canvas size, not whatever size you were editing at. Amazon calls for a longest side of at least 1,000 pixels so the zoom function activates, and most listing managers export at 2000x2000 for headroom. Save as JPEG or TIFF per the marketplace's format list, and check the file size against the platform's cap before upload.
+
+Checkpoint: the exported file opens at the exact pixel dimensions you intended, and a fresh fill-percentage measurement on that exported file  -  not the working file  -  still reads 80-90%.
+
+Here's how it plays out end to end. Say you have a green crew neck shirt photographed at 1800x1800 pixels, with the shirt's longest edge (shoulder to hem) measuring 1224 pixels. That's a fill of 1224/1800 = 68%, below the typical 80% floor. Targeting 85% gives a scale factor of 85/68 = 1.25. Scale the shirt layer by 25%, recenter, and the new longest edge becomes 1224  1.25 = 1530 pixels. Export at 1800x1800 and check: 1530/1800 = 85%. That file should clear an automated frame-fill check.
+
+![green crew neck shirt and gray crew neck shirt](/images/blog/how-to-calculate-85-frame-fill-for-ecommerce-product-images-detail.jpg)
+
+## Checkpoints, Failure Modes, and What to Automate Next
+
+Before uploading anywhere, run one final check: reopen the exported file in a fresh window, measure the product's longest edge again, and divide by canvas size one more time. This catches silent resizing bugs where an editor's export dialog overrides your working canvas without warning  -  more common than it should be in batch-export workflows.
+
+A handful of failure modes show up over and over, and each has a specific fix rather than a vague "redo the photo" answer. Measuring the wrong axis is the most common one  -  you check width when height was actually the longer dimension, which happens a lot with tall, narrow products like bottles. Always measure both axes and use the larger percentage for your target calculation.
+
+Another is scaling the canvas instead of the product layer: the whole image zooms in, background included, and fill percentage doesn't actually change. Confirm you have the product layer selected and isolated, not the full canvas, before transforming. Sometimes the product is simply too small to reach 85% without cropping - long, thin products, or ones photographed from too far back, physically can't scale that far without clipping an edge.
+
+Reshoot closer, or crop the canvas itself down to match the product's natural proportions, then re-check fill against the new, smaller canvas.
+
+And watch for export resolution dropping below the pixel floor after scaling down. Shrinking a product to meet 85% from a 96% starting point can push total resolution under 1,000px on the longest side. Starting from a higher-resolution source photo gives you headroom to scale down without losing pixel count.
+
+Once you've done this calculation manually for a batch of twenty or more images, it's worth automating. Manual measurement is accurate but slow, and most listing managers are running dozens of SKUs through revisions at once. A batch checker that reads pixel dimensions and flags fill percentage automatically removes the guesswork from Phase 1, and a desktop tool that can isolate the product from the background removes the manual masking step before Phase 3.
+
+[AI Ecom Visual Studio](/tools/ai-ecom-visual-studio) handles background isolation and scaling adjustment in one pass, for cases where a browser-based checker alone can't cut the product away from a grey or busy background. For the final pre-upload check on Amazon's primary slot specifically, the [Amazon Main Image Checker](/tools/amazon-main-image) verifies the 500px floor, 10000px ceiling, and 85% frame fill rule before you burn an upload attempt finding out it failed.
+
+## FAQ
+
+### Does the 85% rule apply to all marketplace images?
+
+Not identically everywhere. Amazon's main image guidance is the clearest documented source for the 85% figure. Etsy and eBay publish pixel-size and background requirements but are less explicit about a numeric fill percentage, so treat 85% as a safe target across platforms rather than a universal rule enforced the same way everywhere.
+
+### How do I calculate the new image size without guessing?
+
+Measure the product's current longest edge in pixels, divide by canvas size to get current fill, then divide your target fill (85) by the current fill to get a scale multiplier. Apply that multiplier to the product layer and recenter. It's the same division-then-multiplication method any basic percentage calculator uses, just applied to pixel measurements instead of generic numbers.
+
+### What happens if my product is too small to fill 85% of the frame?
+
+Long, thin, or unusually small items sometimes can't reach 85% without cropping an edge. In that case, crop the canvas itself to match the product's natural proportions, then recalculate fill against the smaller canvas. Reshooting closer to the product from the start avoids this problem entirely.
+
+## Sources
+
+- [AmazonProductImageRequirements for Office Supplies](https://www.rewarx.com/blogs/amazon-product-image-requirements-for-office-supplies)
+- [PercentageCalculator](https://percentagecalculator.net/)
+- [ProductImageBefore and After: A Teardown | HedaAI](https://hedaai.com/blog/product-image-before-after-case-study)
+
+- [Amazon Seller Central: Product Image Requirements](https://sellercentral.amazon.com/gp/help/external/G1881)
+- [Etsy Help: Adding Photos to Your Listings](https://help.etsy.com/hc/en-us/articles/115015663347)
+- [eBay Help: Adding Pictures to Listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)
+- [Shopify Help: Product Media Types](https://help.shopify.com/en/manual/products/product-media/product-media-types)
+
+## Conclusion
+
+Hitting 85% frame fill isn't guesswork once you treat it as a two-step division problem: measure your current fill, then calculate the scale factor needed to reach 85%. The workflow above takes a few minutes per image, and far less once you're checking exported files instead of eyeballing them in an editor.
+
+Run the checkpoint at every phase, especially after export  -  that's where silent resizing errors slip through. If you're processing more than a handful of SKUs a week, pair this manual method with a checker tool so you catch fill and resolution problems before the marketplace does.

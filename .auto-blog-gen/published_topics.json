@@ -229,7 +229,8 @@
     "ecom_image:topic:etsy thumbnail square crop versus landscape",
     "reddit_toolbox:intent:fields in a reddit post json response for spreadsheet users",
     "ecom_image:topic:jpeg versus png for marketplace product photos",
-    "reddit_toolbox:intent:local reddit data beats hosted dashboards for small teams"
+    "reddit_toolbox:intent:local reddit data beats hosted dashboards for small teams",
+    "ecom_image:topic:product image 85 percent frame fill calculation"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -467,7 +468,8 @@
     "square-vs-landscape-etsy-thumbnail-sizing",
     "inside-a-reddit-post-json-the-fields-a-spreadsheet-actually-needs",
     "png-vs-jpeg-3-marketplace-photo-rules",
-    "why-a-local-dataset-beats-a-hosted-dashboard-for-small-teams"
+    "why-a-local-dataset-beats-a-hosted-dashboard-for-small-teams",
+    "how-to-calculate-85-frame-fill-for-ecommerce-product-images"
   ],
   "events": [
     {
@@ -2258,6 +2260,13 @@
       "source_type": "intent",
       "slug": "why-a-local-dataset-beats-a-hosted-dashboard-for-small-teams",
       "title": "Why a Local Dataset Beats a Hosted Dashboard for Small Teams"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image 85 percent frame fill calculation",
+      "source_type": "topic",
+      "slug": "how-to-calculate-85-frame-fill-for-ecommerce-product-images",
+      "title": "How to Calculate 85% Frame Fill for Ecommerce Product Images"
     }
   ],
   "skipped_topics": [
