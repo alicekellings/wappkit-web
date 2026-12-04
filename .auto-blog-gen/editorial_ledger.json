@@ -154,6 +154,13 @@
       "type": "opinion",
       "template": "narrative_argument",
       "date": "2026-12-03"
+    },
+    {
+      "slug": "why-a-local-dataset-beats-a-hosted-dashboard-for-small-teams",
+      "title": "Why a Local Dataset Beats a Hosted Dashboard for Small Teams",
+      "type": "opinion",
+      "template": "narrative_argument",
+      "date": "2026-12-04"
     }
   ]
 }

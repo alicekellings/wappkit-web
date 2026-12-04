@@ -1575,7 +1575,16 @@
       "type": "opinion",
       "date": "2026-12-03",
       "status": "published"
+    },
+    {
+      "id": "I-0176",
+      "intent": "beat dashboard dataset host local small team",
+      "title": "Why a Local Dataset Beats a Hosted Dashboard for Small Teams",
+      "slug": "why-a-local-dataset-beats-a-hosted-dashboard-for-small-teams",
+      "type": "opinion",
+      "date": "2026-12-04",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
 }
