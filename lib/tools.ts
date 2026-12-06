@@ -112,15 +112,17 @@ export const tools: Tool[] = [
     category: "Research",
     status: "live",
     tagline:
-      "Desktop Reddit research software with a free starting mode and a license-based full unlock.",
+      "Search public subreddits, filter up to 100 posts per community, and export Reddit research on Windows.",
     shortDescription:
-      "Start with the Reddit collector for free, then unlock the full desktop workflow with a Wappkit license key.",
+      "A free Windows desktop app for Reddit research. Unlimited subreddit search, 20 post scrapes a day, and CSV or Markdown exports up to 100 rows. A $9 one-time licence removes the limits and adds analysis, media downloads and keyword alerts.",
     longDescription:
-      "Reddit Toolbox helps founders, marketers, and operators turn Reddit activity into a cleaner research workflow. The free version keeps the Reddit collector open, while the paid license unlocks the full toolbox inside the app without forcing users into a web account dashboard.",
+      "Reddit Toolbox collects public subreddit posts into one local, sortable table. Search communities by keyword, pull up to 100 posts from each of two subreddits per run, filter by keyword, score or date, and export post fields to CSV or Markdown. It is post-level research software, not a browser reader or comment-thread archive. The free tier never expires; Pro removes the daily limits and adds analysis views, image and video downloads and keyword alerts.",
     features: [
-      "Free mode keeps the Reddit collector open for hands-on evaluation",
-      "Paid activation unlocks the rest of the desktop toolbox inside the app",
-      "License retrieval and activation help live on the main Wappkit site",
+      "Unlimited subreddit search on the free tier",
+      "Up to two subreddits and 100 posts per subreddit per run",
+      "CSV and Markdown export with sorting and keyword filters",
+      "20 post scrapes, 5 author lookups and 5 AI analyses per day for free",
+      "Optional browser cookie adds scores and comment counts, and stays local",
     ],
     audience: [
       "Founders validating communities and pain points",

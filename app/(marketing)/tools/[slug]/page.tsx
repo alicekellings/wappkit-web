@@ -7,9 +7,12 @@ import {
   Check,
   CreditCard,
   Download,
+  FileDown,
   KeyRound,
   Lock,
+  Search,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
 } from "lucide-react";
 
@@ -219,97 +222,99 @@ function getToolMarketingContent(
 
   if (tool.slug === "reddit-toolbox") {
     return {
-      eyebrow: "Desktop Reddit Research Software",
+      eyebrow: "Windows Reddit research software",
       heroTitle:
-        "Turn Reddit signal into a cleaner, paid-ready research workflow.",
+        "Turn public subreddit posts into a table you can filter and export.",
       heroDescription:
-        "Reddit Toolbox lets users start with a free Reddit collection mode, prove the workflow on real communities, and then unlock the full desktop toolbox with a single Wappkit license key.",
+        "Reddit Toolbox is a Windows desktop app for researching communities, not a replacement for reading comment threads. Search subreddits, collect up to 100 posts from each of two communities per run, filter the table, and export post data to CSV or Markdown.",
       trustPoints: [
-        "Free Reddit collector included",
-        "Upgrade inside the app with one license key",
-        "No customer dashboard or forced login flow",
+        "Free tier never expires",
+        "20 scrapes, 5 author lookups and 5 AI analyses per day",
+        "No Wappkit account or web dashboard",
       ],
       stats: [
         {
-          label: "Free access",
-          value: "Reddit collector",
+          label: "Free tier",
+          value: "20 scrapes / day",
         },
         {
-          label: "Paid unlock",
+          label: "Per run",
+          value: "2 subreddits x 100 posts",
+        },
+        {
+          label: "Pro unlock",
           value: "$9 one-time",
-        },
-        {
-          label: "Activation model",
-          value: "Remote license validation",
         },
       ],
       showcaseItems: [
         {
-          label: "Reddit collector",
+          label: "Subreddit search",
           description:
-            "Open in free mode to validate communities, topics, and signal.",
+            "Search by keyword to find communities, then collect posts into one sortable table.",
         },
         {
-          label: "Advanced workflow modules",
+          label: "CSV and Markdown export",
           description:
-            "Premium functions stay locked until a valid license is activated.",
+            "Filter the table before exporting post fields. Free exports stop at 100 rows.",
+        },
+        {
+          label: "Analysis, media and alerts",
+          description:
+            "Pro adds analysis views, image and video downloads, and up to five keyword alerts.",
           locked: true,
-        },
-        {
-          label: "License status",
-          description:
-            "The app talks to Wappkit to verify the key and unlock the paid version.",
         },
       ],
       freeFeatures: [
-        "Use the Reddit collector before spending anything",
-        "Test the product on your own workflow and communities",
-        "Stay inside the desktop app without creating a web account",
+        "Unlimited subreddit search",
+        "20 post scrapes, 5 author lookups and 5 AI analyses per day",
+        "Two subreddits and up to 100 posts per subreddit per run",
+        "CSV or Markdown export capped at 100 rows",
       ],
       proFeatures: [
-        "Unlock the rest of the desktop toolbox with one $9 license key, no subscription",
-        "Validate the license remotely and activate inside the app",
-        "Recover a lost key on Wappkit with order details and purchase email",
+        "Removes the daily scrape, export and analysis limits",
+        "Adds post and subreddit analysis views",
+        "Downloads post images and Reddit video when ffmpeg is available",
+        "Adds up to five keyword alerts, checked as often as every five minutes while the app is open",
       ],
       workflow: [
         {
-          title: "Download and start with core setup",
+          title: "Search for the right communities",
           description:
-            "Install the desktop app and start with the free setup workflow, starter packs, and supported app queue.",
+            "Search subreddits by keyword and start with two communities that match one research question, not a list of vaguely related subs.",
         },
         {
-          title: "Upgrade when the workflow proves useful",
+          title: "Collect and filter posts",
           description:
-            "Buy the full version from the product page without being pushed into a bulky SaaS account model.",
+            "Pull up to 100 posts from each subreddit, then sort or filter the table by keyword, score and date.",
         },
         {
-          title: "Activate with your license key",
+          title: "Export post data",
           description:
-            "Paste the key inside the app, validate it against Wappkit, and unlock the paid version on the device.",
+            "Save the filtered table as CSV or Markdown, up to 100 rows on the free tier, then add your own tags after export.",
         },
       ],
       assurances: [
         {
-          title: "License recovery stays on your site",
+          title: "Read-only by design",
           description:
-            "Customers can retrieve the key from Wappkit using the original order details and purchase email.",
+            "The app does not post, vote, comment or message. It reads public RSS by default; an optional browser cookie adds scores and comment counts and stays on the device.",
         },
         {
-          title: "Designed for focused operators",
+          title: "Local workflow, visible requests",
           description:
-            "The product is positioned for founders, marketers, and researchers who want cleaner Reddit signal fast.",
+            "Collection runs on your Windows machine, but requests still go to Reddit and your IP is visible to Reddit, just as it is in a browser.",
         },
         {
-          title: "Checkout, docs, and support stay connected",
+          title: "Post-level research, not a comment archive",
           description:
-            "The product page, download flow, activation docs, and retrieval path all live under the same brand surface.",
+            "Exports cover post fields. For a cleaner public thread and loaded comments in Markdown, use the Reddit Reader extension instead.",
         },
       ],
       faq: [
         {
-          question: "Do I need a Wappkit account to use the paid version?",
+          question: "Is Reddit Toolbox a Reddit reader?",
           answer:
-            "No. Customers buy, receive a license key, and activate directly inside the desktop app.",
+            "No. It collects and exports post lists for research. For a cleaner public thread in the browser, use Reddit Reader. Toolbox does not export full comment threads.",
         },
         {
           question: "What does the free version include?",
@@ -319,26 +324,31 @@ function getToolMarketingContent(
         {
           question: "What unlocks after purchase?",
           answer:
-            "Pro removes the scrape, export, and analysis limits, and adds post image downloads, video download, post and subreddit analysis, and up to 5 keyword alerts checked as often as every 5 minutes while the app is open.",
+            "Pro removes the scrape, export and analysis limits, and adds post image downloads, video download, post and subreddit analysis, and up to 5 keyword alerts checked as often as every 5 minutes while the app is open.",
         },
         {
-          question: "What if the customer loses the license key?",
+          question: "Do I need a Wappkit account to use the paid version?",
           answer:
-            "They can use the Wappkit retrieval flow with the original order details and purchase email to get the key again.",
+            "No. You buy once, receive a license key, and activate it directly inside the desktop app.",
+        },
+        {
+          question: "What if I lose the license key?",
+          answer:
+            "Use the Wappkit retrieval flow with the original order details and purchase email to get the key again.",
         },
       ],
-      workspacePrimaryLabel: "Reddit collector",
+      workspacePrimaryLabel: "Post collection table",
       workspacePrimaryDescription:
-        "Free access entry point for real-world testing.",
-      workspaceSecondaryLabel: "Advanced workflow modules",
+        "Search communities, collect up to 100 posts each, and filter the result locally.",
+      workspaceSecondaryLabel: "Analysis, media and alerts",
       workspaceSecondaryDescription:
-        "Full workflow stays locked until a valid key is activated.",
-      freeSectionTitle: "Validate the Reddit workflow first",
-      proSectionTitle: "Unlock the rest of the toolbox",
+        "Pro modules unlock inside the same desktop app; no separate dashboard.",
+      freeSectionTitle: "Free tier: enough to test a real research pass",
+      proSectionTitle: "Pro: remove the limits, add analysis and alerts",
       finalCtaTitle:
-        "Start free now and move to the full version only when the workflow earns it.",
+        "Start with the free post collector, then unlock Pro only if the limits block your research.",
       finalCtaDescription:
-        "This keeps the product approachable for new users while still making the upgrade path feel like a real software purchase, not a vague sign-up funnel.",
+        "Download the Windows app, run one research pass on two communities, and compare the free limits with the job you need to finish. The $9 licence is one-time; no subscription or Wappkit account.",
     };
   }
 
@@ -1013,16 +1023,17 @@ export default function ToolDetailPage({
         <section className="mt-10 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-[1.8rem] border bg-card p-8">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Free to paid flow
+              {tool.slug === "reddit-toolbox" ? "Free vs Pro" : "Free to paid flow"}
             </p>
             <h2 className="mt-3 font-heading text-3xl text-foreground">
-              Start with a usable free entry. Upgrade only when the software
-              earns it.
+              {tool.slug === "reddit-toolbox"
+                ? "Start with the free collector. Upgrade only if the limits block the work."
+                : "Start with a usable free entry. Upgrade only when the software earns it."}
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-              This structure keeps the tool approachable for new users and makes
-              the paid version feel like a real product upgrade instead of a
-              forced login wall.
+              {tool.slug === "reddit-toolbox"
+                ? "The free tier is not a trial. It stays available with daily and row caps; Pro removes those caps and adds analysis, media downloads and keyword alerts."
+                : "This structure keeps the tool approachable for new users and makes the paid version feel like a real product upgrade instead of a forced login wall."}
             </p>
 
             <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -1105,39 +1116,41 @@ export default function ToolDetailPage({
               How it works
             </p>
             <h2 className="mt-3 font-heading text-3xl text-foreground">
-              A simple purchase and activation loop that feels like real
-              software.
+              {tool.slug === "reddit-toolbox"
+                ? "Three steps from a subreddit search to an exportable post table."
+                : "A simple purchase and activation loop that feels like real software."}
             </h2>
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {marketing.workflow.map((step, index) => (
-              <div
-                key={step.title}
-                className="rounded-3xl border border-border/70 bg-background/80 p-5"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    Step 0{index + 1}
-                  </span>
-                  <span className="rounded-full bg-orange-100 p-2 text-orange-700">
-                    {index === 0 ? (
-                      <Download className="size-4" />
-                    ) : index === 1 ? (
-                      <CreditCard className="size-4" />
-                    ) : (
-                      <KeyRound className="size-4" />
-                    )}
-                  </span>
+            {marketing.workflow.map((step, index) => {
+              const WorkflowIcon =
+                tool.slug === "reddit-toolbox"
+                  ? [Search, SlidersHorizontal, FileDown][index] ?? FileDown
+                  : [Download, CreditCard, KeyRound][index] ?? KeyRound;
+
+              return (
+                <div
+                  key={step.title}
+                  className="rounded-3xl border border-border/70 bg-background/80 p-5"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      Step 0{index + 1}
+                    </span>
+                    <span className="rounded-full bg-orange-100 p-2 text-orange-700">
+                      <WorkflowIcon className="size-4" />
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-heading text-2xl text-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                    {step.description}
+                  </p>
                 </div>
-                <h3 className="mt-4 font-heading text-2xl text-foreground">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                  {step.description}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
