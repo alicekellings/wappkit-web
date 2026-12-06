@@ -58,7 +58,7 @@ const NOTICE: Record<
 
 const WINDOWS_NOTICE = {
   title: "This is a research tool, not a reader",
-  body: "Reddit Toolbox pulls subreddit activity into a desktop workflow for tracking and export. If you came here to read public threads without an account, the Reddit Reader extension opens them in your browser and installs in one click.",
+  body: "It collects public posts into a filterable table for export. If you came to read a thread without an account, the Reddit Reader extension is the better fit.",
   href: "/tools/reddit-viewer-extension",
   label: "Open threads in your browser instead",
   target: "extension",

@@ -223,8 +223,7 @@ function getToolMarketingContent(
   if (tool.slug === "reddit-toolbox") {
     return {
       eyebrow: "Windows Reddit research software",
-      heroTitle:
-        "Turn public subreddit posts into a table you can filter and export.",
+      heroTitle: "A Reddit research table you can filter and export.",
       heroDescription:
         "Reddit Toolbox is a Windows desktop app for researching communities, not a replacement for reading comment threads. Search subreddits, collect up to 100 posts from each of two communities per run, filter the table, and export post data to CSV or Markdown.",
       trustPoints: [
@@ -748,7 +747,11 @@ export default function ToolDetailPage({
                 ) : null}
               </div>
 
-              <h1 className="mt-6 max-w-3xl font-heading text-4xl leading-tight text-foreground md:text-5xl xl:text-6xl">
+              <h1
+                className={`mt-6 max-w-3xl font-heading leading-tight text-foreground text-4xl md:text-5xl ${
+                  tool.slug === "reddit-toolbox" ? "xl:text-5xl" : "xl:text-6xl"
+                }`}
+              >
                 {marketing.heroTitle}
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
@@ -762,17 +765,6 @@ export default function ToolDetailPage({
                 <p className="mt-5 text-sm font-medium text-foreground">
                   {tool.priceNote}
                 </p>
-              ) : null}
-
-              {/*
-                Desktop/tablet placement, above the trust cards. On a phone the
-                copy above is the one that shows, so this is hidden there to
-                avoid saying the same thing twice.
-              */}
-              {tool.slug === "reddit-toolbox" ? (
-                <div className="hidden md:block">
-                  <PlatformNotice />
-                </div>
               ) : null}
 
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -794,49 +786,62 @@ export default function ToolDetailPage({
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                {tool.checkoutEnabled ? (
-                  <CheckoutButton
-                    toolSlug={tool.slug}
-                    label={tool.buyLabel}
-                    size="lg"
-                    variant="default"
-                    className="shadow-sm"
-                  />
-                ) : (
-                  <Link href={tool.buyHref}>
-                    <Button rounded="full" size="lg">
-                      {tool.buyLabel}
-                    </Button>
-                  </Link>
-                )}
                 {tool.slug === "reddit-toolbox" ? (
-                  <TrackedDownloadLink
-                    href="/api/desktop/reddit-toolbox/download?source=product-page"
-                    toolSlug={tool.slug}
-                    rounded="full"
-                    size="lg"
-                    variant="outline"
-                  >
-                    <Download className="mr-2 size-4" />
-                    {tool.downloadLabel}
-                  </TrackedDownloadLink>
-                ) : tool.slug === "ai-ecom-visual-studio" ? (
-                  <TrackedDownloadLink
-                    href={tool.downloadHref}
-                    toolSlug={tool.slug}
-                    size="lg"
-                    variant="outline"
-                  >
-                    <Download className="mr-2 size-4" />
-                    {tool.downloadLabel}
-                  </TrackedDownloadLink>
-                ) : (
-                  <Link href={tool.downloadHref}>
-                    <Button rounded="full" size="lg" variant="outline">
+                  <>
+                    <TrackedDownloadLink
+                      href="/api/desktop/reddit-toolbox/download?source=product-page"
+                      toolSlug={tool.slug}
+                      rounded="full"
+                      size="lg"
+                      variant="default"
+                      className="shadow-sm"
+                    >
                       <Download className="mr-2 size-4" />
                       {tool.downloadLabel}
-                    </Button>
-                  </Link>
+                    </TrackedDownloadLink>
+                    <CheckoutButton
+                      toolSlug={tool.slug}
+                      label={tool.buyLabel}
+                      size="lg"
+                      variant="outline"
+                    />
+                  </>
+                ) : (
+                  <>
+                    {tool.checkoutEnabled ? (
+                      <CheckoutButton
+                        toolSlug={tool.slug}
+                        label={tool.buyLabel}
+                        size="lg"
+                        variant="default"
+                        className="shadow-sm"
+                      />
+                    ) : (
+                      <Link href={tool.buyHref}>
+                        <Button rounded="full" size="lg">
+                          {tool.buyLabel}
+                        </Button>
+                      </Link>
+                    )}
+                    {tool.slug === "ai-ecom-visual-studio" ? (
+                      <TrackedDownloadLink
+                        href={tool.downloadHref}
+                        toolSlug={tool.slug}
+                        size="lg"
+                        variant="outline"
+                      >
+                        <Download className="mr-2 size-4" />
+                        {tool.downloadLabel}
+                      </TrackedDownloadLink>
+                    ) : (
+                      <Link href={tool.downloadHref}>
+                        <Button rounded="full" size="lg" variant="outline">
+                          <Download className="mr-2 size-4" />
+                          {tool.downloadLabel}
+                        </Button>
+                      </Link>
+                    )}
+                  </>
                 )}
                 <Link href={tool.docsHref}>
                   <Button rounded="full" size="lg" variant="ghost">
@@ -845,6 +850,12 @@ export default function ToolDetailPage({
                   </Button>
                 </Link>
               </div>
+
+              {tool.slug === "reddit-toolbox" ? (
+                <div className="hidden md:block">
+                  <PlatformNotice />
+                </div>
+              ) : null}
 
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
                 {marketing.stats.map((stat) => (
