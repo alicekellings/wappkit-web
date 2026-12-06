@@ -175,6 +175,13 @@
       "type": "data_study",
       "template": "measurement_report",
       "date": "2026-12-06"
+    },
+    {
+      "slug": "resolve-amazon-error-20013-10mb-image-limit-fix",
+      "title": "Resolve Amazon Error 20013: 10MB Image Limit Fix",
+      "type": "troubleshooting",
+      "template": "diagnostic_tree",
+      "date": "2026-12-06"
     }
   ]
 }

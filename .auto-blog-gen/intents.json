@@ -1602,6 +1602,15 @@
       "type": "data_study",
       "date": "2026-12-06",
       "status": "published"
+    },
+    {
+      "id": "I-0179",
+      "intent": "10mb 20013 amazon error fix image limit resolve",
+      "title": "Resolve Amazon Error 20013: 10MB Image Limit Fix",
+      "slug": "resolve-amazon-error-20013-10mb-image-limit-fix",
+      "type": "troubleshooting",
+      "date": "2026-12-06",
+      "status": "published"
     }
   ],
   "updated": "2026-12-06"
