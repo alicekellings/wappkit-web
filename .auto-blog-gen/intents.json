@@ -1593,7 +1593,16 @@
       "type": "tutorial",
       "date": "2026-12-04",
       "status": "published"
+    },
+    {
+      "id": "I-0178",
+      "intent": "actually analytic measure number subreddit",
+      "title": "Subreddit Analytics: What Those Numbers Actually Measure",
+      "slug": "subreddit-analytics-what-those-numbers-actually-measure",
+      "type": "data_study",
+      "date": "2026-12-06",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-06"
 }

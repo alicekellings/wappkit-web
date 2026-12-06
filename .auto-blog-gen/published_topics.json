@@ -230,7 +230,8 @@
     "reddit_toolbox:intent:fields in a reddit post json response for spreadsheet users",
     "ecom_image:topic:jpeg versus png for marketplace product photos",
     "reddit_toolbox:intent:local reddit data beats hosted dashboards for small teams",
-    "ecom_image:topic:product image 85 percent frame fill calculation"
+    "ecom_image:topic:product image 85 percent frame fill calculation",
+    "reddit_toolbox:intent:what reddit analytics numbers actually measure before you trust them"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -469,7 +470,8 @@
     "inside-a-reddit-post-json-the-fields-a-spreadsheet-actually-needs",
     "png-vs-jpeg-3-marketplace-photo-rules",
     "why-a-local-dataset-beats-a-hosted-dashboard-for-small-teams",
-    "how-to-calculate-85-frame-fill-for-ecommerce-product-images"
+    "how-to-calculate-85-frame-fill-for-ecommerce-product-images",
+    "subreddit-analytics-what-those-numbers-actually-measure"
   ],
   "events": [
     {
@@ -2267,6 +2269,22 @@
       "source_type": "topic",
       "slug": "how-to-calculate-85-frame-fill-for-ecommerce-product-images",
       "title": "How to Calculate 85% Frame Fill for Ecommerce Product Images"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "save reddit thread before deletion",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'save reddit thread before deletion' overlaps existing posts: How to Export a Reddit Thread to Markdown (3 Ways) (0.60); How to See Deleted Reddit Comments in 2026 (0.60); Reddit Comment Search: How to Find the Right Comments in 2026 (0.60)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "what reddit analytics numbers actually measure before you trust them",
+      "source_type": "intent",
+      "slug": "subreddit-analytics-what-those-numbers-actually-measure",
+      "title": "Subreddit Analytics: What Those Numbers Actually Measure"
     }
   ],
   "skipped_topics": [
@@ -2285,6 +2303,7 @@
     "ecom_image:keyword:product image resizer",
     "reddit_toolbox:intent:alert rule vs multireddit vs saved search terms confused",
     "reddit_toolbox:intent:reddit toolbox alerts vs f5bot vs reddits saved searches",
-    "reddit_toolbox:intent:why reddit research needs a local export not another dashboard"
+    "reddit_toolbox:intent:why reddit research needs a local export not another dashboard",
+    "reddit_toolbox:intent:save reddit thread before deletion"
   ]
 }

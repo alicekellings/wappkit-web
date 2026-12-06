@@ -168,6 +168,13 @@
       "type": "tutorial",
       "template": "step_sequence",
       "date": "2026-12-04"
+    },
+    {
+      "slug": "subreddit-analytics-what-those-numbers-actually-measure",
+      "title": "Subreddit Analytics: What Those Numbers Actually Measure",
+      "type": "data_study",
+      "template": "measurement_report",
+      "date": "2026-12-06"
     }
   ]
 }
