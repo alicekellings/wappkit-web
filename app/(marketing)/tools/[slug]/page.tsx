@@ -20,7 +20,7 @@ import { getToolBySlug, tools } from "@/lib/tools";
 import { constructMetadata } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { TrackedDownloadLink } from "@/components/analytics/tracked-download-link";
-import { CheckoutButton } from "@/components/forms/checkout-button";
+import { DesktopOnlyCheckout } from "@/components/forms/desktop-only-checkout";
 import { PlatformNotice } from "@/components/marketing/platform-notice";
 
 export const dynamicParams = false;
@@ -799,7 +799,7 @@ export default function ToolDetailPage({
                       <Download className="mr-2 size-4" />
                       {tool.downloadLabel}
                     </TrackedDownloadLink>
-                    <CheckoutButton
+                    <DesktopOnlyCheckout
                       toolSlug={tool.slug}
                       label={tool.buyLabel}
                       size="lg"
@@ -809,7 +809,7 @@ export default function ToolDetailPage({
                 ) : (
                   <>
                     {tool.checkoutEnabled ? (
-                      <CheckoutButton
+                      <DesktopOnlyCheckout
                         toolSlug={tool.slug}
                         label={tool.buyLabel}
                         size="lg"

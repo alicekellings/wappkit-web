@@ -1,27 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type Platform = "windows" | "mac" | "linux" | "android" | "ios" | "other";
-
-function detect(): Platform {
-  const ua = navigator.userAgent;
-  const touch = navigator.maxTouchPoints > 1;
-
-  // iPadOS 13+ sends a desktop Mac UA, so touch has to break the tie.
-  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && touch)) return "ios";
-  if (/iPhone|iPod/.test(ua)) return "ios";
-  if (/Android/.test(ua)) return "android";
-  if (/Windows/.test(ua)) return "windows";
-  if (/Macintosh|Mac OS X/.test(ua)) return "mac";
-  if (/Linux|X11|CrOS/.test(ua)) return "linux";
-  return "other";
-}
+import { useDevicePlatform, type DevicePlatform } from "@/hooks/use-device-platform";
 
 const NOTICE: Record<
-  Exclude<Platform, "windows">,
+  Exclude<DevicePlatform, "windows">,
   { body: string; href: string; label: string; target: string }
 > = {
   mac: {
@@ -78,11 +63,7 @@ const WINDOWS_NOTICE = {
  * crawlers and there is no hydration mismatch.
  */
 export function PlatformNotice() {
-  const [platform, setPlatform] = useState<Platform | null>(null);
-
-  useEffect(() => {
-    setPlatform(detect());
-  }, []);
+  const platform = useDevicePlatform();
 
   if (!platform) return null;
 
