@@ -1611,7 +1611,16 @@
       "type": "troubleshooting",
       "date": "2026-12-06",
       "status": "published"
+    },
+    {
+      "id": "I-0180",
+      "intent": "100 background photo photoshop product walmart white",
+      "title": "Walmart Product Photos: 100% White Backgrounds in Photoshop",
+      "slug": "walmart-product-photos-100-white-backgrounds-in-photoshop",
+      "type": "teardown",
+      "date": "2026-12-07",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-06"
+  "updated": "2026-12-07"
 }

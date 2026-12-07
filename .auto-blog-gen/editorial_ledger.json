@@ -182,6 +182,13 @@
       "type": "troubleshooting",
       "template": "diagnostic_tree",
       "date": "2026-12-06"
+    },
+    {
+      "slug": "walmart-product-photos-100-white-backgrounds-in-photoshop",
+      "title": "Walmart Product Photos: 100% White Backgrounds in Photoshop",
+      "type": "teardown",
+      "template": "diagnostic_tree",
+      "date": "2026-12-07"
     }
   ]
 }

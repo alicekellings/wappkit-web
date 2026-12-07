@@ -232,7 +232,8 @@
     "reddit_toolbox:intent:local reddit data beats hosted dashboards for small teams",
     "ecom_image:topic:product image 85 percent frame fill calculation",
     "reddit_toolbox:intent:what reddit analytics numbers actually measure before you trust them",
-    "ecom_image:topic:amazon image error 20013 file size limit"
+    "ecom_image:topic:amazon image error 20013 file size limit",
+    "ecom_image:topic:walmart product photo pure white background"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -473,7 +474,8 @@
     "why-a-local-dataset-beats-a-hosted-dashboard-for-small-teams",
     "how-to-calculate-85-frame-fill-for-ecommerce-product-images",
     "subreddit-analytics-what-those-numbers-actually-measure",
-    "resolve-amazon-error-20013-10mb-image-limit-fix"
+    "resolve-amazon-error-20013-10mb-image-limit-fix",
+    "walmart-product-photos-100-white-backgrounds-in-photoshop"
   ],
   "events": [
     {
@@ -2312,6 +2314,13 @@
       "source_type": "topic",
       "slug": "resolve-amazon-error-20013-10mb-image-limit-fix",
       "title": "Resolve Amazon Error 20013: 10MB Image Limit Fix"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "walmart product photo pure white background",
+      "source_type": "topic",
+      "slug": "walmart-product-photos-100-white-backgrounds-in-photoshop",
+      "title": "Walmart Product Photos: 100% White Backgrounds in Photoshop"
     }
   ],
   "skipped_topics": [
