@@ -1620,7 +1620,16 @@
       "type": "teardown",
       "date": "2026-12-07",
       "status": "published"
+    },
+    {
+      "id": "I-0181",
+      "intent": "10mb 2048px keep photo product rule under",
+      "title": "2048px Rule: Keep Product Photos Under 10MB",
+      "slug": "2048px-rule-keep-product-photos-under-10mb",
+      "type": "case_study",
+      "date": "2026-12-08",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

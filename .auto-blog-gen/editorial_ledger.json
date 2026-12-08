@@ -189,6 +189,13 @@
       "type": "teardown",
       "template": "diagnostic_tree",
       "date": "2026-12-07"
+    },
+    {
+      "slug": "2048px-rule-keep-product-photos-under-10mb",
+      "title": "2048px Rule: Keep Product Photos Under 10MB",
+      "type": "case_study",
+      "template": "measurement_report",
+      "date": "2026-12-08"
     }
   ]
 }

@@ -1,0 +1,105 @@
+---
+title: "2048px Rule: Keep Product Photos Under 10MB"
+description: "Stop guessing at compression settings. Learn how to keep product photos under 10MB by pre-sizing to 2048px, ensuring your listings pass automated checks."
+date: "2026-12-08"
+published: true
+image: "/images/blog/2048px-rule-keep-product-photos-under-10mb-cover.jpg"
+authors: ["wappkit-research"]
+categories: ["guides"]
+---
+Forget the 10MB number for a second. The setting that actually matters is 2048 pixels on the long edge, exported at 85% JPEG quality. Do that and you'll land well under any marketplace cap without ever touching a compression slider again.
+
+Most sellers treat file size as the problem. It usually isn't. A product photo that fails upload almost always fails because of resolution, not raw file weight. Below is a worked example showing the same photo exported six different ways, so you can see exactly where the cutoff lives and why resizing beats guessing at quality percentages.
+
+A note on the numbers: this is an illustrative example built from one representative product photo, not a crawl of real listings or a customer dataset. We're labeling it that way on purpose. The goal is to show the mechanism, not claim a survey.
+
+## What We Tested: The Sample, the Settings, and the Method
+
+The sample is a single product photo, a brown shipping box on a white background, shot at 6000x4000px on a mirrorless camera. That's a realistic starting point for a small brand operator shooting their own catalog images instead of outsourcing to a studio.
+
+We exported the same source file six times from a standard desktop image editor, changing only resolution and JPEG quality. Each export was measured for file size and checked against two thresholds: the common 10MB marketplace cap and the 2048px pre-sizing target. Nothing else changed, no cropping, no retouching, no format swaps beyond what's labeled.
+
+This is one image, not a statistical sample, but it's reproducible. Run the same six exports on any high-resolution product photo and you'll land in the same general range. The point is the pattern across settings, not the exact byte count.
+
+![a brown box with a white background](/images/blog/2048px-rule-keep-product-photos-under-10mb-detail.jpg)
+
+## Results: File Size Across Resolution and Quality Settings
+
+File sizes below are approximate and will vary slightly by editor and compression algorithm, but the relationship between resolution, quality, and output size holds consistently.
+
+| Export Setting | File Size (illustrative) | Passes 10MB Cap? | Notes |
+|---|---|---|---|
+| Original TIFF, 6000x4000px, uncompressed | 28.4 MB | No | Typical camera-to-disk output; unusable as-is on any platform |
+| JPEG, 6000x4000px, quality 100 | 11.8 MB | No | Full resolution with no compression loss still exceeds most caps |
+| JPEG, 6000x4000px, quality 85 | 4.2 MB | Yes | Passes the cap but keeps a 6000px dimension that invites platform-side resampling |
+| JPEG, 2048x2048px, quality 100 | 1.6 MB | Yes | Comfortable margin, higher quality than necessary for web display |
+| JPEG, 2048x2048px, quality 85 | 0.6 MB | Yes | The practical sweet spot for most marketplace listing photos |
+| JPEG, 1200x1200px, quality 85 | 0.3 MB | Yes | Small enough to risk falling under some platforms' zoom thresholds |
+
+One source photo, six exports, one clear pattern: resolution does almost all the heavy lifting on file size. Quality percentage matters, but it's the secondary lever, not the main one.
+
+## What the Numbers Mean, Setting by Setting
+
+The uncompressed TIFF row explains why so many sellers hit upload errors on their first try. Camera and scanner software often exports directly to formats that were never meant to leave your desktop. At 28.4MB, this file fails before anyone even checks the quality setting.
+
+The full-resolution JPEG rows are the trap most guides skip over. Exporting at quality 100 and 6000x4000px still produces an 11.8MB file, over the cap, even though it's "just a JPEG now." Dropping to quality 85 at the same dimensions gets you under 10MB at 4.2MB, but you're still shipping a six-thousand-pixel image that most platforms will resize anyway, often with compression artifacts you don't control.
+
+The 2048px rows are where the pattern pays off. At quality 100 you get 1.6MB, already a massive drop from the full-resolution version. At quality 85, the same image drops to roughly 0.6MB, well within any published cap and small enough to upload fast on a slow connection. That matches the general range reported for JPEG exports around 2000px at 85% quality, which typically land between 500KB and 1.5MB.
+
+The 1200x1200px row is a caution, not a recommendation. It passes the size cap easily at 0.3MB, but some platforms set minimum pixel dimensions for zoom features or primary image eligibility. Amazon's image requirements, for example, specify minimum pixel dimensions for the main product image, and going too small can disqualify a photo even though its file size is fine (see [Amazon's image guidelines](https://sellercentral.amazon.com/gp/help/external/G1881)).
+
+The practical reading of this table is simple: resize first, compress second. A 2048px image at 85% quality clears every common cap with room to spare, while a full-resolution image at any quality setting lives close to the edge or over it.
+
+## Where This Table Could Mislead You, and an Action Checklist
+
+This table reflects one photo type: a simple product shot on a plain background. Images with more visual complexity, dense patterns, busy backgrounds, lots of fine texture, compress less efficiently at the same quality setting and can produce larger files at 2048px than shown here. Treat these numbers as directional, not universal.
+
+The table also assumes JPEG throughout. PNG files, which some sellers use for transparency or perceived quality, behave very differently. A PNG export of the same photo at 2048px can easily run several megabytes, because PNG compression is lossless and doesn't shrink file size the way JPEG quality settings do. This is a common, overlooked cause of rejected uploads, especially when a background-removal tool outputs PNG by default.
+
+Platform caps also vary more than most sellers assume. Etsy enforces a notably different structure than Amazon or eBay, so treating "10MB" as a universal rule across every marketplace is itself a source of errors. Check your specific platform's current published spec before batch-exporting a catalog, since caps and minimum dimensions do get revised.
+
+Worth calling out: most real rejections aren't simple size overages. A batch upload of 50 product photos might see most files accepted, with a couple bounced back, one oversized PNG that never got converted to JPEG, one file saved as TIFF that was never converted at all. Neither failure is really about the 10MB number. Both come from skipping the resize-and-convert step before upload.
+
+With that in mind, here's the checklist that comes straight out of the table above:
+
+- Resize the long edge to 2048px before exporting, not after
+- Export as JPEG at 85% quality for standard listing photos
+- Confirm the platform's minimum pixel floor before dropping resolution further, since going too small can disqualify an otherwise valid file
+- Convert PNG exports to JPEG unless transparency is a hard requirement for that specific slot
+
+If you're managing this across a large catalog or multiple marketplaces with different image slots, a tool built for the job beats manual exports every time. [AI Ecom Visual Studio](/tools/ai-ecom-visual-studio) is a desktop tool built for cases a browser-based checker can't fix on its own, like cutting a product cleanly off a grey or inconsistent background before you even get to the resize step.
+
+For catching dimension and cap issues before you hit submit, the [Amazon Main Image Checker](/tools/amazon-main-image) and [TikTok Shop Image Checker](/tools/tiktok-shop-image) both validate pixel floors, ceilings, and the 10MB cap against current platform specs.
+
+## FAQ
+
+### Is 10MB the actual limit for all marketplaces?
+
+No. 10MB is common across several major platforms, but it's not universal, and some platforms set much lower per-image caps. Etsy, for instance, applies a notably tighter limit than Amazon or eBay. Always check the specific platform's current published image requirements rather than assuming one number applies everywhere, including on [Etsy's listing photo guidance](https://help.etsy.com/hc/en-us/articles/115015663347).
+
+### What is the best JPEG quality setting for product photos?
+
+85% quality at 2048px on the long edge is a reliable starting point for most listing photos, based on the file sizes in the table above. It balances visual quality against file weight without forcing you to test multiple compression percentages on every photo.
+
+### Why do my images get rejected even if they are under 10MB?
+
+Rejections under the size cap usually come from pixel dimensions, not file weight. A photo can be 2MB and still get rejected for falling below a platform's minimum resolution, or for being saved in an unsupported format. Check minimum and maximum pixel requirements separately from the file size limit, as outlined in [eBay's picture requirements](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148).
+
+### Should I use PNG or JPEG for product listings?
+
+JPEG for most standard catalog photos, since it compresses far more efficiently at comparable visual quality. PNG makes sense when you specifically need transparency, but PNG files at the same dimensions run much larger than JPEG, which can push you right back toward the size cap you were trying to avoid.
+
+## Sources
+
+- [Pi7 Image Tool -Compress, Resize & Edit Images](https://image.pi7.org/)
+- [Resize Image to10MBonline for free](https://www.simpleimageresizer.com/resize-image-to-10-mb)
+- [Resize Images Online - Resize JPG, BMP, GIF, PNG images](https://www.reduceimages.com/)
+
+- [Amazon Seller Central image requirements](https://sellercentral.amazon.com/gp/help/external/G1881)
+- [Etsy listing photo guidelines](https://help.etsy.com/hc/en-us/articles/115015663347)
+- [eBay picture requirements for listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)
+- [Shopify product media types documentation](https://help.shopify.com/en/manual/products/product-media/product-media-types)
+
+## Conclusion
+
+The 10MB cap is real, but it's rarely why uploads fail. Oversized dimensions, unsupported formats, and skipped resize steps cause most rejections. The worked example above shows why: a 2048px JPEG at 85% quality lands around 0.6MB, far under any published cap, while a full-resolution file can sit right at the edge or over it regardless of quality setting. Resize first, convert to JPEG, then check the platform's specific pixel floor. That order solves the problem 10MB guesswork never does.

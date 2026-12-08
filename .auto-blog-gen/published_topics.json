@@ -233,7 +233,8 @@
     "ecom_image:topic:product image 85 percent frame fill calculation",
     "reddit_toolbox:intent:what reddit analytics numbers actually measure before you trust them",
     "ecom_image:topic:amazon image error 20013 file size limit",
-    "ecom_image:topic:walmart product photo pure white background"
+    "ecom_image:topic:walmart product photo pure white background",
+    "ecom_image:topic:product photo file size under 10mb compression"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -475,7 +476,8 @@
     "how-to-calculate-85-frame-fill-for-ecommerce-product-images",
     "subreddit-analytics-what-those-numbers-actually-measure",
     "resolve-amazon-error-20013-10mb-image-limit-fix",
-    "walmart-product-photos-100-white-backgrounds-in-photoshop"
+    "walmart-product-photos-100-white-backgrounds-in-photoshop",
+    "2048px-rule-keep-product-photos-under-10mb"
   ],
   "events": [
     {
@@ -2321,6 +2323,13 @@
       "source_type": "topic",
       "slug": "walmart-product-photos-100-white-backgrounds-in-photoshop",
       "title": "Walmart Product Photos: 100% White Backgrounds in Photoshop"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product photo file size under 10mb compression",
+      "source_type": "topic",
+      "slug": "2048px-rule-keep-product-photos-under-10mb",
+      "title": "2048px Rule: Keep Product Photos Under 10MB"
     }
   ],
   "skipped_topics": [
