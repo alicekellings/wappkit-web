@@ -1629,7 +1629,16 @@
       "type": "case_study",
       "date": "2026-12-08",
       "status": "published"
+    },
+    {
+      "id": "I-0182",
+      "intent": "alt compliance filename image rule shopify text",
+      "title": "Shopify Image Alt Text: 5 Filename Rules for Compliance",
+      "slug": "shopify-image-alt-text-5-filename-rules-for-compliance",
+      "type": "glossary",
+      "date": "2026-12-09",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
 }

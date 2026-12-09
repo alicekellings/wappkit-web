@@ -234,7 +234,8 @@
     "reddit_toolbox:intent:what reddit analytics numbers actually measure before you trust them",
     "ecom_image:topic:amazon image error 20013 file size limit",
     "ecom_image:topic:walmart product photo pure white background",
-    "ecom_image:topic:product photo file size under 10mb compression"
+    "ecom_image:topic:product photo file size under 10mb compression",
+    "ecom_image:topic:product image alt text and filename conventions"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -477,7 +478,8 @@
     "subreddit-analytics-what-those-numbers-actually-measure",
     "resolve-amazon-error-20013-10mb-image-limit-fix",
     "walmart-product-photos-100-white-backgrounds-in-photoshop",
-    "2048px-rule-keep-product-photos-under-10mb"
+    "2048px-rule-keep-product-photos-under-10mb",
+    "shopify-image-alt-text-5-filename-rules-for-compliance"
   ],
   "events": [
     {
@@ -2330,6 +2332,40 @@
       "source_type": "topic",
       "slug": "2048px-rule-keep-product-photos-under-10mb",
       "title": "2048px Rule: Keep Product Photos Under 10MB"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product photo background check",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'product photo background check' overlaps existing posts: 2048px Rule: Keep Product Photos Under 10MB (0.75); Crop 1000px Product Images to Square with CSS object-fit (0.75); How to Fix eBay Listing Images Over 12MB Without Losing Quality (0.75)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "amazon main image size",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'amazon main image size' overlaps existing posts: Fixing Amazon's 2000px Main Image Requirement (0.75); 10000px Amazon Image Compression Workflow (0.50); Crop 1000px Product Images to Square with CSS object-fit (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "shopify product image 2048px recommended width",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'shopify product image 2048px recommended width' overlaps existing posts: Shopify Product Image Size: Why 5000px Is Rarely the Right Choice (0.67); 10000px Amazon Image Compression Workflow (0.33); 2048px Rule: Keep Product Photos Under 10MB (0.33)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image alt text and filename conventions",
+      "source_type": "topic",
+      "slug": "shopify-image-alt-text-5-filename-rules-for-compliance",
+      "title": "Shopify Image Alt Text: 5 Filename Rules for Compliance"
     }
   ],
   "skipped_topics": [
@@ -2351,6 +2387,9 @@
     "reddit_toolbox:intent:why reddit research needs a local export not another dashboard",
     "reddit_toolbox:intent:save reddit thread before deletion",
     "ecom_image:topic:temu product image background audit rule",
-    "ecom_image:keyword:amazon image checker"
+    "ecom_image:keyword:amazon image checker",
+    "ecom_image:keyword:product photo background check",
+    "ecom_image:keyword:amazon main image size",
+    "ecom_image:topic:shopify product image 2048px recommended width"
   ]
 }

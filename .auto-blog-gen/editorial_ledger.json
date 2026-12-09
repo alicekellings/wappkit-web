@@ -196,6 +196,13 @@
       "type": "case_study",
       "template": "measurement_report",
       "date": "2026-12-08"
+    },
+    {
+      "slug": "shopify-image-alt-text-5-filename-rules-for-compliance",
+      "title": "Shopify Image Alt Text: 5 Filename Rules for Compliance",
+      "type": "glossary",
+      "template": "decision_matrix",
+      "date": "2026-12-09"
     }
   ]
 }
