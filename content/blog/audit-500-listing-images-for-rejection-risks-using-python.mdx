@@ -1,0 +1,101 @@
+---
+title: "Audit 500 Listing Images for Rejection Risks Using Python"
+description: "Stop listing suppression before it happens. Learn a practical workflow to audit product images against Amazon, Etsy, and Walmart specs to ensure first-upload."
+date: "2026-12-11"
+published: true
+image: "/images/blog/audit-500-listing-images-for-rejection-risks-using-python-cover.jpg"
+authors: ["wappkit-product"]
+categories: ["guides"]
+---
+Rejected listing images cost you ranking position before a human ever sees them. The fix is a Python audit script that checks every image in your catalog against each marketplace's published specs, flags anything out of tolerance, and hands you a prioritized fix list before you re-upload anything.
+
+For a catalog of 500 SKUs with 2-4 images each, the full audit  -  export, spec checks, visual risk scan, report  -  runs in under an hour on a laptop. Reviewing the flagged subset by hand takes another 2-3 hours, and that's the real bottleneck, not the script. Most sellers skip this manual review and just trust the pass/fail output, which is how plastic-looking or oddly-cropped images slip through: they pass dimension checks fine but still get de-ranked by automated listing agents.
+
+Below is the full procedure  -  what you need before starting, the four audit phases, how to confirm each one actually worked, where this tends to break, and what's worth automating once you've proven the manual version works.
+
+## Prerequisites and What Breaks Without Them
+
+You need four things before running this audit: Python 3.9 or newer, the Pillow library (`pip install Pillow`), a local folder or export of your current listing images with filenames that map back to SKU or ASIN, and a reference sheet of the actual spec limits for each marketplace you sell on.
+
+Skip the reference sheet and the script will run fine but flag nothing meaningful  -  you'll be comparing images against guesses instead of published limits. Amazon's main image policy, for instance, requires a pure white background (RGB 255,255,255) and no text, graphics, or watermarks on the primary image, per [Amazon's image requirements](https://sellercentral.amazon.com/gp/help/external/G1881). Miss that in your reference sheet and your script will happily pass images that Amazon's automated review still rejects.
+
+You also need write access to a working directory where the script can output CSV reports. Without it, you're stuck with console output you can't sort or hand off to a team. If you manage listings across Amazon, Etsy, and Walmart, build a small Python dictionary of specs per platform before writing any check logic. The shortcut people take here is hardcoding one platform's rules and then wondering why Etsy images get flagged as broken when they're actually fine by Etsy's own standards.
+
+**Checkpoint:** Run `python --version` and `pip show Pillow` in your terminal. You should see Python 3.9+ and a Pillow version number. If either command errors, fix the environment before touching Phase 1.
+
+## Phase 1 and Phase 2: Inventory Export and Spec Checks
+
+**Phase 1: Build the image inventory.** Write a script that walks your image folder with `os.walk()`, opens each file with Pillow's `Image.open()`, and records filename, pixel width, pixel height, file size in bytes, color mode (RGB vs CMYK), and DPI into a single CSV row per image. This gives you one source of truth instead of checking files one by one in Finder or Explorer.
+
+For 500 images across multiple SKUs, the output CSV typically runs 500-2000 rows, depending on how many images per listing you're auditing.
+
+**Checkpoint:** Open the CSV and confirm the row count matches your actual file count (`ls your_folder | wc -l` on Mac/Linux, or `(Get-ChildItem your_folder).Count` in PowerShell). A mismatch usually means your walk function is skipping subfolders or missing a file extension in your filter list.
+
+**Phase 2: Run marketplace spec checks.** For each row, compare pixel dimensions, file size, and aspect ratio against the limits for every marketplace you're auditing. Amazon's main image guidance calls for images at least 1000px on the longest side so zoom works, with the product filling 85% or more of the frame. Etsy's [listing photo guidelines](https://help.etsy.com/hc/en-us/articles/115015663347) recommend a minimum of 2000px on the shortest side for crisp zoom rendering  -  noticeably stricter than Amazon's floor.
+
+Walmart's requirements differ again. The [Walmart image guidelines](https://marketplacelearn.walmart.com/guides/Item+setup/Item+content,+imagery,+and+media/Product-detail-page:-Image-guidelines-&-requirements) call for a 2200px square target on main images with a 5 MB file size cap, so an image that clears Amazon's checks can still blow past Walmart's size limit if it was exported as an uncompressed PNG.
+
+Running these checks per platform, rather than against one blended spec, is what surfaces cross-platform failures early. The [Walmart main image checker](/tools/walmart-main-image) applies this exact 2200px and 5 MB logic if you want a quick manual spot-check alongside your script.
+
+Add a `status` column per platform: pass, fail, or warning (close to a limit but not over it). Warnings matter because specs tighten over time, and an image sitting at 1990px against a 2000px Etsy minimum will fail the moment Etsy enforces that floor more strictly.
+
+**Checkpoint:** Filter the CSV by any platform's fail column. You should see a non-zero count for at least one platform if your catalog has any legacy images uploaded before current specs existed. A zero-fail result across all platforms on a 500-image catalog is unusual  -  worth a manual spot-check to confirm your thresholds are actually being applied in the comparison logic.
+
+## Phase 3 and Phase 4: Visual Risk Scan and Exception Report
+
+**Phase 3: Scan for visual risk signals beyond raw specs.** Dimension and file size checks catch the hard rejections, but automated shopping agents in 2026 increasingly de-rank images that pass every spec check yet still look synthetic, overly glossy, or disconnected from real product texture. This isn't a binary pass/fail in the traditional sense, which is exactly why sellers miss it.
+
+Use Pillow to sample pixel values across the image border and check whether a "white" background actually sits at something like RGB 250,248,245  -  a common artifact of JPEG compression or inconsistent color profiles. Also check color mode via Pillow's `.mode` attribute, since marketplaces expect RGB and CMYK files often render with shifted colors after upload.
+
+Flag any image where the background sample deviates more than roughly 10 points from pure white per channel. That's typically the line between "looks white to the eye" and "fails an automated whiteness check." This won't catch every stylistic issue an AI ranking agent might penalize, but it catches the measurable proxy  -  background and color consistency correlate strongly with the flat, overly smooth look these systems flag.
+
+**Checkpoint:** Your script should output a second column, `visual_risk`, with values like clean, background_drift, or wrong_color_mode. Spot-check five images flagged as background_drift by opening them manually. Most should show a visibly off-white or gray-tinted background  -  not a false positive rate above roughly one in five.
+
+**Phase 4: Generate the prioritized exception report.** Merge the spec-check and visual-risk columns into one master CSV, sorted by severity: hard fails first (wrong dimensions, oversized files, wrong color mode), then warnings, then visual risk flags. This becomes your action list instead of a raw data dump.
+
+Add a final column estimating fix type  -  resize, re-export, re-shoot, or recrop. Resize and re-export fixes can often be batch-processed with Pillow directly. Re-shoot flags, usually tied to visual risk or framing issues, need to go to whoever handles photography or your AI image generation workflow.
+
+**Checkpoint:** The exception report should have a row count meaningfully lower than your total inventory count, since passing images shouldn't appear. If nearly everything shows up flagged, your thresholds are probably too strict or misconfigured, not your catalog genuinely failing en masse.
+
+## Failure Modes and What to Automate Next
+
+A few failure patterns show up again and again in this kind of audit. Images exported from design tools in CMYK will often look fine on screen but shift noticeably after upload, since Amazon, Etsy, and Walmart all expect RGB. The fix is a batch conversion pass with Pillow's `.convert('RGB')` applied to every flagged file  -  not a manual Photoshop fix per image.
+
+Another recurring issue is file size inflation from uncompressed PNG exports, where a JPEG would hit the same visual quality at a fraction of the size. eBay's own [picture requirements](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148) note that oversized or improperly formatted images can affect how listings display, so a batch re-export at JPEG quality 85-90 usually solves both the size problem and keeps acceptable fidelity.
+
+Aspect ratio mismatches are a third common failure. An image cropped to 4:5 for one marketplace can fail a strict square requirement elsewhere. The [Temu product image checker](/tools/temu-product-image) covers the 800px square minimum and 1340x1785 apparel ratio specifically  -  a useful manual reference if you sell apparel across platforms with different expectations.
+
+Once this manual workflow is proven on a sample batch, the next step is scheduling it to run weekly against your live image folder instead of ad hoc. You can also wire the spec-check logic into your pre-upload process so flagged images never reach the marketplace in the first place  -  which is the function tools like the [Shopify product image checker](/tools/shopify-product-image) and AI Ecom Visual Studio are built for, if you'd rather not maintain the script yourself.
+
+## FAQ
+
+### What are the most common reasons for Amazon main image rejection?
+
+Non-white backgrounds, visible text or watermarks on the main image, products that don't fill at least 85% of the frame, and images below the minimum pixel threshold for zoom functionality are the recurring causes, per Amazon's published image requirements.
+
+### Do AI-generated product images face higher rejection rates?
+
+AI-generated images aren't rejected for being AI-made, but they're more prone to the glossy, overly smooth background artifacts that automated ranking agents flag as low-quality  -  which is why the visual risk scan in Phase 3 matters alongside raw spec compliance.
+
+### How often should I re-audit my existing listing images?
+
+A monthly audit catches spec changes and gradual catalog drift from new uploads. If you're adding more than 20-30 new images a week, run the script weekly instead, before issues accumulate across listings.
+
+### Can I use the same image specs for Etsy and Amazon?
+
+No. Etsy recommends a 2000px minimum on the shortest side while Amazon's floor is lower at 1000px, and background and framing rules differ enough that a single blended spec sheet will misclassify images on at least one platform.
+
+## Sources
+
+- [Adobe Stock Similar AIImageRejectionIssue - Reasons... - YouTube](https://www.youtube.com/watch?v=qCVmMDDh12s)
+- [AI AgentsRejectPlastic ProductImages(2026 Guide)](https://www.rewarx.com/blogs/ai-agents-reject-plastic-looking-product-imagery)
+- [AmazonListingImages: Before & After Fixes That Help Improve...](https://www.linkedin.com/posts/serj-t-257431224_amazon-listing-images-before-after-fixes-activity-7471133586511818752-uvCB)
+
+- [Amazon Seller Central: Product Image Requirements](https://sellercentral.amazon.com/gp/help/external/G1881)
+- [Etsy Help: Listing Photo Guidelines](https://help.etsy.com/hc/en-us/articles/115015663347)
+- [eBay Help: Adding Pictures to Listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)
+- [Walmart Marketplace Learn: Image Guidelines and Requirements](https://marketplacelearn.walmart.com/guides/Item+setup/Item+content,+imagery,+and+media/Product-detail-page:-Image-guidelines-&-requirements)
+
+## Conclusion
+
+A Python audit script won't replace human judgment on product photography, but it closes the gap between "looks fine to me" and "meets the actual published spec." Run the four phases in order, confirm each checkpoint before moving on, and treat visual risk flags as seriously as hard dimension failures. If you'd rather have this running continuously without maintaining the script yourself, [Get AI Ecom Visual Studio](/tools/ai-ecom-visual-studio) and apply the same spec logic at upload time instead of after rejection.

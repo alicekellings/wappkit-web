@@ -210,6 +210,13 @@
       "type": "comparison",
       "template": "decision_matrix",
       "date": "2026-12-11"
+    },
+    {
+      "slug": "audit-500-listing-images-for-rejection-risks-using-python",
+      "title": "Audit 500 Listing Images for Rejection Risks Using Python",
+      "type": "tutorial",
+      "template": "step_sequence",
+      "date": "2026-12-11"
     }
   ]
 }

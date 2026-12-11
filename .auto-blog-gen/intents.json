@@ -1647,6 +1647,15 @@
       "type": "comparison",
       "date": "2026-12-11",
       "status": "published"
+    },
+    {
+      "id": "I-0184",
+      "intent": "500 audit imag list python rejection risk",
+      "title": "Audit 500 Listing Images for Rejection Risks Using Python",
+      "slug": "audit-500-listing-images-for-rejection-risks-using-python",
+      "type": "tutorial",
+      "date": "2026-12-11",
+      "status": "published"
     }
   ],
   "updated": "2026-12-11"

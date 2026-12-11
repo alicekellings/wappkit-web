@@ -236,7 +236,8 @@
     "ecom_image:topic:walmart product photo pure white background",
     "ecom_image:topic:product photo file size under 10mb compression",
     "ecom_image:topic:product image alt text and filename conventions",
-    "reddit_toolbox:intent:highlight more than one keyword on reddit"
+    "reddit_toolbox:intent:highlight more than one keyword on reddit",
+    "ecom_image:topic:audit an existing listing images for rejection risks"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -481,7 +482,8 @@
     "walmart-product-photos-100-white-backgrounds-in-photoshop",
     "2048px-rule-keep-product-photos-under-10mb",
     "shopify-image-alt-text-5-filename-rules-for-compliance",
-    "highlighting-several-keywords-at-once-free-vs-pro"
+    "highlighting-several-keywords-at-once-free-vs-pro",
+    "audit-500-listing-images-for-rejection-risks-using-python"
   ],
   "events": [
     {
@@ -2402,6 +2404,40 @@
       "source_type": "intent",
       "slug": "highlighting-several-keywords-at-once-free-vs-pro",
       "title": "Highlighting Several Keywords at Once: Free vs Pro"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "amazon image requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'amazon image requirements' overlaps existing posts: Fixing Amazon's 2000px Main Image Requirement (1.00); 10000px Amazon Image Compression Workflow (0.67); 2200px Square: Walmart Image Workflow (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image checklist before publishing a listing",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'product image checklist before publishing a listing' overlaps existing posts: Compress 2200px Walmart Images Under 5MB (0.67); Fixing Amazon's 2000px Main Image Requirement (0.50); Shopify Product Image Size: Why 5000px Is Rarely the Right Choice (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "how to check a product photo background is pure white",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'how to check a product photo background is pure white' overlaps existing posts: Fixing Amazon's 2000px Main Image Requirement (0.67); 2048px Rule: Keep Product Photos Under 10MB (0.50); 2200px Square: Walmart Image Workflow (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "audit an existing listing images for rejection risks",
+      "source_type": "topic",
+      "slug": "audit-500-listing-images-for-rejection-risks-using-python",
+      "title": "Audit 500 Listing Images for Rejection Risks Using Python"
     }
   ],
   "skipped_topics": [
@@ -2429,6 +2465,9 @@
     "ecom_image:topic:shopify product image 2048px recommended width",
     "reddit_toolbox:intent:does reddit reader work in firefox",
     "reddit_toolbox:intent:export a reddit thread to csv",
-    "reddit_toolbox:intent:reddit toolbox free mode versus paid licence"
+    "reddit_toolbox:intent:reddit toolbox free mode versus paid licence",
+    "ecom_image:keyword:amazon image requirements",
+    "ecom_image:topic:product image checklist before publishing a listing",
+    "ecom_image:topic:how to check a product photo background is pure white"
   ]
 }
