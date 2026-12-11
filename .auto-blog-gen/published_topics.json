@@ -235,7 +235,8 @@
     "ecom_image:topic:amazon image error 20013 file size limit",
     "ecom_image:topic:walmart product photo pure white background",
     "ecom_image:topic:product photo file size under 10mb compression",
-    "ecom_image:topic:product image alt text and filename conventions"
+    "ecom_image:topic:product image alt text and filename conventions",
+    "reddit_toolbox:intent:highlight more than one keyword on reddit"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -479,7 +480,8 @@
     "resolve-amazon-error-20013-10mb-image-limit-fix",
     "walmart-product-photos-100-white-backgrounds-in-photoshop",
     "2048px-rule-keep-product-photos-under-10mb",
-    "shopify-image-alt-text-5-filename-rules-for-compliance"
+    "shopify-image-alt-text-5-filename-rules-for-compliance",
+    "highlighting-several-keywords-at-once-free-vs-pro"
   ],
   "events": [
     {
@@ -2366,6 +2368,40 @@
       "source_type": "topic",
       "slug": "shopify-image-alt-text-5-filename-rules-for-compliance",
       "title": "Shopify Image Alt Text: 5 Filename Rules for Compliance"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "does reddit reader work in firefox",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'does reddit reader work in firefox' overlaps existing posts: How to Browse Reddit Without an Account or Logging In (2026) (0.75); How to Export a Reddit Thread to Markdown (3 Ways) (0.75); How to Use Reddit on Android Without the App or an Account (2026) (0.75)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "export a reddit thread to csv",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'export a reddit thread to csv' overlaps existing posts: A Practical Guide to Exporting Reddit Data to CSV for Founders and Growth Operators (0.75); Best Reddit Scraper in 2025: Free Desktop Tool That Actually Works (0.75); Exporting Reddit Threads to Markdown: What Actually Works in 2026 (0.75)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit toolbox free mode versus paid licence",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.50 >= 0.50, shared=3): 'Free vs Paid Reddit Research Tools: When to Upgrade and What You Get' [free-vs-paid-reddit-research-tools-when-to-upgrade-and-what-you-get]. Candidate: 'reddit toolbox free mode versus paid licence'"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "highlight more than one keyword on reddit",
+      "source_type": "intent",
+      "slug": "highlighting-several-keywords-at-once-free-vs-pro",
+      "title": "Highlighting Several Keywords at Once: Free vs Pro"
     }
   ],
   "skipped_topics": [
@@ -2390,6 +2426,9 @@
     "ecom_image:keyword:amazon image checker",
     "ecom_image:keyword:product photo background check",
     "ecom_image:keyword:amazon main image size",
-    "ecom_image:topic:shopify product image 2048px recommended width"
+    "ecom_image:topic:shopify product image 2048px recommended width",
+    "reddit_toolbox:intent:does reddit reader work in firefox",
+    "reddit_toolbox:intent:export a reddit thread to csv",
+    "reddit_toolbox:intent:reddit toolbox free mode versus paid licence"
   ]
 }

@@ -1638,7 +1638,16 @@
       "type": "glossary",
       "date": "2026-12-09",
       "status": "published"
+    },
+    {
+      "id": "I-0183",
+      "intent": "free highlight keyword once pro several",
+      "title": "Highlighting Several Keywords at Once: Free vs Pro",
+      "slug": "highlighting-several-keywords-at-once-free-vs-pro",
+      "type": "comparison",
+      "date": "2026-12-11",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-09"
+  "updated": "2026-12-11"
 }

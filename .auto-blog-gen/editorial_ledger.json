@@ -203,6 +203,13 @@
       "type": "glossary",
       "template": "decision_matrix",
       "date": "2026-12-09"
+    },
+    {
+      "slug": "highlighting-several-keywords-at-once-free-vs-pro",
+      "title": "Highlighting Several Keywords at Once: Free vs Pro",
+      "type": "comparison",
+      "template": "decision_matrix",
+      "date": "2026-12-11"
     }
   ]
 }
