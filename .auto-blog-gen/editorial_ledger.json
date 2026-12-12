@@ -217,6 +217,13 @@
       "type": "tutorial",
       "template": "step_sequence",
       "date": "2026-12-11"
+    },
+    {
+      "slug": "800px-square-minimums-why-temu-product-images-fail",
+      "title": "800px Square Minimums: Why Temu Product Images Fail",
+      "type": "teardown",
+      "template": "diagnostic_tree",
+      "date": "2026-12-12"
     }
   ]
 }

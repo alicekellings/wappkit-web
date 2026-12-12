@@ -1656,7 +1656,16 @@
       "type": "tutorial",
       "date": "2026-12-11",
       "status": "published"
+    },
+    {
+      "id": "I-0185",
+      "intent": "800px fail imag minimum product square temu",
+      "title": "800px Square Minimums: Why Temu Product Images Fail",
+      "slug": "800px-square-minimums-why-temu-product-images-fail",
+      "type": "teardown",
+      "date": "2026-12-12",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-11"
+  "updated": "2026-12-12"
 }
