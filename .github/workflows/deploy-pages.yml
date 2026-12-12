@@ -56,7 +56,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
 
       - name: Install dependencies
@@ -96,4 +96,31 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.168.0"
           command: pages deploy out --project-name=wappkit-web --branch=main --commit-dirty=true
+
+      # Bing Webmaster "submit" accelerates discovery; the sitemap itself is still
+      # crawled without it, so this must never fail the deploy.
+      - name: Submit sitemap to Bing
+        continue-on-error: true
+        env:
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          key = os.environ["BING_API_KEY"]
+          site = "https://wappkit.com/"  # Bing verifies the bare domain
+          html = open("out/sitemap.xml", encoding="utf-8").read()
+          urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", html)
+          api = "https://www.bing.com/webmaster/api.svc/json/SubmitUrlBatch?apikey=" + key
+          ok = 0
+          for i in range(0, len(urls), 100):
+              batch = urls[i:i + 100]
+              body = json.dumps({"siteUrl": site, "urlList": batch}).encode()
+              req = urllib.request.Request(api, data=body, method="POST")
+              req.add_header("Content-Type", "application/json; charset=utf-8")
+              with urllib.request.urlopen(req, timeout=90) as r:
+                  print("batch", i // 100 + 1, "urls", len(batch), "http", r.status)
+                  ok += 1
+          print("bing done:", ok, "batches,", len(urls), "urls")
+          PY
