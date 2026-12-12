@@ -1,0 +1,99 @@
+name: Deploy to Cloudflare Pages
+
+# Why this workflow exists (2026-12-12):
+#   The site used to be built on a workstation and uploaded with wrangler, because
+#   the Seoul VM (1.6 GB RAM) freezes on a full Next build. That tied publishing to
+#   one machine: if the box was asleep - or a deploy process got killed - a newly
+#   published article stayed 404 until someone noticed. GitHub runners build the
+#   same output, so publishing no longer depends on any local machine.
+#
+# What it publishes:
+#   A pure static export (out/) to the Pages project "wappkit-web", direct upload.
+#   /api, /ops, /go and /checkout/success are NOT static: they run in the Next
+#   instance on the Seoul box and Cloudflare proxies to it via out/_worker.js.
+#
+# Order matters:
+#   1. `next build`        - server-style build; its .next/static holds the chunks
+#                            the server-rendered pages reference by content hash.
+#   2. static export       - moves those server-only routes aside and exports out/.
+#   3. merge step 1 assets - without this, /ops and /checkout/success point at
+#                            chunk files that are not on the CDN (blank pages).
+#                            Skipping it caused a one-hour outage on 2026-11-27.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/blog/**"
+      - "public/images/blog/**"
+      - ".auto-blog-gen/**"
+      - "scripts/build-static-export.mjs"
+      - "deploy/pages/**"
+      - "next.config.js"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  NEXT_PUBLIC_APP_URL: https://www.wappkit.com
+  NEXT_PUBLIC_SUPPORT_EMAIL: support@wappkit.com
+  NODE_OPTIONS: --max-old-space-size=6144
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Server-style build (source of the hashed chunks)
+        run: npx next build
+
+      - name: Keep server-build static assets
+        run: |
+          mkdir -p /tmp/server-static
+          cp -a .next/static/. /tmp/server-static/
+          echo "server chunks: $(find /tmp/server-static -type f | wc -l) files"
+
+      - name: Static export for Cloudflare Pages
+        run: node scripts/build-static-export.mjs
+
+      - name: Merge server-rendered page assets
+        run: |
+          mkdir -p out/_next/static
+          cp -a /tmp/server-static/. out/_next/static/
+          echo "out chunks: $(find out/_next/static -type f | wc -l) files"
+
+      - name: Sanity-check the export
+        run: |
+          set -e
+          test -f out/index.html            || { echo "missing out/index.html"; exit 1; }
+          test -f out/_redirects            || { echo "missing out/_redirects"; exit 1; }
+          test -f out/_worker.js            || { echo "missing out/_worker.js"; exit 1; }
+          test -f out/_routes.json          || { echo "missing out/_routes.json"; exit 1; }
+          grep -q "www.wappkit.com" out/sitemap.xml || { echo "sitemap has no canonical host"; exit 1; }
+          echo "sitemap urls: $(grep -c '<loc>' out/sitemap.xml)"
+          echo "export files: $(find out -type f | wc -l)"
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=wappkit-web --branch=main --commit-dirty=true
