@@ -237,7 +237,8 @@
     "ecom_image:topic:product photo file size under 10mb compression",
     "ecom_image:topic:product image alt text and filename conventions",
     "reddit_toolbox:intent:highlight more than one keyword on reddit",
-    "ecom_image:topic:audit an existing listing images for rejection risks"
+    "ecom_image:topic:audit an existing listing images for rejection risks",
+    "ecom_image:topic:temu product image 800px square minimum"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -483,7 +484,8 @@
     "2048px-rule-keep-product-photos-under-10mb",
     "shopify-image-alt-text-5-filename-rules-for-compliance",
     "highlighting-several-keywords-at-once-free-vs-pro",
-    "audit-500-listing-images-for-rejection-risks-using-python"
+    "audit-500-listing-images-for-rejection-risks-using-python",
+    "800px-square-minimums-why-temu-product-images-fail"
   ],
   "events": [
     {
@@ -2438,6 +2440,58 @@
       "source_type": "topic",
       "slug": "audit-500-listing-images-for-rejection-risks-using-python",
       "title": "Audit 500 Listing Images for Rejection Risks Using Python"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "ecommerce image specs",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'ecommerce image specs' overlaps existing posts: Fixing Amazon's 2000px Main Image Requirement (0.67); Shopify Product Image Size: Why 5000px Is Rarely the Right Choice (0.67); Walmart Product Photos: 100% White Backgrounds in Photoshop (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "shopify image requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'shopify image requirements' overlaps existing posts: 2200px Square: Walmart Image Workflow (0.67); Fixing Amazon's 2000px Main Image Requirement (0.67); Shopify Product Image Size: Why 5000px Is Rarely the Right Choice (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "convert a product photo to webp or jpeg for marketplace upload",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.60 >= 0.50, shared=3): 'PNG vs JPEG: 3 Marketplace Photo Rules' [png-vs-jpeg-3-marketplace-photo-rules]. Candidate: 'convert a product photo to webp or jpeg for marketplace upload'"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image resolution versus file size tradeoff",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'product image resolution versus file size tradeoff' overlaps existing posts: 2048px Rule: Keep Product Photos Under 10MB (0.57); 10000px Amazon Image Compression Workflow (0.43); Compress 2200px Walmart Images Under 5MB (0.43)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "ebay photo requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'ebay photo requirements' overlaps existing posts: How to Fix eBay Listing Images Over 12MB Without Losing Quality (0.67); 2048px Rule: Keep Product Photos Under 10MB (0.33); 2200px Square: Walmart Image Workflow (0.33)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "temu product image 800px square minimum",
+      "source_type": "topic",
+      "slug": "800px-square-minimums-why-temu-product-images-fail",
+      "title": "800px Square Minimums: Why Temu Product Images Fail"
     }
   ],
   "skipped_topics": [
@@ -2468,6 +2522,11 @@
     "reddit_toolbox:intent:reddit toolbox free mode versus paid licence",
     "ecom_image:keyword:amazon image requirements",
     "ecom_image:topic:product image checklist before publishing a listing",
-    "ecom_image:topic:how to check a product photo background is pure white"
+    "ecom_image:topic:how to check a product photo background is pure white",
+    "ecom_image:keyword:ecommerce image specs",
+    "ecom_image:keyword:shopify image requirements",
+    "ecom_image:topic:convert a product photo to webp or jpeg for marketplace upload",
+    "ecom_image:topic:product image resolution versus file size tradeoff",
+    "ecom_image:keyword:ebay photo requirements"
   ]
 }

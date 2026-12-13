@@ -28,6 +28,11 @@ const legacyRedirects = [
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
+  // Lint must not gate the production build. Tailwind class-order rules
+  // (and plugin resolution) differ between local Windows and the CI runner;
+  // they already never blocked the build here, so make that explicit for
+  // every environment and run `next lint` as its own step instead.
+  eslint: { ignoreDuringBuilds: true },
   // 文章数已到 240+，单页静态生成在慢机器上可能超过默认 60 秒。
   staticPageGenerationTimeout: 180,
   // 导出模式产出纯 HTML，不含 server runtime；standalone 产出自带 server.js。

@@ -1,0 +1,103 @@
+---
+title: "800px Square Minimums: Why Temu Product Images Fail"
+description: "Temu's 2026 image rules require 800x800px minimums, but automated checks often reject low-res uploads. Learn the exact specs, file limits, and workflow to pass."
+date: "2026-12-12"
+published: true
+image: "/images/blog/800px-square-minimums-why-temu-product-images-fail-cover.jpg"
+authors: ["wappkit-product"]
+categories: ["guides"]
+---
+Temu's automated image scanner rejects uploads that technically hit 800x800px more often than sellers expect, and the dimension itself is rarely the real problem. The usual culprit is a mismatch between the file's reported dimensions and its actual pixel data, a color profile that never got converted, or a file size that quietly crept past the cap during resizing.
+
+A JPEG saved at exactly 800x800 can still fail if it was upscaled from a smaller original, because the scanner checks for genuine resolution density, not just a pixel count written into the file header.
+
+Temu's 2026 rulebook treats 800x800px as a hard floor for non-apparel carousel images, while apparel images need 1340x1785px in a 3:4 ratio. Sellers who resize in a hurry, using basic crop tools or canvas padding, often produce files that pass a glance test but fail the platform's deeper checks. The fix isn't guessing at new dimensions  -  it's understanding what the scanner actually measures, which is what this breaks down below.
+
+## How the Resolution Gap Happens
+
+Temu's upload pipeline runs two separate checks before an image goes live. The first reads pixel dimensions from the file's metadata header. The second decodes the actual image data to confirm those pixels are real, not interpolated from a smaller source.
+
+That second check is where most rejections happen. Take a 500x500px photo, stretch it to 800x800px with canvas resize or padding, and the header will report 800x800 just fine. But the underlying image still only contains 500x500 worth of real detail, spread thinner across more pixels through interpolation. Temu's scanner picks up on the softness and rejects it as "does not meet resolution requirements," even though the header checks out.
+
+Color profile mismatches cause a similar failure. Files saved in CMYK or carrying an embedded Adobe RGB profile can render differently once Temu's backend converts them, sometimes triggering a flag for "image quality below threshold" that has nothing to do with pixel count. The platform expects sRGB, and skipping that conversion is a quiet failure point many sellers never think to check.
+
+File size compounds the problem. Temu caps product images at 3MB. When sellers upscale a small photo to hit the pixel minimum, file size often balloons past that cap, especially with PNG exports that carry unnecessary transparency data. The upload then fails on two fronts at once  -  real resolution and file size  -  but the error message usually only flags one of them.
+
+## Cause Table: Matching Symptoms to Root Causes
+
+Temu's automated feedback tends to be generic, so matching the symptom you actually see against the signals below narrows down the fix faster than re-uploading blind.
+
+| Symptom Variant | Likely Cause | Confirming Signal |
+|---|---|---|
+| "Image resolution too low" despite 800x800 header | Upscaled from a smaller original; interpolated pixels lack real detail | Zoom to 100% in an editor; edges look soft or blurry rather than sharp |
+| "File exceeds size limit" after resize | PNG export with unnecessary transparency layers or embedded color profile bloat | File is over 3MB despite modest dimensions; converting to JPEG shrinks it significantly |
+| Upload accepted but image looks washed out on listing | CMYK or non-sRGB color profile not converted before upload | Color appears duller or shifted compared to the source file when viewed on Temu |
+| Apparel image rejected despite correct pixel count | Wrong aspect ratio; 1:1 square used instead of required 3:4 portrait for apparel | Image dimensions are square (800x800) instead of 1340x1785 |
+| Intermittent rejections on batch uploads | Inconsistent export settings across a photo batch, some meeting spec and some not | Spot-check individual files; dimensions vary slightly across the same product set |
+
+Notice the pattern: the error message points at one thing, but the real cause usually sits upstream, in how the file was exported in the first place. A single rushed resize rarely creates just one problem.
+
+## Fixes Ranked by Cost and Risk
+
+Start with the free option. Check your source photo's native resolution before resizing anything. If the original was shot at 1200x1200px or larger, cropping down to a clean 800x800 square preserves real detail and sidesteps the interpolation problem entirely. It costs a few minutes, and the only real risk is cropping out part of the product if you're careless with framing.
+
+Next, re-export with the right settings. Convert any CMYK or embedded-profile files to sRGB, and choose JPEG over PNG for photos that don't need transparency. This fixes the color-shift issue and the file-size bloat in one pass, still at no cost beyond attention  -  though a rushed export can still skip the profile conversion if your software doesn't surface it clearly.
+
+If your source photos are consistently too small to begin with, the real fix is reshooting at a higher native resolution  -  1600px or more on the longest side gives you cropping room without ever needing to upscale. This costs photography time, but it kills the upscaling problem at the root rather than patching around it. The tradeoff is operational: reshoots pull time away from listing new products.
+
+For sellers managing volume across many SKUs, a dedicated checker tool removes the guesswork before you even hit upload. The [Temu Product Image Checker](/tools/temu-product-image) covers the 800px square minimum, the 1340x1785 apparel ratio, and the 3MB hard cap in one pass, flagging files that would fail before you waste an attempt. It requires a subscription or one-time purchase, and the catch is trusting it blindly without understanding what it checks  -  tools have their own blind spots on edge cases like unusual aspect ratios.
+
+If you're also listing the same products elsewhere, check specs per platform rather than assuming they line up. Etsy's size thresholds and eBay's background rules differ from Temu's. The [eBay Photo Checker](/tools/ebay-photo) catches the 500px minimum and 12MB ceiling eBay uses, which is a much looser standard than Temu's  -  a photo that passes eBay will not automatically pass Temu.
+
+For high-volume operations, a batch tool like Wappkit's [AI Ecom Visual Studio](/tools/ai-ecom-visual-studio) can standardize resizing, color profile conversion, and background cleanup in one workflow, cutting down the manual re-export cycle described above. It comes with a license fee, and you give up some manual control over individual crops  -  which matters for products where framing really needs a human eye.
+
+## What to Check Before You Escalate to Temu Support
+
+Before filing a support ticket or assuming the scanner is broken, run a short diagnostic pass on the actual file. Open the rejected image in an editor and compare the reported dimensions against visible sharpness at full zoom. If it looks soft or pixelated at 100%, the file was upscaled, and no amount of re-uploading fixes that without a better source photo.
+
+Next, check the color profile embedded in the file's metadata  -  most editors show this under file properties or export settings. If it says Adobe RGB or CMYK instead of sRGB, convert it and re-export before trying again. This one step resolves a surprising share of rejections that look like resolution problems but aren't.
+
+Finally, confirm the file size after any resize or format change. A file that grew past 3MB during editing will fail even with perfect dimensions and color. If all three checks pass and the upload still fails, that's the point to contact Temu's seller support  -  reference the platform's own documentation at [partner-eu.temu.com/documentation](https://partner-eu.temu.com/documentation) so support has a specific spec to confirm against rather than a vague complaint.
+
+## Preventing Repeat Rejections
+
+The long-term fix is building a resolution floor into your photography workflow instead of patching problems after the fact. Shoot well above the minimum  -  1600px or more on the longest side  -  so every downstream crop or resize starts from real detail rather than needing to be stretched upward.
+
+Standardize your export settings once and reuse them for every batch: sRGB color profile, JPEG for photos without transparency needs, and a crop ratio matched to the product category. Apparel needs the 3:4 portrait ratio at 1340x1785px, while most other categories need the 1:1 square at 800x800px minimum. Mixing these up across a catalog is exactly what produces the intermittent batch failures covered earlier.
+
+If you sell across multiple marketplaces, keep a simple reference for each platform's actual thresholds instead of relying on memory. Etsy's search-ranking threshold sits at 635px according to Etsy's own help documentation  -  a different kind of requirement than Temu's hard upload minimum, and conflating the two leads to photos that qualify on one platform but fail on another. The [Etsy Listing Image Checker](/tools/etsy-listing-image) helps keep that distinction straight if you're cross-listing.
+
+## FAQ
+
+### Is 800x800px enough for all Temu categories in 2026?
+
+No. The 800x800px minimum applies to the 1:1 square carousel images used for most non-apparel categories. Apparel listings require a 3:4 portrait ratio at a minimum of 1340x1785px, so using the square dimension for a clothing listing triggers a rejection even though the pixel count is technically high enough.
+
+### Why is my Temu image rejected if it meets the minimum size?
+
+The pixel dimension in the file header is only one check. Temu's scanner also evaluates whether the image data reflects real resolution or was upscaled from a smaller source, along with color profile and file size. A photo can report 800x800px and still fail if it was stretched rather than shot or cropped at that size.
+
+### What is the maximum file size for Temu product images?
+
+Temu caps product images at 3MB per file for JPEG or PNG formats. Files that exceed this, often because of unnecessary transparency data in a PNG or because an upscale inflated the file size, will be rejected regardless of pixel dimensions.
+
+### Do I need a pure white background for all Temu listings?
+
+Main images generally need a clean, pure white background to meet Temu's listing standards, though this guidance has evolved across platform updates. Check the current seller documentation at [partner-eu.temu.com/documentation](https://partner-eu.temu.com/documentation) before finalizing a batch, since background requirements can shift between categories and update cycles.
+
+## Sources
+
+- [Temu Product Image Requirements 2026: Avoid Rejected Listings](https://smartimgkit.com/blog/temu-product-image-requirements-2026)
+- [Temu Product Image Requirements (2026) | AiArter](https://aiarter.com/blogs/temu-product-image-requirements)
+- [Temu Product Image Requirements 2026: Specs & Rejections](https://www.sizemarker.com/blog/temu-product-image-requirements)
+
+- [Temu Partner Documentation](https://partner-eu.temu.com/documentation)
+- [Etsy Listing Photo Requirements](https://help.etsy.com/hc/en-us/articles/115015663347)
+- [eBay Picture Requirements for Listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)
+- [Shopify Product Media Guidelines](https://help.shopify.com/en/manual/products/product-media/product-media-types)
+
+## Conclusion
+
+Most Temu image rejections trace back to upscaling, not the stated 800x800px minimum. A file can report the right dimensions and still fail because the underlying pixel data is soft, the color profile was never converted to sRGB, or the export inflated past the 3MB cap. Check your source photo's native resolution before resizing, lock in your export settings once, and save support tickets for cases where all three checks pass and the upload still fails.
+
+Build the resolution floor into your shooting workflow from the start, and this stops being a recurring problem.
