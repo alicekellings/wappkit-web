@@ -1665,7 +1665,16 @@
       "type": "teardown",
       "date": "2026-12-12",
       "status": "published"
+    },
+    {
+      "id": "I-0186",
+      "intent": "blurry etsy fix jpeg setting upload",
+      "title": "Fix Blurry JPEGs on Etsy: 3 Upload Settings",
+      "slug": "fix-blurry-jpegs-on-etsy-3-upload-settings",
+      "type": "opinion",
+      "date": "2026-12-13",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

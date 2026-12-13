@@ -224,6 +224,13 @@
       "type": "teardown",
       "template": "diagnostic_tree",
       "date": "2026-12-12"
+    },
+    {
+      "slug": "fix-blurry-jpegs-on-etsy-3-upload-settings",
+      "title": "Fix Blurry JPEGs on Etsy: 3 Upload Settings",
+      "type": "opinion",
+      "template": "narrative_argument",
+      "date": "2026-12-13"
     }
   ]
 }

@@ -1,0 +1,99 @@
+---
+title: "Fix Blurry JPEGs on Etsy: 3 Upload Settings"
+description: "Stop guessing why your product photos look soft on Amazon or Etsy. Learn the technical reasons for compression artifacts and how to pre-frame images to survive."
+date: "2026-12-13"
+published: true
+image: "/images/blog/fix-blurry-jpegs-on-etsy-3-upload-settings-cover.jpg"
+authors: ["wappkit-editorial"]
+categories: ["guides"]
+---
+Your product photo looks crisp in Lightroom, then turns to mush the moment it lands on Etsy or Amazon. Sellers usually blame the camera or a slow upload. Neither is the real culprit. What's actually happening is multi-generation JPEG compression stacked with platform-specific center-cropping, both of which strip detail before the image ever reaches a shopper's screen.
+
+Every marketplace re-encodes your file to fit its own storage and bandwidth targets. If your original is already a second or third JPEG generation by the time it gets there, there's nothing left to protect. The fix isn't a bigger file. It's controlling three things before export: how many times the file has been saved, how it's framed for the platform's crop, and whether its size matches what that platform actually needs.
+
+Get those right and most of the blur disappears, even on platforms known for aggressive compression. Below is the mechanism, the evidence, the fair counter-case, and a test you can run on your own listings this week.
+
+## Why "Just Export It Bigger" Doesn't Fix Blur
+
+The standard advice is to upload a bigger file, on the theory that more pixels survive compression better. That's only half true, and the missing half explains why sellers keep re-uploading the same blurry image at higher resolutions with zero improvement.
+
+Resolution and quality aren't the same thing. A 4000px-wide image that's already been through three JPEG saves has plenty of pixels but very little actual detail left in them. Re-exporting it bigger doesn't restore information compression already threw away  -  you're just stretching noise across more pixels.
+
+Amazon's seller documentation sets a minimum longest-side requirement so its zoom feature has something to work with, but it promises nothing about sharpness at that size (see [Amazon's image requirements](https://sellercentral.amazon.com/gp/help/external/G1881)). Meeting a pixel minimum and surviving compression are two separate problems. Sellers who treat them as one keep uploading bigger, still-blurry files and never figure out why nothing changes.
+
+## The Compression Chain: Where the Sharpness Actually Dies
+
+The strongest evidence for this comes from sellers themselves, not a lab test. On Reddit, people reported the same blur "no matter how I upload images to the marketplace," consistent across both mobile and desktop uploads ([r/FacebookMarketplace](https://www.reddit.com/r/FacebookMarketplace/comments/16wffmx/image_quality_poor_when_uploading_to_marketplace/)). That consistency is the tell. If the problem were a weak connection or a cheap camera, desktop uploads on fast wifi should look noticeably better than mobile ones.
+
+They usually don't, because the damage happens after the file leaves your device.
+
+Trace a typical product photo's path and the chain becomes obvious. The camera or phone saves a JPEG  -  generation one. An editing app opens and re-saves it  -  generation two. A resize tool or listing manager touches it again  -  generation three. The marketplace's ingest pipeline re-encodes it to its own storage format and dimensions  -  generation four. Then a CDN serves a further-resized thumbnail to the mobile feed  -  generation five.
+
+JPEG compression discards data at every save, specifically the fine coefficient data that defines edges and gradients. By generation four or five, you start seeing blocky artifacts around text, product edges, and smooth color transitions  -  exactly where "blurry" complaints concentrate. Etsy's own image guidance documents how the platform processes uploaded photos for its display and zoom system, a separate re-encode layer stacked on top of whatever you already submitted ([Etsy's listing image help](https://help.etsy.com/hc/en-us/articles/115015663347)).
+
+Center-cropping compounds the problem. When a platform forces a square or fixed-ratio crop, it has to cut pixels and resample what's left, which is its own quality loss on top of recompression. A photo framed with no margin for that crop can lose the sharpest part of the product entirely, not just the edges.
+
+![a lot of brown boxes that are open](/images/blog/fix-blurry-jpegs-on-etsy-3-upload-settings-detail.jpg)
+
+## The Best Counter-Argument: It's the Camera, Not the Pipeline
+
+This deserves full credit before any rebuttal: a lot of blurry marketplace photos started blurry. A handheld shot at a slow shutter speed, a phone camera hunting for focus in low light, a macro shot with shallow depth of field that missed the product edge  -  these come out soft before compression ever touches them. No upload setting fixes a photo that was never sharp.
+
+This counter-case is also easy to test. Zoom to 100% on the original file on your own screen. If the edges are already soft, mushy, or streaked from motion, the marketplace didn't create that problem  -  it just made an existing one more visible by layering its own artifacts on top.
+
+Sellers who skip this check often blame the platform for something a tripod and a faster shutter speed would have fixed. That's a fair point, and it means the three-setting fix below isn't a universal cure. It works for images that were sharp at the source and got degraded afterward  -  which, based on seller reports showing identical results across devices and upload methods, covers a lot of the complaints but not all of them.
+
+## Three Upload Settings That Survive Compression, and Where They Break
+
+Once you've confirmed the source file is actually sharp, three things determine whether it survives the trip to a live listing.
+
+Start with the number of saves. Go from camera file or RAW straight to final JPEG once, at 90 to 95 percent quality, instead of routing it through an edit app and then a separate resize tool. Every intermediate save is a free generation of loss you didn't need to take on.
+
+Next, frame for the crop you'll actually get. Pre-crop to the platform's real display ratio with margin around the product, so its own center-crop logic doesn't clip detail or force a second resample. [The eBay Photo Checker](/tools/ebay-photo) covers the minimum size and background rules that matter here  -  eBay's help page sets a 500px minimum and a 12MB ceiling, and you want to land inside both on the first try ([eBay's picture requirements](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)).
+
+Finally, size the export to the platform's actual ceiling instead of maxing out your camera's resolution. [The Shopify Product Image Checker](/tools/shopify-product-image) is useful for confirming you're inside Shopify's 5000px and 25-megapixel limits without tripping the 20MB cap  -  go over that, and the platform does a harder, lossier resize on ingest than it would have otherwise.
+
+Where this breaks: if a platform's mobile app applies its own aggressive recompression regardless of what you submit  -  and several seller reports describe exactly this on image-heavy social marketplaces  -  these three settings reduce the damage but can't eliminate a compression pass you don't control. They also won't fix a source photo that failed the 100% zoom check above. This is a fix for the pipeline, not the camera.
+
+## A Falsifiable Test You Can Run This Week
+
+Here's a test with a measurable outcome instead of a prediction. Take one existing listing image that looks blurry live. Re-export the original at a single generation, crop-safe framed for that platform's ratio, sized within its documented ceiling. Upload it as a new draft listing photo next to the current live version.
+
+Zoom both to 100% inside the platform's own viewer. If the new upload still shows visible blocking artifacts at the same zoom level as the old one, the mechanism is platform-side recompression on ingest, not your export settings  -  and you've hit the limit of what pre-processing can fix. If the new version is visibly sharper, the earlier files were multi-generation JPEGs and the fix works.
+
+[The Etsy Listing Image Checker](/tools/etsy-listing-image) is a quick way to confirm your file meets the zoom-threshold sizing before you run this test, so you're not comparing a correctly-sized file against an undersized one. For sellers doing this across a whole catalog rather than one listing, [AI Ecom Visual Studio](/tools/ai-ecom-visual-studio) handles the single-generation export and platform sizing in one pass, cutting out the intermediate re-saves that cause most of the damage in the first place.
+
+## FAQ
+
+### Why does my image look sharp on my computer but blurry on the marketplace?
+
+Your screen is displaying the original file. The marketplace is displaying its own re-encoded, often re-cropped version generated after upload. The gap between the two is the compression and crop pipeline described above, not a display issue on your end.
+
+### What is the best file format for marketplace product images?
+
+JPEG at 90 to 95 percent quality, exported once from the original rather than resaved multiple times, works across Amazon, Etsy, and eBay. PNG is rarely necessary for photos and produces larger files without a sharpness benefit for product shots.
+
+### Does uploading a 4K image guarantee a sharp result on Amazon?
+
+No. Amazon's documentation sets a minimum size so the zoom feature functions, but a high-resolution file that already passed through multiple compression generations will still show artifacts after Amazon's own ingest re-encode.
+
+### How do I fix blurry images that have already been uploaded?
+
+Don't re-upload the live file. Go back to the earliest, least-compressed version you have, re-export it fresh at a single generation sized to the platform's spec, and replace the listing image entirely rather than editing the degraded one.
+
+## Sources
+
+- [Why Are My Photos Blurry on Facebook  -  and How to Fix It](https://artimagehub.com/blog/why-are-my-photos-blurry-on-facebook)
+- [Why Does My Image Look Blurry After Upload? (And How to Fix ...](https://imagesizelab.com/blog/why-does-my-image-look-blurry-after-upload)
+
+- [Amazon Seller Central image requirements](https://sellercentral.amazon.com/gp/help/external/G1881)
+- [Etsy listing image guidelines](https://help.etsy.com/hc/en-us/articles/115015663347)
+- [eBay picture requirements for listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)
+- [Shopify product media types and specs](https://help.shopify.com/en/manual/products/product-media/product-media-types)
+- [r/FacebookMarketplace: image quality poor when uploading](https://www.reddit.com/r/FacebookMarketplace/comments/16wffmx/image_quality_poor_when_uploading_to_marketplace/)
+
+## Conclusion
+
+Blurry marketplace photos are usually a pipeline problem, not a camera problem. Multiple JPEG generations and forced center-crops strip detail before a shopper ever sees the image, and uploading a bigger file doesn't reverse that. Controlling source generation, crop-safe framing, and platform-specific sizing fixes the cases where the original photo was sharp to begin with. It won't fix a photo that was soft at capture.
+
+Run the single-generation test on one listing before you overhaul your whole catalog, and let the zoomed comparison tell you which problem you actually have.

@@ -238,7 +238,8 @@
     "ecom_image:topic:product image alt text and filename conventions",
     "reddit_toolbox:intent:highlight more than one keyword on reddit",
     "ecom_image:topic:audit an existing listing images for rejection risks",
-    "ecom_image:topic:temu product image 800px square minimum"
+    "ecom_image:topic:temu product image 800px square minimum",
+    "ecom_image:topic:why marketplace images look blurry after upload"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -485,7 +486,8 @@
     "shopify-image-alt-text-5-filename-rules-for-compliance",
     "highlighting-several-keywords-at-once-free-vs-pro",
     "audit-500-listing-images-for-rejection-risks-using-python",
-    "800px-square-minimums-why-temu-product-images-fail"
+    "800px-square-minimums-why-temu-product-images-fail",
+    "fix-blurry-jpegs-on-etsy-3-upload-settings"
   ],
   "events": [
     {
@@ -2492,6 +2494,22 @@
       "source_type": "topic",
       "slug": "800px-square-minimums-why-temu-product-images-fail",
       "title": "800px Square Minimums: Why Temu Product Images Fail"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "shopify product image size",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'shopify product image size' overlaps existing posts: Shopify Product Image Size: Why 5000px Is Rarely the Right Choice (0.75); 10000px Amazon Image Compression Workflow (0.50); 2048px Rule: Keep Product Photos Under 10MB (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "why marketplace images look blurry after upload",
+      "source_type": "topic",
+      "slug": "fix-blurry-jpegs-on-etsy-3-upload-settings",
+      "title": "Fix Blurry JPEGs on Etsy: 3 Upload Settings"
     }
   ],
   "skipped_topics": [
@@ -2527,6 +2545,7 @@
     "ecom_image:keyword:shopify image requirements",
     "ecom_image:topic:convert a product photo to webp or jpeg for marketplace upload",
     "ecom_image:topic:product image resolution versus file size tradeoff",
-    "ecom_image:keyword:ebay photo requirements"
+    "ecom_image:keyword:ebay photo requirements",
+    "ecom_image:keyword:shopify product image size"
   ]
 }
