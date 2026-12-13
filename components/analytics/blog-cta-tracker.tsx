@@ -35,7 +35,6 @@ const PRODUCT_PATHS = [
   "/pricing",
   "/checkout",
   "/toolkit",
-  "/gummysearch-alternative",
 ];
 
 /** Paths that stay inside the blog and are therefore not a conversion. */
