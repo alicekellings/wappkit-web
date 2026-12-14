@@ -231,6 +231,13 @@
       "type": "opinion",
       "template": "narrative_argument",
       "date": "2026-12-13"
+    },
+    {
+      "slug": "fixing-amazon-secondary-images-the-1000px-zoom-trigger-workflow",
+      "title": "Fixing Amazon Secondary Images: The 1000px Zoom Trigger Workflow",
+      "type": "data_study",
+      "template": "measurement_report",
+      "date": "2026-12-14"
     }
   ]
 }

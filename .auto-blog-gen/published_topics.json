@@ -239,7 +239,8 @@
     "reddit_toolbox:intent:highlight more than one keyword on reddit",
     "ecom_image:topic:audit an existing listing images for rejection risks",
     "ecom_image:topic:temu product image 800px square minimum",
-    "ecom_image:topic:why marketplace images look blurry after upload"
+    "ecom_image:topic:why marketplace images look blurry after upload",
+    "ecom_image:topic:amazon secondary images and the 1000px zoom trigger"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -487,7 +488,8 @@
     "highlighting-several-keywords-at-once-free-vs-pro",
     "audit-500-listing-images-for-rejection-risks-using-python",
     "800px-square-minimums-why-temu-product-images-fail",
-    "fix-blurry-jpegs-on-etsy-3-upload-settings"
+    "fix-blurry-jpegs-on-etsy-3-upload-settings",
+    "fixing-amazon-secondary-images-the-1000px-zoom-trigger-workflow"
   ],
   "events": [
     {
@@ -2510,6 +2512,58 @@
       "source_type": "topic",
       "slug": "fix-blurry-jpegs-on-etsy-3-upload-settings",
       "title": "Fix Blurry JPEGs on Etsy: 3 Upload Settings"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image compliance",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'product image compliance' overlaps existing posts: 10000px Amazon Image Compression Workflow (0.67); Compress 2200px Walmart Images Under 5MB (0.67); Crop 1000px Product Images to Square with CSS object-fit (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "tiktok shop image requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'tiktok shop image requirements' overlaps existing posts: TikTok Shop 600px Image Minimum: Why It Fails (1.00); Crop 1000px Product Images to Square with CSS object-fit (0.75); 2200px Square: Walmart Image Workflow (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "shopify image 20mb file size limit",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.50 >= 0.50, shared=3): 'Shopify Product Image Size: Why 5000px Is Rarely the Right Choice' [shopify-product-image-size-why-5000px-is-rarely-the-right-choice]. Candidate: 'shopify image 20mb file size limit'"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "grey cast in product photo background fix",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.50 >= 0.50, shared=3): 'Walmart Product Photos: 100% White Backgrounds in Photoshop' [walmart-product-photos-100-white-backgrounds-in-photoshop]. Candidate: 'grey cast in product photo background fix'"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "marketplace image requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'marketplace image requirements' overlaps existing posts: 10000px Amazon Image Compression Workflow (0.67); 2200px Square: Walmart Image Workflow (0.67); Compress 2200px Walmart Images Under 5MB (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "amazon secondary images and the 1000px zoom trigger",
+      "source_type": "topic",
+      "slug": "fixing-amazon-secondary-images-the-1000px-zoom-trigger-workflow",
+      "title": "Fixing Amazon Secondary Images: The 1000px Zoom Trigger Workflow"
     }
   ],
   "skipped_topics": [
@@ -2546,6 +2600,11 @@
     "ecom_image:topic:convert a product photo to webp or jpeg for marketplace upload",
     "ecom_image:topic:product image resolution versus file size tradeoff",
     "ecom_image:keyword:ebay photo requirements",
-    "ecom_image:keyword:shopify product image size"
+    "ecom_image:keyword:shopify product image size",
+    "ecom_image:keyword:product image compliance",
+    "ecom_image:keyword:tiktok shop image requirements",
+    "ecom_image:topic:shopify image 20mb file size limit",
+    "ecom_image:topic:grey cast in product photo background fix",
+    "ecom_image:keyword:marketplace image requirements"
   ]
 }
