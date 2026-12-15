@@ -238,6 +238,13 @@
       "type": "data_study",
       "template": "measurement_report",
       "date": "2026-12-14"
+    },
+    {
+      "slug": "remove-text-from-main-product-photos-in-3-steps",
+      "title": "Remove Text from Main Product Photos in 3 Steps",
+      "type": "tutorial",
+      "template": "step_sequence",
+      "date": "2026-12-15"
     }
   ]
 }
