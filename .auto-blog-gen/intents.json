@@ -1665,7 +1665,34 @@
       "type": "teardown",
       "date": "2026-12-12",
       "status": "published"
+    },
+    {
+      "id": "I-0186",
+      "intent": "blurry etsy fix jpeg setting upload",
+      "title": "Fix Blurry JPEGs on Etsy: 3 Upload Settings",
+      "slug": "fix-blurry-jpegs-on-etsy-3-upload-settings",
+      "type": "opinion",
+      "date": "2026-12-13",
+      "status": "published"
+    },
+    {
+      "id": "I-0187",
+      "intent": "1000px amazon fixing imag secondary trigger workflow zoom",
+      "title": "Fixing Amazon Secondary Images: The 1000px Zoom Trigger Workflow",
+      "slug": "fixing-amazon-secondary-images-the-1000px-zoom-trigger-workflow",
+      "type": "data_study",
+      "date": "2026-12-14",
+      "status": "published"
+    },
+    {
+      "id": "I-0188",
+      "intent": "main photo product remove step text",
+      "title": "Remove Text from Main Product Photos in 3 Steps",
+      "slug": "remove-text-from-main-product-photos-in-3-steps",
+      "type": "tutorial",
+      "date": "2026-12-15",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-15"
 }

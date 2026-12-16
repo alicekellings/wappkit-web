@@ -1,0 +1,104 @@
+---
+title: "Remove Text from Main Product Photos in 3 Steps"
+description: "Stop getting product images rejected for text overlays. Learn a practical workflow to clean main photos and move promotional content to secondary gallery."
+date: "2026-12-15"
+published: true
+image: "/images/blog/remove-text-from-main-product-photos-in-3-steps-cover.jpg"
+authors: ["wappkit-product"]
+categories: ["guides"]
+---
+A "text on image" rejection means your main product photo has a promotional overlay, badge, or caption baked into the file itself, and the marketplace's scanner caught it before a human ever saw the listing. The fix takes three steps, and for a single SKU with a clean base photo on hand, about 15 to 20 minutes. If you're working through a whole catalog, budget more time for step one.
+
+The end state: your main image shows only the product (plus packaging, where the marketplace allows it), and every discount callout, "Best Seller" badge, or feature label you used to stick on the hero shot now lives in a secondary gallery image instead. Nothing gets thrown away, it just moves. Below is the exact workflow, what breaks if you skip a step, and how to confirm each phase actually worked before you resubmit.
+
+## Prerequisites: What You Need Before You Start
+
+Before you open an editor, get three things in order, or you'll end up redoing this work twice.
+
+You need the original image file, not a screenshot of the listing and not a downloaded, compressed copy. Text overlays are usually baked in at export time, so if all you have is the final JPEG with the text already flattened into the pixels, you'll be fighting compression artifacts instead of cleanly removing a layer. Skip this step and text removal leaves visible ghosting or blur where the badge sat, which can trigger a second rejection for image quality.
+
+You also need the marketplace's current main-image rule for your category. Amazon, Etsy, eBay, and Walmart don't define "main image" the same way, and some categories restrict text on secondary slots too. Miss this and you might clean the main photo perfectly, then fail anyway because a different rule applies to your category.
+
+And you need somewhere to put the content you're removing: at least one open secondary image slot in the listing. Without it, the temptation is to just delete the promotional message outright, which throws away marketing value you didn't need to lose.
+
+One thing sellers overlook here is checking whether the rejection applies to the main image specifically or to the whole image set. Amazon's policy, for example, treats the main (MAIN) image variant differently from PT01, PT02, and the other secondary variants, so misreading which slot triggered the flag wastes an entire editing pass.
+
+## The 3-Step Workflow to Remove Text and Pass Review
+
+Each phase below has one job and one way to verify it actually worked.
+
+**Phase 1: Isolate the clean product area and remove the overlay.**
+Open the original image in your editor. Use a clone stamp, content-aware fill, or an AI background-fill tool to remove the text, badge, or callout, working only inside the area the overlay covers. Don't crop the text out if cropping changes the product's framing or breaks a required aspect ratio  -  that just trades one rejection for another. Save the cleaned file as a new version and keep the original untouched as a backup.
+
+Checkpoint: zoom to 100% on the area where the text used to be. You should see continuous background or product surface, no blur halo, no pixel fringing, no partial letter shapes left behind. If you can still make out a ghost of the old text at full zoom, this phase isn't finished.
+
+![green crew neck shirt and gray crew neck shirt](/images/blog/remove-text-from-main-product-photos-in-3-steps-detail.jpg)
+
+**Phase 2: Rebuild the promotional content as a separate gallery image.**
+Take the text, badge, or discount callout you just removed and recreate it on a duplicate of your product photo, formatted for a secondary slot instead of the main one. In Amazon Seller Central that's PT02 through PT08, not MAIN; on Etsy it's any photo slot after the first; in eBay's Seller Hub, anything beyond the primary image. Keep the product visible behind the text so it still reads as a product photo rather than a pure graphic.
+
+Checkpoint: open the listing draft and confirm the main slot shows zero text while at least one secondary slot carries the message you moved. If both slots are clean, you deleted the content instead of relocating it, and this phase needs another pass.
+
+**Phase 3: Validate against the marketplace's exact spec before resubmitting.** Run the cleaned main image through a spec checker for your platform before it goes live, not after. Amazon sellers should check pixel dimensions, file size, and the 85 percent frame-fill guidance with something like the [Amazon Main Image Checker](/tools/amazon-main-image). Etsy sellers can use the [Etsy Listing Image Checker](/tools/etsy-listing-image), which shows why 635 px matters for search ranking even though it isn't a hard upload floor.
+
+Walmart sellers should confirm the 2200 px square target with the [Walmart Main Image Checker](/tools/walmart-main-image), since Walmart's zoom feature depends on hitting that size.
+
+Checkpoint: the checker passes on dimensions, file size, and format with no warnings. If it flags anything else, fix that too before resubmitting  -  marketplaces often queue up multiple violations and only show you the first one at a time.
+
+The step people skip most here is re-checking the file after export. Some editors re-compress on save and reintroduce a faint text ghost in the compression artifacts, especially around the high-contrast edges where a badge used to sit. Always re-zoom after the final export, not just after the edit.
+
+## Checkpoint Summary and Failure Modes
+
+The three checkpoints build on each other. Phase 1 confirms the pixels are clean. Phase 2 confirms you relocated the content instead of destroying it. Phase 3 confirms the file meets the platform's technical spec, not just the "no text" rule. If all three pass, resubmission should clear automated review on the next check, which for most platforms runs within a few hours to a day.
+
+A few failure patterns show up repeatedly, and each has a specific fix rather than a generic "try again."
+
+- **The image passes your eye check but still gets flagged.** The scanner may be catching a logo or watermark you consider branding, not promotion. Amazon's policy explicitly separates informational product packaging text (acceptable, since it's part of the physical product) from added marketing text (not acceptable), per [Amazon's image requirements page](https://sellercentral.amazon.com/gp/help/external/G1881). Check whether what you left in is actually printed on the product, or digitally added.
+- **Resubmission works on Amazon but the same photo fails on eBay.** Platforms don't share a rulebook. eBay's guidance treats most background and composition advice as suggestions rather than hard rules, but text overlays on the primary photo still get rejected in practice. Test each marketplace separately  -  a tool like the [eBay Photo Checker](/tools/ebay-photo) helps here.
+- **The secondary image from Phase 2 also gets rejected.** Some categories restrict text on every image slot, not just the main one. Check your category's specific photo policy instead of assuming the main-image rule is the only rule in play.
+
+If a cleaned image still fails after all three checkpoints pass, the most likely culprit is caching on the platform side  -  the old flagged version is still showing up in review. Re-upload as a new file rather than replacing the existing URL, since some systems cache by file path.
+
+## What to Automate Next
+
+Once you've done this by hand for a handful of SKUs, the repetitive part becomes obvious: isolating overlay text, rebuilding it as a secondary graphic, re-checking dimensions  -  it's the same mechanical sequence every time. Across a catalog of dozens or hundreds of listings, doing this in a general photo editor stops scaling, and that's where a dedicated workflow tool earns its keep.
+
+Wappkit's [AI Ecom Visual Studio](/tools/ai-ecom-visual-studio) is built around this exact sequence: cleaning a main photo, generating a compliant secondary gallery image from the promotional content you removed, and checking the result against marketplace specs before upload. It runs as a desktop tool with license key activation, which matters if you're processing images in bulk and don't want to upload files one at a time to a browser tool.
+
+It won't make the call on edge cases like packaging text versus promotional text, but it removes the repetitive editing work.
+
+Whatever you automate, keep a dated backup folder of original files before you edit anything. Marketplace specs change, and you'll want the unedited source the next time a rule shifts.
+
+## FAQ
+
+### Can I keep a small brand logo on the main product image?
+
+Usually, yes, as long as the logo is part of the product packaging itself rather than digitally added marketing. Amazon's policy draws a line between informational content physically on the product and promotional graphics layered on in post-production. A logo printed on the item or its box is generally fine; one added in Photoshop over the main photo is what gets flagged.
+
+### What is the difference between a watermark and a text overlay in marketplace terms?
+
+Marketplaces generally lump both into the same violation category, since both add non-product content over the image. A watermark is usually semi-transparent and repeated, meant for copyright protection, while a text overlay is typically opaque  -  a price, badge, or feature callout. Either one on a main photo triggers the same kind of rejection.
+
+### Does this rule apply to all marketplaces like Etsy and Walmart?
+
+The underlying principle holds across platforms, but enforcement details differ. Etsy's photo guidelines focus more on showing the actual item clearly, per [Etsy's help documentation](https://help.etsy.com/hc/en-us/articles/115015663347), while Walmart sets specific pixel and zoom thresholds alongside its content rules, detailed in [Walmart's seller guide](https://marketplacelearn.walmart.com/guides/Item+setup/Item+content,+imagery,+and+media/Product-detail-page:-Image-guidelines-&-requirements). Always check the specific marketplace's current policy rather than assuming rules carry over.
+
+### How do I remove text from a photo without damaging the product background?
+
+Work at full zoom and remove the overlay in small sections rather than one large selection, using content-aware fill or clone stamping against the nearest matching texture. If the overlay sits over a complex pattern or fabric, patch from multiple reference points instead of one source area to avoid visible repetition. Always check the result at 100% zoom before exporting  -  seams that look fine zoomed out often show up up close.
+
+## Sources
+
+- [How to fix: Text on image - Google Merchant Center Help](/go/v1/AeJ4ke8BDPg0ayDlcAETpInvkfeEQYd7manZk-OQgNg7Hvm6f6hIGL7nzM3vZj6S4kK5qZaFDI8Nsy9wygpfcBJL10tnzClChk3nEpl46gACW4nRE-6uRb-o26qLLqmNnUo_1hTXpybW-ax7GEvRJoINuX5oBBP1dgvjTmXglj2gwn0WkD4rDUqcQbk8cjvv_WPde9Fgwf5y1tOthTyjsRNTW6SHAm0rs1gougc)
+- [Text on Image (Promotional Overlay): How to Fix | WISEPIM](/go/v1/AeJ4ke8BDPg0ayDlcAETpInvkfeEQYd7manZk-OQgR8ANGBJ49J9EuF4BGPNXK_6Bo3tNMigIgRSvFBRaY5Ou6uFzBWiZ75xLEvvfNcTe4xucqW9W66TELl1j6BClg-S01rY-TOmax-9IfYpwyZX7zinoAwKtK2Vm1DMd8nRZ77s6yeMawUV4xMTk1DksgS4gtKUjvr9kfWdSv3TEPThc-lzPOb4plGMepjjTTKTywE5FBEzqeQTdQs)
+- [Why Marketplaces Reject Product Photos, and the Fixes](/go/v1/AeJ4ke8BDPg0ayDlcAETpInvkfeEQYd7manZk-OQgsS5qNk7F6N-0gUW2mmYkwiJnPy9E_-6bS5IJUxyQiuGPPCJOg9_dLWcR8O-MzYYEdwFBEn7XoD31FV0l5qEh6QALrwhGzueySpJyDRD7HuqFprOBNl4sQ8T3rY0iFGhNqn94FTViPtHA25eRXFS-mfqJH1LdiKxbfwTA1wafBAlDFL-5UtJHC1nefepzVwsQNSaEO3oDg)
+
+- [Amazon Seller Central: Product Image Requirements](https://sellercentral.amazon.com/gp/help/external/G1881)
+- [Etsy Help Center: Listing Photo Guidelines](https://help.etsy.com/hc/en-us/articles/115015663347)
+- [eBay Help: Adding Pictures to Your Listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)
+- [Walmart Marketplace Learn: Image Guidelines and Requirements](https://marketplacelearn.walmart.com/guides/Item+setup/Item+content,+imagery,+and+media/Product-detail-page:-Image-guidelines-&-requirements)
+- [Shopify Help: Product Media Types](https://help.shopify.com/en/manual/products/product-media/product-media-types)
+
+## Conclusion
+
+A text-on-image rejection isn't a dead end, it's a sorting problem. The promotional content you added still has value, it just belongs in a secondary gallery slot instead of the main photo. Clean the overlay, rebuild it elsewhere, and verify against the platform's actual spec before resubmitting. Do it once manually to understand the pattern, then automate the repetitive parts once you're handling more than a handful of listings.
