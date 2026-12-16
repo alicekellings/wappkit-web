@@ -31,19 +31,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      // Android APK 下载页：移动端占 GSC 点击 62%，扩展装不了，给手机一个本地工具入口。
       url: toAbsoluteUrl("/tools/reddit-shadowban-checker"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: toAbsoluteUrl("/tools/reddit-reader-android"),
+      // "subreddit viewer" 590/mo KD 15; "subreddit traffic tracker" 390/mo KD 15.
+      // Both are tool pages, so they can rank where a blog post would not.
+      url: toAbsoluteUrl("/tools/subreddit-viewer"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
+      url: toAbsoluteUrl("/tools/subreddit-traffic-tracker"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      // Android APK 下载页：移动端占 GSC 点击 62%，扩展装不了，给手机一个本地工具入口。
+      url: toAbsoluteUrl("/tools/reddit-reader-android"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },    {
       url: toAbsoluteUrl("/blog"),
       lastModified: now,
       changeFrequency: "daily",
