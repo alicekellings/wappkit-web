@@ -55,10 +55,20 @@ export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
     height: 250,
     mobile: true,
   },
+  // Adsterra Banner 300x250, ad unit 32887242 (site 6284094), 2026-12-16
   "article-bottom": {
-    enabled: false,
-    provider: "monetag",
-    html: "",
+    enabled: true,
+    provider: "adsterra",
+    html: `<script>
+  atOptions = {
+    'key' : '59337f7148c72344151a6053045940e3',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/59337f7148c72344151a6053045940e3"></script>`,
     width: 300,
     height: 250,
     mobile: true,
