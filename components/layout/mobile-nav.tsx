@@ -90,7 +90,8 @@ export function NavMobile() {
             Reddit Reader for Android
           </Link>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">
-            Free APK. No login wall, keyword highlighting, Markdown export.
+            Free Android app. No login wall, keyword highlighting, Markdown
+            export.
           </p>
           <Link
             href="/tools/reddit-viewer-extension"

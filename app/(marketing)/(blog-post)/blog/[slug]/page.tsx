@@ -26,6 +26,7 @@ import { BlogInstallBar } from "@/components/content/blog-install-bar";
 import { FaqBlock } from "@/components/content/faq-block";
 import { FaqSchema } from "@/components/content/faq-schema";
 import { SubscribeForm } from "@/components/forms/subscribe-form";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { parseFaqFromBody } from "@/lib/mdx-faq";
 import { getPromotedTool } from "@/lib/tools";
 import { getFaq } from "@/lib/faq";
@@ -245,8 +246,10 @@ export default async function PostPage({
             sizes="(max-width: 768px) 100vw, 900px"
           />
           <div className="px-5 py-8 md:p-10">
+            <AdSlot id="article-top" className="mt-0" />
             <Mdx code={post.body.code} images={images} />
             {faqItems ? <FaqBlock items={faqItems} /> : null}
+            <AdSlot id="article-bottom" />
           </div>
         </MarketingCard>
 
@@ -262,6 +265,7 @@ export default async function PostPage({
               title={post.title}
               categories={post.categories}
             />
+            <AdSlot id="sidebar" className="my-0" />
           </div>
         </div>
       </section>

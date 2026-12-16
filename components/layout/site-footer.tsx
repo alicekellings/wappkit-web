@@ -57,39 +57,52 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
       </div>
 
       <div className="border-t py-4">
-        <div className="container flex max-w-6xl items-center justify-between">
-          <p className="text-left text-sm text-muted-foreground">
-            Served from{" "}
-            <Link
-              href="https://www.cloudflare.com"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              Cloudflare
-            </Link>
-            . Source available on{" "}
-            <Link
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              GitHub
-            </Link>
-            .
+        <div className="container max-w-6xl space-y-3">
+          {/*
+            Trademark disclaimer. Wappkit ships tools that read Reddit, and the
+            pages name Reddit throughout; stating the relationship once here
+            covers every page without repeating it in each product page.
+          */}
+          <p className="text-xs leading-5 text-muted-foreground">
+            Wappkit is an independent project. It is not affiliated with,
+            endorsed by, or sponsored by Reddit, Inc. &quot;Reddit&quot; is a
+            trademark of Reddit, Inc. All other product names are the property
+            of their respective owners.
           </p>
+          <div className="flex items-center justify-between">
+            <p className="text-left text-sm text-muted-foreground">
+              Served from{" "}
+              <Link
+                href="https://www.cloudflare.com"
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium underline underline-offset-4"
+              >
+                Cloudflare
+              </Link>
+              . Source available on{" "}
+              <Link
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium underline underline-offset-4"
+              >
+                GitHub
+              </Link>
+              .
+            </p>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              <Icons.gitHub className="size-5" />
-            </Link>
-            <ModeToggle />
+            <div className="flex items-center gap-3">
+              <Link
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium underline underline-offset-4"
+              >
+                <Icons.gitHub className="size-5" />
+              </Link>
+              <ModeToggle />
+            </div>
           </div>
         </div>
       </div>

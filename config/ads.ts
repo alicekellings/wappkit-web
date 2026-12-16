@@ -1,0 +1,60 @@
+/**
+ * Ad slot registry - the ONLY file to touch when switching ad networks.
+ *
+ * How to use:
+ *  1. Register on Adsterra / Monetag, create a Banner (or Native) unit.
+ *  2. Paste the HTML snippet they give you into `html` of a slot below.
+ *  3. Set `enabled: true`, rebuild, deploy.
+ *
+ * Rules (protect rankings):
+ *  - Banner / Native only. NO popunder, NO redirect, NO Social Bar,
+ *    NO push-notification prompts. Google penalises intrusive ads.
+ *  - Empty `html` or `enabled: false` renders nothing (safe default).
+ *
+ * Each snippet is rendered inside a sandboxed iframe, so a network's
+ * document.write / global variables can never break the page, and swapping
+ * networks is a one-line change here.
+ */
+export type AdSlotId = "article-top" | "article-bottom" | "sidebar";
+
+export interface AdSlotConfig {
+  enabled: boolean;
+  /** Network name, for your own bookkeeping only. */
+  provider: "adsterra" | "monetag" | "aads" | "none";
+  /** Raw HTML snippet from the network dashboard. */
+  html: string;
+  width: number;
+  height: number;
+  /** Show on mobile (<768px). Use 320x50 / 300x250 units for mobile. */
+  mobile: boolean;
+}
+
+/** Master switch. Set false to turn every ad off instantly. */
+export const ADS_ENABLED = true;
+
+export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
+  "article-top": {
+    enabled: false,
+    provider: "adsterra",
+    html: "",
+    width: 300,
+    height: 250,
+    mobile: true,
+  },
+  "article-bottom": {
+    enabled: false,
+    provider: "monetag",
+    html: "",
+    width: 300,
+    height: 250,
+    mobile: true,
+  },
+  sidebar: {
+    enabled: false,
+    provider: "adsterra",
+    html: "",
+    width: 160,
+    height: 600,
+    mobile: false,
+  },
+};
