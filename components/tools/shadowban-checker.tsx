@@ -2,54 +2,45 @@
 
 import { useState } from "react";
 
-type Result =
-  | { kind: "idle" }
-  | { kind: "loading" }
-  | { kind: "ok"; name: string; karma: number; created: number }
-  | { kind: "missing"; name: string }
-  | { kind: "error"; name: string };
-
-const clean = (v: string) => v.trim().replace(/^\/?u\//i, "").replace(/^@/, "");
+/**
+ * Reddit shadowban checker as a no-API wizard. Reddit blocks cross-site
+ * requests to its public JSON (403 / CORS, verified 2026-12-16), so the tool
+ * builds the logged-out profile link and walks the visitor through the check.
+ */
+const clean = (v: string) =>
+  v
+    .trim()
+    .replace(/^https?:\/\/(www\.|old\.)?reddit\.com/i, "")
+    .replace(/^\/?(u|user)\//i, "")
+    .replace(/^@/, "")
+    .split("/")[0];
 
 export function ShadowbanChecker() {
   const [value, setValue] = useState("");
-  const [result, setResult] = useState<Result>({ kind: "idle" });
+  const [name, setName] = useState("");
+  const [invalid, setInvalid] = useState(false);
 
-  async function check(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
-    const name = clean(value);
-    if (!/^[A-Za-z0-9_-]{3,20}$/.test(name)) {
-      setResult({ kind: "error", name: name || value });
+    const n = clean(value);
+    if (!/^[A-Za-z0-9_-]{3,20}$/.test(n)) {
+      setInvalid(true);
+      setName("");
       return;
     }
-    setResult({ kind: "loading" });
-    try {
-      const res = await fetch(
-        `https://www.reddit.com/user/${name}/about.json`,
-        { credentials: "omit", cache: "no-store" },
-      );
-      if (res.status === 404) return setResult({ kind: "missing", name });
-      if (!res.ok) return setResult({ kind: "error", name });
-      const json = await res.json();
-      const d = json?.data ?? {};
-      if (d.is_suspended) return setResult({ kind: "missing", name });
-      setResult({
-        kind: "ok",
-        name,
-        karma: Number(d.total_karma ?? 0),
-        created: Number(d.created_utc ?? 0),
-      });
-    } catch {
-      setResult({ kind: "error", name });
-    }
+    setInvalid(false);
+    setName(n);
   }
 
-  const name = "name" in result ? result.name : clean(value);
+  const profile = `https://www.reddit.com/user/${name}/`;
+  const oldProfile = `https://old.reddit.com/user/${name}/`;
 
   return (
     <div className="space-y-5">
-      <form onSubmit={check} className="flex flex-col gap-3 sm:flex-row">
+      <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
         <input
+          id="shadowban-username"
+          name="username"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Reddit username, e.g. spez"
@@ -61,69 +52,50 @@ export function ShadowbanChecker() {
           data-umami-event="shadowban_check"
           className="h-12 rounded-xl bg-orange-600 px-6 font-semibold text-white hover:bg-orange-700"
         >
-          {result.kind === "loading" ? "Checking…" : "Check shadowban"}
+          Check shadowban
         </button>
       </form>
 
-      {result.kind === "ok" && (
-        <div className="rounded-xl border border-green-200 bg-green-50 p-4">
-          <p className="font-semibold text-green-800">
-            u/{result.name} is visible to logged-out visitors. No site-wide shadowban.
-          </p>
-          <p className="mt-1 text-sm text-green-900/80">
-            {result.karma.toLocaleString()} karma
-            {result.created
-              ? ` · account created ${new Date(result.created * 1000).toLocaleDateString()}`
-              : ""}
-            . If single posts still vanish, a subreddit filter or AutoModerator is the
-            usual cause, not a shadowban.
-          </p>
-        </div>
+      {invalid && (
+        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          Reddit usernames are 3-20 letters, numbers, underscores or dashes.
+        </p>
       )}
 
-      {result.kind === "missing" && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4">
-          <p className="font-semibold text-red-800">
-            Reddit returns “not found” for u/{result.name}.
-          </p>
-          <p className="mt-1 text-sm text-red-900/80">
-            If the account exists and you can log in, this is the classic sign of a
-            site-wide shadowban (or a suspension). Appeal at reddit.com/appeal.
-          </p>
-        </div>
-      )}
-
-      {result.kind === "error" && (
-        <div className="rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm">
-          <p className="font-semibold text-orange-800">
-            Reddit did not answer this browser request. Check it manually in 30 seconds:
-          </p>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-orange-900/90">
-            <li>Open a private / incognito window (logged out).</li>
+      {name && (
+        <div className="rounded-xl border border-border bg-background p-5 text-sm leading-6">
+          <h3 className="text-lg font-semibold">Check u/{name} in 30 seconds</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-5">
+            <li>Open a private / incognito window so you are logged out.</li>
             <li>
-              Visit{" "}
-              <a
-                className="underline"
-                target="_blank"
-                rel="noopener nofollow"
-                href={`https://www.reddit.com/user/${name || "USERNAME"}`}
-              >
-                reddit.com/user/{name || "USERNAME"}
+              Open{" "}
+              <a className="underline" target="_blank" rel="noopener nofollow" href={profile} data-umami-event="shadowban_open_profile">
+                reddit.com/user/{name}
+              </a>{" "}
+              (or the{" "}
+              <a className="underline" target="_blank" rel="noopener nofollow" href={oldProfile}>
+                old Reddit view
               </a>
-              .
+              ).
             </li>
-            <li>
-              “Page not found” on an account you can log in to means a shadowban.
-            </li>
+            <li>Read the result below.</li>
           </ol>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-green-200 bg-green-50 p-3">
+              <p className="font-semibold text-green-800">Profile and posts show</p>
+              <p className="text-green-900/80">No site-wide shadowban. Vanishing posts are a subreddit filter or AutoModerator.</p>
+            </div>
+            <div className="rounded-lg border border-red-200 bg-red-50 p-3">
+              <p className="font-semibold text-red-800">&ldquo;Page not found&rdquo;</p>
+              <p className="text-red-900/80">On an account you can log in to, this is a shadowban or suspension. Appeal at reddit.com/appeal.</p>
+            </div>
+          </div>
         </div>
       )}
 
       <p className="text-xs text-muted-foreground">
-        The check runs in your browser against Reddit’s public profile data. Wappkit
-        does not store the usernames you enter.
+        Runs entirely in your browser. Wappkit does not send or store the usernames you enter.
       </p>
     </div>
   );
 }
-

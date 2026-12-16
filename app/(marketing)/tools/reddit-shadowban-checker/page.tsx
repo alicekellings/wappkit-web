@@ -21,7 +21,7 @@ export const metadata = constructMetadata({
 const faq = [
   {
     q: "How does this Reddit shadowban check work?",
-    a: "It asks Reddit for the public profile of the username, the same way a logged-out visitor would. A shadowbanned account looks normal to its owner but returns “page not found” to everyone else.",
+    a: "It gives you the logged-out profile link for the username and tells you what to look for. A shadowbanned account looks normal to its owner but returns “page not found” to everyone else.",
   },
   {
     q: "My profile is visible but my posts disappear. Am I shadowbanned?",
@@ -33,7 +33,7 @@ const faq = [
   },
   {
     q: "Is this checker free and private?",
-    a: "Yes. There is no login and no limit. The request goes from your browser to Reddit; Wappkit does not store the usernames you check.",
+    a: "Yes. There is no login and no limit. Everything runs in your browser; Wappkit does not send or store the usernames you check.",
   },
 ];
 
