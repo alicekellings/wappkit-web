@@ -32,6 +32,20 @@ export interface AdSlotConfig {
 /** Master switch. Set false to turn every ad off instantly. */
 export const ADS_ENABLED = true;
 
+/**
+ * Monetag In-Page Push ("Pleasant tag", created 2026-12-16).
+ * Floating in-page card, no redirect, no permission prompt.
+ * Loaded by components/ads/in-page-push.tsx on `paths` only.
+ * NOTE: public/sw.js is the Monetag site-verification file - never delete it.
+ */
+export const IN_PAGE_PUSH = {
+  enabled: true,
+  provider: "monetag" as const,
+  zone: "12502707",
+  src: "https://nap5k.com/tag.min.js",
+  paths: ["/blog/"],
+};
+
 export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
   "article-top": {
     enabled: false,

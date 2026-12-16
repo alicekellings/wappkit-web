@@ -6,6 +6,7 @@ import { ThemeProvider } from "next-themes";
 import { cn, constructMetadata } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@/components/analytics";
+import { InPagePush } from "@/components/ads/in-page-push";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 
 interface RootLayoutProps {
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           {children}
           <Analytics />
+          <InPagePush />
           <Toaster richColors closeButton />
           <TailwindIndicator />
         </ThemeProvider>
