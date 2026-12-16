@@ -418,7 +418,7 @@
     },
     {
       "source": "/blog/reddit-viewer-desktop-a-practical-workflow-for-founders-and-researchers-who-need",
-      "destination": "/blog/free-reddit-viewer-a-practical-workflow-for-founders-and-researchers-in-2026",
+      "destination": "/blog/reddit-viewer-vs-reddit-app-which-one-should-you-actually-use",
       "statusCode": 301
     },
     {
@@ -458,6 +458,16 @@
     },
     {
       "source": "/blog/what-a-reddit-viewer-actually-does-and-when-it-beats-the-official-app",
+      "destination": "/blog/reddit-viewer-vs-reddit-app-which-one-should-you-actually-use",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/free-reddit-viewer-a-practical-workflow-for-founders-and-researchers-in-2026",
+      "destination": "/blog/reddit-viewer-vs-reddit-app-which-one-should-you-actually-use",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/reddit-viewer-no-login-a-practical-workflow-for-browsing-searching-and-exporting",
       "destination": "/blog/reddit-viewer-vs-reddit-app-which-one-should-you-actually-use",
       "statusCode": 301
     }
