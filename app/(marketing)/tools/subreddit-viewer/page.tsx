@@ -14,7 +14,7 @@ const PAGE_PATH = "/tools/subreddit-viewer";
 export const metadata = constructMetadata({
   title: "Subreddit Viewer - Check Any Subreddit Without Login | Wappkit",
   description:
-    "Free subreddit viewer: enter a community name to see its subscribers, who is online now, its age and whether it is NSFW - without logging in to Reddit.",
+    "Free subreddit viewer: enter a community name to get no-login links to its posts, top threads and rules, plus a 5-point checklist to judge whether it is active.",
   canonical: PAGE_PATH,
 });
 
@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: "Do I need a Reddit account to use it?",
-    a: "No. The lookup asks Reddit for the same public subreddit record a logged-out visitor gets. There is no login, no API key, and nothing to install.",
+    a: "No. The viewer builds direct links to the public subreddit pages a logged-out visitor can open. There is no login, no API key, and nothing to install.",
   },
   {
     q: "Why does a subreddit show as private or missing?",
@@ -33,7 +33,7 @@ const faq = [
   },
   {
     q: "Is the subscriber count live?",
-    a: "It is what Reddit reports at the moment you ask. Subscriber totals move slowly, but the online count changes all day, so two lookups a few hours apart can differ.",
+    a: "You read the numbers on Reddit itself, so they are always current. Subscriber totals move slowly, but the online count changes all day, so two checks a few hours apart can differ.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function SubredditViewerPage() {
       <MarketingHero
         eyebrow="Free Reddit tool"
         title="Subreddit Viewer"
-        description="Look up any public subreddit without an account. See how big it is, how many people are online right now, how old it is, and whether it is marked NSFW."
+        description="View any public subreddit without an account. Enter a name to open its newest posts, top threads and rules directly, with a short checklist for judging size, activity and posting rules."
       >
         <SubredditViewer />
       </MarketingHero>

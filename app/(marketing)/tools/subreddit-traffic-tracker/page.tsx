@@ -14,14 +14,14 @@ const PAGE_PATH = "/tools/subreddit-traffic-tracker";
 export const metadata = constructMetadata({
   title: "Subreddit Traffic Tracker - Compare Communities Free | Wappkit",
   description:
-    "Free subreddit traffic tracker: compare up to six subreddits side by side on subscribers, people online now, and the online-to-subscriber ratio. No login.",
+    "Free subreddit traffic tracker: list up to six subreddits, copy in their members and online counts, and rank them by the online-to-members ratio. No login.",
   canonical: PAGE_PATH,
 });
 
 const faq = [
   {
     q: "What counts as subreddit traffic here?",
-    a: "Two numbers Reddit publishes for every public community: total subscribers, and how many accounts are online in it right now. The tracker puts them side by side and ranks communities by the share of subscribers who are active.",
+    a: "Two numbers Reddit publishes for every public community: total subscribers, and how many accounts are online in it right now. You copy them from each subreddit page into the tracker, and it ranks the communities by the share of subscribers who are active.",
   },
   {
     q: "Why use the online-to-subscriber ratio instead of raw size?",
@@ -29,7 +29,7 @@ const faq = [
   },
   {
     q: "How many subreddits can I compare at once?",
-    a: "Six per run. The lookups run one at a time with a short gap, because firing a dozen requests at Reddit from one browser is what gets a visitor rate-limited.",
+    a: "Six at a time. That is enough for one shortlist, and the ranking is calculated in your browser, so nothing is sent anywhere.",
   },
   {
     q: "Is this the same as Reddit's own traffic stats?",
@@ -43,7 +43,7 @@ export default function SubredditTrafficTrackerPage() {
       <MarketingHero
         eyebrow="Free Reddit tool"
         title="Subreddit Traffic Tracker"
-        description="Compare up to six subreddits at once. Subscribers, people online right now, and the ratio between them - which is the number that tells you where a post still gets replies."
+        description="Compare up to six subreddits at once. Open each one, copy the members and online-now numbers Reddit shows, and the tracker ranks them by the ratio - the number that tells you where a post still gets replies."
       >
         <SubredditTrafficTracker />
       </MarketingHero>

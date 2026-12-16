@@ -1,27 +1,50 @@
 "use client";
 
+import { useState } from "react";
+
 import {
-  engagementRatio,
-  subredditAgeYears,
-  useSubredditLookup,
+  cleanSubredditName,
+  isValidSubredditName,
+  subredditLinks,
 } from "@/components/tools/subreddit-lookup";
 
-function fmt(n: number) {
-  return n.toLocaleString();
-}
+const checklist = [
+  ["Members and online count", "Shown at the top of the subreddit (sidebar on desktop, About tab on mobile)."],
+  ["Newest posts", "Open New. If the latest post is days old, the community is quiet."],
+  ["Replies on recent posts", "Posts from the last 24h with 0 comments mean few readers are active."],
+  ["Rules", "Check karma / account-age limits and whether links or self-promotion are allowed."],
+  ["Top of the week", "Shows what this community actually rewards."],
+] as const;
 
 /**
- * Subreddit viewer: look up any public subreddit and see what a logged-out
- * visitor sees - size, who is online, age, and a link to open it without an
- * account.
+ * Subreddit viewer: turns a subreddit name into direct, no-login links plus a
+ * short checklist of what to look at. Works without any API.
  */
 export function SubredditViewer() {
-  const { value, setValue, state, submit } = useSubredditLookup();
+  const [value, setValue] = useState("");
+  const [name, setName] = useState("");
+  const [invalid, setInvalid] = useState(false);
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const n = cleanSubredditName(value);
+    if (!isValidSubredditName(n)) {
+      setInvalid(true);
+      setName("");
+      return;
+    }
+    setInvalid(false);
+    setName(n);
+  }
+
+  const links = name ? subredditLinks(name) : null;
 
   return (
     <div className="space-y-5">
       <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
         <input
+          id="subreddit-viewer-input"
+          name="subreddit"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Subreddit name, e.g. webdev or r/SaaS"
@@ -33,100 +56,55 @@ export function SubredditViewer() {
           data-umami-event="subreddit_viewer_lookup"
           className="h-12 rounded-xl bg-orange-600 px-6 font-semibold text-white hover:bg-orange-700"
         >
-          {state.kind === "loading" ? "Loading..." : "View subreddit"}
+          View subreddit
         </button>
       </form>
 
-      {state.kind === "ok" && (
+      {invalid && (
+        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          Subreddit names are 2-21 letters, numbers or underscores.
+        </p>
+      )}
+
+      {links && (
         <div className="rounded-xl border border-border bg-background p-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-xl font-semibold">r/{state.info.name}</h3>
-            <a
-              href={state.info.url}
-              target="_blank"
-              rel="noopener nofollow"
-              className="text-sm underline underline-offset-4"
-            >
-              Open on Reddit
-            </a>
-          </div>
-          {state.info.title ? (
-            <p className="mt-1 text-sm text-muted-foreground">{state.info.title}</p>
-          ) : null}
-
-          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <h3 className="text-xl font-semibold">r/{name}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            All links open the public pages - no account needed.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
             {[
-              ["Subscribers", fmt(state.info.subscribers)],
-              ["Online now", fmt(state.info.activeUsers)],
-              ["Age", `${subredditAgeYears(state.info.createdUtc).toFixed(1)} yrs`],
-              ["NSFW", state.info.over18 ? "Yes" : "No"],
-            ].map(([label, val]) => (
-              <div
+              ["Open subreddit", links.home],
+              ["Newest posts", links.newest],
+              ["Top this week", links.topWeek],
+              ["Rules", links.rules],
+              ["Old Reddit view", links.oldReddit],
+            ].map(([label, href]) => (
+              <a
                 key={label}
-                className="rounded-lg border border-border/70 bg-muted/40 p-3"
+                href={href}
+                target="_blank"
+                rel="noopener nofollow"
+                data-umami-event="subreddit_viewer_open"
+                className="rounded-lg border border-border px-3 py-2 text-sm hover:bg-muted"
               >
-                <dt className="text-xs uppercase tracking-wide text-muted-foreground">
-                  {label}
-                </dt>
-                <dd className="mt-1 text-lg font-semibold">{val}</dd>
-              </div>
+                {label}
+              </a>
             ))}
-          </dl>
-
-          {state.info.description ? (
-            <p className="mt-4 line-clamp-4 text-sm leading-6 text-muted-foreground">
-              {state.info.description}
-            </p>
-          ) : null}
-        </div>
-      )}
-
-      {state.kind === "missing" && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm">
-          <p className="font-semibold text-red-800">
-            No public subreddit named {state.name ? `r/${state.name}` : "that"}.
-          </p>
-          <p className="mt-1 text-red-900/80">
-            Check the spelling, or the community may have been banned or renamed.
-          </p>
-        </div>
-      )}
-
-      {state.kind === "private" && (
-        <div className="rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm">
-          <p className="font-semibold text-orange-800">
-            r/{state.name} is private or restricted.
-          </p>
-          <p className="mt-1 text-orange-900/80">
-            Reddit will not return its details to a logged-out visitor. That is the
-            community&apos;s choice, not an error here.
-          </p>
-        </div>
-      )}
-
-      {state.kind === "error" && (
-        <div className="rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm">
-          <p className="font-semibold text-orange-800">
-            Reddit did not answer this browser request.
-          </p>
-          <p className="mt-1 text-orange-900/80">
-            Open{" "}
-            <a
-              className="underline"
-              target="_blank"
-              rel="noopener nofollow"
-              href={`https://www.reddit.com/r/${state.name || "webdev"}/`}
-            >
-              reddit.com/r/{state.name || "webdev"}
-            </a>{" "}
-            in a private window instead - the numbers are on the sidebar.
-          </p>
+          </div>
+          <ol className="mt-5 space-y-3">
+            {checklist.map(([title, text], i) => (
+              <li key={title} className="text-sm leading-6">
+                <span className="font-semibold">{i + 1}. {title}.</span>{" "}
+                <span className="text-muted-foreground">{text}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       )}
 
       <p className="text-xs text-muted-foreground">
-        The lookup runs in your browser against Reddit&apos;s public subreddit data.
-        Wappkit does not store the names you look up.
+        Runs entirely in your browser. Wappkit does not send or store the names you enter.
       </p>
     </div>
   );

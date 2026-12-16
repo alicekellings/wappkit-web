@@ -3,63 +3,55 @@
 import { useState } from "react";
 
 import {
-  engagementRatio,
-  fetchSubreddit,
   cleanSubredditName,
-  type SubredditInfo,
+  isValidSubredditName,
+  subredditLinks,
 } from "@/components/tools/subreddit-lookup";
 
-type Row = SubredditInfo | { name: string; failed: true };
+type Row = { name: string; members: string; online: string };
 
 const SAMPLE = "SaaS, Entrepreneur, webdev, smallbusiness";
 
+function num(v: string) {
+  const s = v.trim().toLowerCase().replace(/,/g, "");
+  const m = s.match(/^([\d.]+)\s*([km]?)$/);
+  if (!m) return 0;
+  const n = parseFloat(m[1]);
+  return m[2] === "m" ? n * 1e6 : m[2] === "k" ? n * 1e3 : n;
+}
+
 /**
- * Subreddit traffic tracker: compare several communities side by side on the
- * numbers Reddit publishes - subscribers, who is online right now, and the
- * ratio between the two.
- *
- * The ratio is the useful part. A 2M-subscriber sub with 300 people online is
- * an archive; a 40K sub with 900 online is where conversations actually happen.
+ * Subreddit traffic tracker: list up to six communities, open each one, type
+ * in the members / online numbers Reddit shows, and get them ranked by the
+ * online-to-members ratio. Nothing leaves the browser.
  */
 export function SubredditTrafficTracker() {
   const [input, setInput] = useState("");
   const [rows, setRows] = useState<Row[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [loadedAt, setLoadedAt] = useState<number>(0);
 
-  async function run(e: React.FormEvent) {
+  function build(e: React.FormEvent) {
     e.preventDefault();
-    const names = input
-      .split(/[\s,;]+/)
-      .map(cleanSubredditName)
-      .filter((n) => /^[A-Za-z0-9_]{2,21}$/.test(n))
-      .slice(0, 6);
-    if (names.length === 0) return;
-
-    setBusy(true);
-    setRows([]);
-    // Sequential with a small gap: six parallel requests to Reddit from one
-    // browser is what gets a visitor rate-limited, not the volume itself.
-    const out: Row[] = [];
-    for (const name of names) {
-      const state = await fetchSubreddit(name);
-      out.push(state.kind === "ok" ? state.info : { name, failed: true });
-      setRows([...out]);
-      await new Promise((r) => setTimeout(r, 350));
-    }
-    setLoadedAt(Date.now());
-    setBusy(false);
+    const names = Array.from(
+      new Set(input.split(/[\s,;]+/).map(cleanSubredditName).filter(isValidSubredditName)),
+    ).slice(0, 6);
+    setRows(names.map((name) => ({ name, members: "", online: "" })));
   }
 
-  const ok = rows.filter((r): r is SubredditInfo => !("failed" in r));
-  const ranked = [...ok].sort(
-    (a, b) => engagementRatio(b) - engagementRatio(a),
-  );
+  function update(i: number, key: "members" | "online", v: string) {
+    setRows((r) => r.map((row, j) => (j === i ? { ...row, [key]: v } : row)));
+  }
+
+  const ranked = rows
+    .map((r) => ({ ...r, ratio: num(r.members) ? num(r.online) / num(r.members) : 0 }))
+    .filter((r) => r.ratio > 0)
+    .sort((a, b) => b.ratio - a.ratio);
 
   return (
     <div className="space-y-5">
-      <form onSubmit={run} className="space-y-3">
+      <form onSubmit={build} className="space-y-3">
         <input
+          id="subreddit-tracker-input"
+          name="subreddits"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={`Up to 6 subreddits, comma separated - e.g. ${SAMPLE}`}
@@ -69,11 +61,10 @@ export function SubredditTrafficTracker() {
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            disabled={busy}
             data-umami-event="subreddit_traffic_tracker"
-            className="h-12 rounded-xl bg-orange-600 px-6 font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
+            className="h-12 rounded-xl bg-orange-600 px-6 font-semibold text-white hover:bg-orange-700"
           >
-            {busy ? "Checking..." : "Compare traffic"}
+            Build comparison
           </button>
           <button
             type="button"
@@ -86,66 +77,73 @@ export function SubredditTrafficTracker() {
       </form>
 
       {rows.length > 0 && (
+        <div className="space-y-3">
+          <p className="text-sm text-muted-foreground">
+            Open each subreddit, then copy the members and online numbers it shows
+            (formats like 1.2m or 850k work).
+          </p>
+          {rows.map((r, i) => (
+            <div
+              key={r.name}
+              className="grid grid-cols-1 items-center gap-2 rounded-xl border border-border p-3 sm:grid-cols-[1fr_9rem_9rem]"
+            >
+              <a
+                href={subredditLinks(r.name).home}
+                target="_blank"
+                rel="noopener nofollow"
+                className="font-medium underline underline-offset-4"
+              >
+                r/{r.name}
+              </a>
+              <input
+                id={`members-${r.name}`}
+                name={`members-${r.name}`}
+                value={r.members}
+                onChange={(e) => update(i, "members", e.target.value)}
+                placeholder="Members"
+                aria-label={`Members of r/${r.name}`}
+                className="h-10 rounded-lg border border-border bg-background px-3 text-sm"
+              />
+              <input
+                id={`online-${r.name}`}
+                name={`online-${r.name}`}
+                value={r.online}
+                onChange={(e) => update(i, "online", e.target.value)}
+                placeholder="Online now"
+                aria-label={`Online now in r/${r.name}`}
+                className="h-10 rounded-lg border border-border bg-background px-3 text-sm"
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {ranked.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-border">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 text-left">
               <tr>
+                <th className="p-3 font-semibold">Rank</th>
                 <th className="p-3 font-semibold">Subreddit</th>
-                <th className="p-3 font-semibold">Subscribers</th>
-                <th className="p-3 font-semibold">Online now</th>
-                <th className="p-3 font-semibold">Online / subs</th>
+                <th className="p-3 font-semibold">Online / members</th>
               </tr>
             </thead>
             <tbody>
-              {ranked.map((r) => (
+              {ranked.map((r, i) => (
                 <tr key={r.name} className="border-t border-border/70">
-                  <td className="p-3">
-                    <a
-                      href={r.url}
-                      target="_blank"
-                      rel="noopener nofollow"
-                      className="underline underline-offset-4"
-                    >
-                      r/{r.name}
-                    </a>
-                  </td>
-                  <td className="p-3">{r.subscribers.toLocaleString()}</td>
-                  <td className="p-3">{r.activeUsers.toLocaleString()}</td>
-                  <td className="p-3">
-                    {(engagementRatio(r) * 100).toFixed(2)}%
-                  </td>
+                  <td className="p-3">{i + 1}</td>
+                  <td className="p-3">r/{r.name}</td>
+                  <td className="p-3">{(r.ratio * 100).toFixed(2)}%</td>
                 </tr>
               ))}
-              {rows
-                .filter((r): r is { name: string; failed: true } => "failed" in r)
-                .map((r) => (
-                  <tr key={`f-${r.name}`} className="border-t border-border/70">
-                    <td className="p-3 text-muted-foreground">r/{r.name}</td>
-                    <td className="p-3 text-muted-foreground" colSpan={3}>
-                      Not available - private, banned, or the name is wrong.
-                    </td>
-                  </tr>
-                ))}
             </tbody>
           </table>
         </div>
       )}
 
-      {ranked.length > 1 && (
-        <p className="text-sm leading-6 text-muted-foreground">
-          Sorted by the share of subscribers who are online right now. The highest
-          ratio is usually the community where a new post still gets replies;
-          the lowest is usually an archive people read but no longer post in.
-        </p>
-      )}
-
-      {loadedAt > 0 && (
-        <p className="text-xs text-muted-foreground">
-          Numbers come from Reddit&apos;s public subreddit data at{" "}
-          {new Date(loadedAt).toLocaleTimeString()}. &quot;Online now&quot; moves
-          all day, so compare communities in the same session.
-        </p>
-      )}
+      <p className="text-xs text-muted-foreground">
+        Everything is calculated in your browser. Wappkit does not send or store anything you enter.
+      </p>
     </div>
   );
 }
