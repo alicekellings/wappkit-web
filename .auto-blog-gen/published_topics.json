@@ -241,7 +241,8 @@
     "ecom_image:topic:temu product image 800px square minimum",
     "ecom_image:topic:why marketplace images look blurry after upload",
     "ecom_image:topic:amazon secondary images and the 1000px zoom trigger",
-    "ecom_image:topic:product image rejected for text overlay on main photo"
+    "ecom_image:topic:product image rejected for text overlay on main photo",
+    "ecom_image:keyword:ebay image size"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -491,7 +492,8 @@
     "800px-square-minimums-why-temu-product-images-fail",
     "fix-blurry-jpegs-on-etsy-3-upload-settings",
     "fixing-amazon-secondary-images-the-1000px-zoom-trigger-workflow",
-    "remove-text-from-main-product-photos-in-3-steps"
+    "remove-text-from-main-product-photos-in-3-steps",
+    "ebay-1600x1600-image-specs-for-cassini-ranking"
   ],
   "events": [
     {
@@ -2573,6 +2575,31 @@
       "source_type": "topic",
       "slug": "remove-text-from-main-product-photos-in-3-steps",
       "title": "Remove Text from Main Product Photos in 3 Steps"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "walmart image zoom 1500px threshold",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'walmart image zoom 1500px threshold' overlaps existing posts: Fixing Amazon Secondary Images: The 1000px Zoom Trigger Workflow (0.60); 10000px Amazon Image Compression Workflow (0.40); 2200px Square: Walmart Image Workflow (0.40)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image size checker",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.75 >= 0.50, shared=3): 'Shopify Product Image Size: Why 5000px Is Rarely the Right Choice' [shopify-product-image-size-why-5000px-is-rarely-the-right-choice]. Candidate: 'product image size checker'"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "ebay image size",
+      "source_type": "keyword",
+      "slug": "ebay-1600x1600-image-specs-for-cassini-ranking",
+      "title": "eBay 1600x1600 Image Specs for Cassini Ranking"
     }
   ],
   "skipped_topics": [
@@ -2614,6 +2641,8 @@
     "ecom_image:keyword:tiktok shop image requirements",
     "ecom_image:topic:shopify image 20mb file size limit",
     "ecom_image:topic:grey cast in product photo background fix",
-    "ecom_image:keyword:marketplace image requirements"
+    "ecom_image:keyword:marketplace image requirements",
+    "ecom_image:topic:walmart image zoom 1500px threshold",
+    "ecom_image:keyword:product image size checker"
   ]
 }

@@ -245,6 +245,13 @@
       "type": "tutorial",
       "template": "step_sequence",
       "date": "2026-12-15"
+    },
+    {
+      "slug": "ebay-1600x1600-image-specs-for-cassini-ranking",
+      "title": "eBay 1600x1600 Image Specs for Cassini Ranking",
+      "type": "troubleshooting",
+      "template": "diagnostic_tree",
+      "date": "2026-12-16"
     }
   ]
 }

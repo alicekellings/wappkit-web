@@ -1,0 +1,90 @@
+---
+title: "eBay 1600x1600 Image Specs for Cassini Ranking"
+description: "Master eBay image size requirements for 2026. Learn why 1600x1600 pixels boosts Cassini rankings, avoid upload errors, and optimize file sizes for faster page."
+date: "2026-12-16"
+published: true
+image: "/images/blog/ebay-1600x1600-image-specs-for-cassini-ranking-cover.jpg"
+authors: ["wappkit-product"]
+categories: ["guides"]
+---
+Your eBay photos upload fine, but buyers never see the zoom magnifier, and the listing sits lower in search than it should. The usual cause is boring: the image file isn't actually 1600 pixels on its longest side, even though it looks "big enough" on your desktop. eBay quietly drops the zoom feature below that threshold, and Cassini reads a missing zoom as a weak quality signal.
+
+This matters more now because buyer behavior has shifted toward zoom-heavy mobile browsing. [eBay's picture guidelines](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148) are explicit: images at least 1600 pixels on the longest side unlock zoom and larger-view features that shorter images simply don't get. A 1200x1200 or 1000x1333 shot still uploads fine, it just loses the feature and the ranking benefit tied to it.
+
+## How the 1600px Threshold Actually Breaks Your Listing
+
+eBay doesn't reject undersized images in most categories. Anything above its 500-pixel minimum goes through. The problem shows up after acceptance.
+
+Below 1600 pixels on the long edge, eBay disables pinch-to-zoom and the desktop magnifier. Buyers lose the ability to inspect stitching, texture, or small print. Cassini, eBay's search and ranking engine, factors image quality into Best Match positioning, and zoom-enabled listings correlate with the engagement metrics that feed that algorithm.
+
+The chain is mechanical, not mysterious: a small image file means no zoom, no zoom means weaker buyer engagement, weaker engagement means a lower Best Match score. Each link is checkable if you know where to look.
+
+File size and format cause a separate kind of failure. eBay caps pictures at 12 MB on the same help page, and unsupported formats or corrupted EXIF data can trigger an outright upload error instead of a silent downgrade. The two failures look alike to sellers but need different fixes, which is why pinning down the actual symptom first saves you a round of pointless re-edits.
+
+## Matching the Symptom to the Real Cause
+
+Confirm which problem you actually have before changing anything. Guessing just means re-editing and re-uploading files that were never the issue.
+
+| Symptom Variant | Likely Cause | Confirming Signal |
+|---|---|---|
+| No magnifying glass icon appears on hover in the live listing | Image is under 1600px on its longest side | Right-click the live image, check properties or inspect element for actual served dimensions |
+| Upload fails with an error message at the listing stage | File exceeds 12 MB or uses an unsupported format (BMP, TIFF) | eBay error text explicitly names file size or format at the moment of rejection |
+| Zoom works but the enlarged image looks soft or pixelated | Original source photo was small and got upscaled to hit 1600px | Zoom to 100 percent and look for blurred edges, halo artifacts, or blocky compression |
+| Listing has zoom and correct specs but still ranks low in search | Image quality signal is fine, but other Cassini factors (title match, item specifics, sell-through) are weak | Compare search position for two otherwise identical listings where only the photo differs |
+
+That last row matters because sellers tend to blame every ranking dip on photos. If your images already pass the 1600x1600 check, the ranking problem is probably living somewhere else in the listing.
+
+## Fixes Ranked by Cost and Risk
+
+Start with the cheapest step, not a rebuild. Check the actual pixel dimensions of the file currently live on your listing, not the file sitting on your desktop; eBay sometimes compresses on upload, or the wrong version got attached in the first place. This costs nothing and breaks nothing.
+
+If the live file is confirmed under 1600px, re-export from your original high-resolution source at exactly 1600x1600 or larger on the long edge. This takes a few minutes per image and carries no risk, assuming your source was shot at sufficient resolution to begin with. A free browser check with the [eBay Photo Checker](/tools/ebay-photo) catches this before you relist, verifying the 500px floor, the 12 MB ceiling, and the 24-photo cap in one pass.
+
+If your source photos were never shot large enough, the only real fix is reshooting at higher native resolution. That costs time, maybe studio access, and some listing downtime while you redo the photography. There's no shortcut around a genuinely low-res original without losing quality somewhere.
+
+For sellers managing volume, correcting dozens or hundreds of listings by hand gets expensive fast. A desktop tool built for this, like [AI Ecom Visual Studio](/tools/ai-ecom-visual-studio), handles background cleanup and batch resizing to 1600x1600 in one pass, which is the practical move once the problem is spread across a whole catalog instead of one photo. It works on copies, not live listings, so the risk is low; the cost is the tool and a license activation step.
+
+The riskiest option is generic AI upscaling of small source images just to force them past 1600px. It's cheap and fast, but it tends to introduce artifacts that fail the same zoom-quality check you were trying to pass, and sometimes looks worse than the honest small original. Treat upscaling as a last resort, not a default fix.
+
+## What to Check Before You Escalate, and How to Prevent a Repeat
+
+Before contacting eBay support or assuming Cassini is broken, rule out the boring causes first. Confirm the file format is JPEG, PNG, TIFF, or BMP per eBay's own requirements, since an unsupported format can fail quietly even when dimensions are correct. Clear your browser cache too before deciding zoom is actually missing, since a stale cached page can show an old, smaller image long after you've fixed it.
+
+Check whether the category itself restricts image count or adds its own requirements, since some eBay categories enforce stricter rules than the general 1600px guidance. And if only some images in a listing misbehave, isolate the outlier file rather than re-editing the whole set.
+
+Once the fix is in, prevention is a process question, not a vigilance one. Keep a master copy of every product photo at 2000px or larger on the long edge, so you've got resolution headroom above the 1600px floor. Standardize export settings across your team so every file hits the same target dimensions by default, instead of relying on someone checking manually each time.
+
+If you sell across eBay, Etsy, and Amazon at once, remember the specs aren't the same everywhere. Etsy and Amazon Seller Central have their own minimums and maximums, so one universal export setting can pass on two platforms and quietly fail on the third. Checking each marketplace's current help page before a bulk upload avoids the surprise entirely.
+
+## FAQ
+
+### What is the maximum file size for eBay product images?
+
+eBay caps individual pictures at 12 MB per the official picture guidelines. Files above that limit get rejected at upload, and the error usually names the file size directly rather than failing silently.
+
+### Does image size affect eBay search ranking?
+
+Not directly. Image size doesn't set your Best Match score on its own, but it gates the zoom feature, which correlates with buyer engagement signals Cassini does weigh. Below 1600px on the long edge, you lose zoom and the engagement benefit that comes with it.
+
+### Can I use images larger than 1600x1600 pixels on eBay?
+
+Yes. 1600 pixels on the longest side is the threshold that unlocks zoom, not a ceiling. Larger originals are fine as long as they stay under the 12 MB cap and in a supported format.
+
+### What is the best aspect ratio for eBay product photos?
+
+eBay doesn't enforce a strict aspect ratio, but a square 1:1 crop at 1600x1600 is the safest default since it displays consistently across search results, category pages, and the listing itself without awkward cropping.
+
+## Sources
+
+- [eBayImageSizeand Format Requirements for 2025 | insMind](https://www.insmind.com/blog/ebay-image-size)
+- [eBayImageSize: Requirements & Best Practices (2026)](https://pixotter.com/blog/ebay-image-size/)
+- [eBayImageSizeGuide & Photo Resizer (1600x1600) - IMG101](https://img101.com/tools/ebay-image-size/)
+
+- [eBay Help: Adding pictures to your listings](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148)
+- [eBay: electronics, cars, fashion, collectibles and more](https://www.ebay.com/)
+- [Etsy Help: Listing photo and video requirements](https://help.etsy.com/hc/en-us/articles/115015663347)
+- [Amazon Seller Central: Product image requirements](https://sellercentral.amazon.com/gp/help/external/G1881)
+
+## Conclusion
+
+Most eBay zoom and ranking complaints aren't mysterious once you confirm the actual symptom. Check the live file's real dimensions first, not your desktop source file. If it's under 1600px on the long edge, re-export from a high-resolution original rather than upscaling. The [eBay Photo Checker](/tools/ebay-photo) catches this before you relist, and desktop batch tools handle it at catalog scale. Fix it once, standardize your export settings, and it stops being a recurring problem across your listings.

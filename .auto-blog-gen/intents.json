@@ -1692,7 +1692,16 @@
       "type": "tutorial",
       "date": "2026-12-15",
       "status": "published"
+    },
+    {
+      "id": "I-0189",
+      "intent": "1600x1600 cassini ebay image rank spec",
+      "title": "eBay 1600x1600 Image Specs for Cassini Ranking",
+      "slug": "ebay-1600x1600-image-specs-for-cassini-ranking",
+      "type": "troubleshooting",
+      "date": "2026-12-16",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }
