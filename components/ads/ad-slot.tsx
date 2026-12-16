@@ -3,7 +3,14 @@ import { cn } from "@/lib/utils";
 
 /**
  * Renders one ad slot from config/ads.ts inside a sandboxed iframe.
- * Reserves its height up front so the page does not jump (CLS).
+ *
+ * Styled to sit in the article flow: same column width, no card, no border,
+ * paragraph-level margins, and a small muted "Sponsored" line. The label is
+ * deliberately understated but never removed - an ad that cannot be told apart
+ * from body text produces accidental clicks, which ad networks treat as
+ * invalid traffic and can claw back.
+ *
+ * Height is reserved up front so the page does not jump (CLS).
  */
 export function AdSlot({ id, className }: { id: AdSlotId; className?: string }) {
   const slot = AD_SLOTS[id];
@@ -15,17 +22,14 @@ export function AdSlot({ id, className }: { id: AdSlotId; className?: string }) 
 
   return (
     <aside
-      aria-label="Advertisement"
+      aria-label="Sponsored"
       data-ad-slot={id}
       className={cn(
-        "my-8 flex-col items-center",
+        "my-7 flex-col items-center",
         slot.mobile ? "flex" : "hidden md:flex",
         className,
       )}
     >
-      <span className="mb-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-        Advertisement
-      </span>
       <iframe
         title={`ad-${id}`}
         srcDoc={srcDoc}
@@ -39,6 +43,9 @@ export function AdSlot({ id, className }: { id: AdSlotId; className?: string }) 
         sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         style={{ border: 0, maxWidth: "100%", minHeight: slot.height }}
       />
+      <span className="mt-1 text-[10px] leading-none text-muted-foreground/70">
+        Sponsored
+      </span>
     </aside>
   );
 }
