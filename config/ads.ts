@@ -49,7 +49,16 @@ export const ADS_ENABLED = true;
  * NOTE: public/sw.js is the Monetag site-verification file - never delete it.
  */
 export const FLOATING_AD = {
-  enabled: true,
+  // OFF 2026-12-17. Monetag's demand pool served deceptive creatives on every
+  // format tried, from both TW/HK and US IPs:
+  //   In-Page Push: fake "security check" card, then fake "Download is ready"
+  //                 prompt, twice stacked on one page.
+  //   Vignette:     the same fake "Download is ready / Tap to proceed" modal,
+  //                 centred with a large blue Continue button.
+  // These are prohibited deceptive-ad patterns and a malware risk. The site is
+  // not re-enabling any Monetag format; public/sw.js stays only because
+  // Monetag requires it for site verification.
+  enabled: false,
   provider: "monetag" as const,
   format: "vignette" as const,
   zone: "12509813",
