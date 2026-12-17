@@ -33,23 +33,30 @@ export interface AdSlotConfig {
 export const ADS_ENABLED = true;
 
 /**
- * Monetag In-Page Push ("Pleasant tag", created 2026-12-16).
- * Floating in-page card, no redirect, no permission prompt.
- * Loaded by components/ads/in-page-push.tsx on `paths` only.
+ * Monetag floating formats. One slot, swappable between:
+ *   In-Page Push (Banner): zone 12502707, https://nap5k.com/tag.min.js
+ *   Vignette banner:       zone 12509813, https://n6wxm.com/vignette.min.js
+ *
+ * History:
+ *  2026-12-17 In-Page Push served deceptive creatives twice (fake "security
+ *  check" on a TW/HK IP, fake "Download is ready" prompt on a US IP), and two
+ *  cards stacked on one page. Retired - do not switch back to it.
+ *
+ * Vignette is an interstitial on navigation. That is the format Google treats
+ * most harshly on mobile, so it is limited to blog articles and to one load per
+ * session (see components/ads/floating-ad.tsx).
+ *
  * NOTE: public/sw.js is the Monetag site-verification file - never delete it.
  */
-export const IN_PAGE_PUSH = {
-  // OFF permanently (2026-12-17). Two creatives reviewed, both deceptive:
-  //  - TW/HK IP: fake "安全验证 / security check" card
-  //  - US IP:    fake "Download is ready / Tap to proceed" browser prompt
-  // These are prohibited deceptive-ad patterns (fake system alerts, fake
-  // download buttons). Serving them risks a Google "unsafe site" judgement on
-  // a site whose rankings have only just stabilised. Do not re-enable.
-  enabled: false,
+export const FLOATING_AD = {
+  enabled: true,
   provider: "monetag" as const,
-  zone: "12502707",
-  src: "https://nap5k.com/tag.min.js",
+  format: "vignette" as const,
+  zone: "12509813",
+  src: "https://n6wxm.com/vignette.min.js",
   paths: ["/blog/"],
+  /** sessionStorage key - one impression per browser session. */
+  storageKey: "wk-ad-vignette",
 };
 
 export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
