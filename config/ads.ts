@@ -39,11 +39,13 @@ export const ADS_ENABLED = true;
  * NOTE: public/sw.js is the Monetag site-verification file - never delete it.
  */
 export const IN_PAGE_PUSH = {
-  // Re-enabled 2026-12-17 at the owner's request to inspect creatives from a US
-  // IP. On 2026-12-17 this zone served a fake "安全验证 / security check" card
-  // (deceptive tech-support style) to a TW/HK visitor. Keep this on only while
-  // that is being verified; turn it off again if any deceptive creative shows.
-  enabled: true,
+  // OFF permanently (2026-12-17). Two creatives reviewed, both deceptive:
+  //  - TW/HK IP: fake "安全验证 / security check" card
+  //  - US IP:    fake "Download is ready / Tap to proceed" browser prompt
+  // These are prohibited deceptive-ad patterns (fake system alerts, fake
+  // download buttons). Serving them risks a Google "unsafe site" judgement on
+  // a site whose rankings have only just stabilised. Do not re-enable.
+  enabled: false,
   provider: "monetag" as const,
   zone: "12502707",
   src: "https://nap5k.com/tag.min.js",
