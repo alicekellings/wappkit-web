@@ -259,12 +259,24 @@
       "type": "case_study",
       "template": "measurement_report",
       "date": "2026-12-19"
+    },
+    {
+      "slug": "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos",
+      "title": "Optimizing eBay Listings with 1600px Image Resolution for Sharp Photos",
+      "type": "glossary",
+      "template": "decision_matrix",
+      "date": "2026-12-19"
     }
   ],
   "attempts": [
     {
       "type": "tutorial",
       "template": "step_sequence",
+      "at": "2026-12-19"
+    },
+    {
+      "type": "comparison",
+      "template": "decision_matrix",
       "at": "2026-12-19"
     }
   ]

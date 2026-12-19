@@ -243,7 +243,8 @@
     "ecom_image:topic:amazon secondary images and the 1000px zoom trigger",
     "ecom_image:topic:product image rejected for text overlay on main photo",
     "ecom_image:keyword:ebay image size",
-    "reddit_toolbox:forged:parse 500 reddit jsons into csv with python"
+    "reddit_toolbox:forged:parse 500 reddit jsons into csv with python",
+    "ecom_image:topic:ebay picture 1600px recommended resolution"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -495,7 +496,8 @@
     "fixing-amazon-secondary-images-the-1000px-zoom-trigger-workflow",
     "remove-text-from-main-product-photos-in-3-steps",
     "ebay-1600x1600-image-specs-for-cassini-ranking",
-    "how-to-parse-500-reddit-jsons-into-csv-with-python"
+    "how-to-parse-500-reddit-jsons-into-csv-with-python",
+    "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos"
   ],
   "events": [
     {
@@ -2681,6 +2683,22 @@
       "source_type": "forged",
       "slug": "how-to-parse-500-reddit-jsons-into-csv-with-python",
       "title": "How to Parse 500 Reddit JSONs into CSV with Python"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "temu product image requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate title risk: 'Temu Image Specs: Fix Rejections Fast' overlaps existing posts: 800px Square Minimums: Why Temu Product Images Fail (0.67); Walmart Product Photos: 100% White Backgrounds in Photoshop (0.67); 10000px Amazon Image Compression Workflow (0.33)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "ebay picture 1600px recommended resolution",
+      "source_type": "topic",
+      "slug": "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos",
+      "title": "Optimizing eBay Listings with 1600px Image Resolution for Sharp Photos"
     }
   ],
   "skipped_topics": [
@@ -2732,6 +2750,7 @@
     "reddit_toolbox:intent:cite a reddit thread with permalink in research",
     "reddit_toolbox:intent:find fast growing subreddits for a niche",
     "reddit_toolbox:intent:reddit reader dark mode and reading comfort",
-    "reddit_toolbox:intent:reddit toolbox license activation on a new computer"
+    "reddit_toolbox:intent:reddit toolbox license activation on a new computer",
+    "ecom_image:keyword:temu product image requirements"
   ]
 }

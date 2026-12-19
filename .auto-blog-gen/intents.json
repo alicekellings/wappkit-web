@@ -1710,6 +1710,15 @@
       "type": "case_study",
       "date": "2026-12-19",
       "status": "published"
+    },
+    {
+      "id": "I-0191",
+      "intent": "1600px ebay image listing optimiz photo resolution sharp",
+      "title": "Optimizing eBay Listings with 1600px Image Resolution for Sharp Photos",
+      "slug": "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos",
+      "type": "glossary",
+      "date": "2026-12-19",
+      "status": "published"
     }
   ],
   "updated": "2026-12-19"
