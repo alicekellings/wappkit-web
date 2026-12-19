@@ -252,6 +252,20 @@
       "type": "troubleshooting",
       "template": "diagnostic_tree",
       "date": "2026-12-16"
+    },
+    {
+      "slug": "how-to-parse-500-reddit-jsons-into-csv-with-python",
+      "title": "How to Parse 500 Reddit JSONs into CSV with Python",
+      "type": "case_study",
+      "template": "measurement_report",
+      "date": "2026-12-19"
+    }
+  ],
+  "attempts": [
+    {
+      "type": "tutorial",
+      "template": "step_sequence",
+      "at": "2026-12-19"
     }
   ]
 }

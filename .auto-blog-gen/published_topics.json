@@ -242,7 +242,8 @@
     "ecom_image:topic:why marketplace images look blurry after upload",
     "ecom_image:topic:amazon secondary images and the 1000px zoom trigger",
     "ecom_image:topic:product image rejected for text overlay on main photo",
-    "ecom_image:keyword:ebay image size"
+    "ecom_image:keyword:ebay image size",
+    "reddit_toolbox:forged:parse 500 reddit jsons into csv with python"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -493,7 +494,8 @@
     "fix-blurry-jpegs-on-etsy-3-upload-settings",
     "fixing-amazon-secondary-images-the-1000px-zoom-trigger-workflow",
     "remove-text-from-main-product-photos-in-3-steps",
-    "ebay-1600x1600-image-specs-for-cassini-ranking"
+    "ebay-1600x1600-image-specs-for-cassini-ranking",
+    "how-to-parse-500-reddit-jsons-into-csv-with-python"
   ],
   "events": [
     {
@@ -2600,6 +2602,85 @@
       "source_type": "keyword",
       "slug": "ebay-1600x1600-image-specs-for-cassini-ranking",
       "title": "eBay 1600x1600 Image Specs for Cassini Ranking"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit reader on a chromebook",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'reddit reader on a chromebook' overlaps existing posts: AI-Powered Reddit Research: Practical Strategies for Audience Analysis, Pain Point Discovery, and Growth in 2026 (0.67); How to Browse Reddit Without an Account or Logging In (2026) (0.67); How to Export a Reddit Thread to Markdown (3 Ways) (0.67)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit toolbox export csv or json",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'reddit toolbox export csv or json' overlaps existing posts: Why a Local Dataset Beats a Hosted Dashboard for Small Teams (0.80); A Practical Guide to Exporting Reddit Data to CSV for Founders and Growth Operators (0.60); Best Reddit Scraper in 2025: Free Desktop Tool That Actually Works (0.60)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "compare two subreddits side by side",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'compare two subreddits side by side' overlaps existing posts: Reddit Research Tools Platforms in 2026: GummySearch Alternatives Compared (0.75); Best Social Listening Tools in 2026: What $49 and $249 Actually Buy (0.50); Exporting Reddit Threads to Markdown: What Actually Works in 2026 (0.50)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit reader incognito private window",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'reddit reader incognito private window' overlaps existing posts: How to Browse Reddit Without an Account or Logging In (2026) (0.60); How to Use Reddit on Android Without the App or an Account (2026) (0.60); AI-Powered Reddit Research: Practical Strategies for Audience Analysis, Pain Point Discovery, and Growth in 2026 (0.40)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "cite a reddit thread with permalink in research",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'cite a reddit thread with permalink in research' overlaps existing posts: Reddit Competitor Research Techniques for Growth Operators (0.60); Reddit Keyword Research Tools: Patterns from Current User Discussions (0.60); Reddit Marketing Workflow Playbook 2026: Research Subreddits and Convert Threads Without Bans (0.60)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "find fast growing subreddits for a niche",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'find fast growing subreddits for a niche' overlaps existing posts: How to Find Subreddits: 7 Methods to Discover Reddit Communities in 2025 (0.60); Subreddit Finder: How to Discover Reddit Communities for Any Niche in 2025 (0.60); Unlocking Reddit's Hidden Gems: A Guide to Subreddit Analytics for Founders and Growth Operators (0.60)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit reader dark mode and reading comfort",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'reddit reader dark mode and reading comfort' overlaps existing posts: Reader Mode, RES, Old Reddit: Which Reading Setup Fits You (0.67); How to Use Reddit on Android Without the App or an Account (2026) (0.67); How to Browse Reddit Without an Account or Logging In (2026) (0.50)."
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit toolbox license activation on a new computer",
+      "source_type": "intent",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.50 >= 0.50, shared=3): 'Reddit Toolbox Workflow: Practical Steps for Research and Data Extraction' [reddit-toolbox-workflow-practical-steps-for-research-and-data-extraction]. Candidate: 'Activate Reddit Toolbox on a New Computer: Key and Steps'"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "Parse 500 Reddit JSONs into CSV with Python",
+      "source_type": "forged",
+      "slug": "how-to-parse-500-reddit-jsons-into-csv-with-python",
+      "title": "How to Parse 500 Reddit JSONs into CSV with Python"
     }
   ],
   "skipped_topics": [
@@ -2643,6 +2724,14 @@
     "ecom_image:topic:grey cast in product photo background fix",
     "ecom_image:keyword:marketplace image requirements",
     "ecom_image:topic:walmart image zoom 1500px threshold",
-    "ecom_image:keyword:product image size checker"
+    "ecom_image:keyword:product image size checker",
+    "reddit_toolbox:intent:reddit reader on a chromebook",
+    "reddit_toolbox:intent:reddit toolbox export csv or json",
+    "reddit_toolbox:intent:compare two subreddits side by side",
+    "reddit_toolbox:intent:reddit reader incognito private window",
+    "reddit_toolbox:intent:cite a reddit thread with permalink in research",
+    "reddit_toolbox:intent:find fast growing subreddits for a niche",
+    "reddit_toolbox:intent:reddit reader dark mode and reading comfort",
+    "reddit_toolbox:intent:reddit toolbox license activation on a new computer"
   ]
 }

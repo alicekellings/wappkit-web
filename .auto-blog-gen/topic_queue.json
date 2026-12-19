@@ -35,6 +35,54 @@
       "type": "comparison",
       "angle": "Analyzes the financial trade-offs between local processing and official API usage.",
       "slug": "wappkit-vs-api-4-cost-factors-compared"
+    },
+    {
+      "title": "Filter 10k Comments by Sentiment Score in Pandas",
+      "type": "case_study",
+      "angle": "Using a simple lexicon to tag and sort large text datasets for analysis.",
+      "slug": "filter-10k-comments-by-sentiment-score-in-pandas"
+    },
+    {
+      "title": "Map 12 Subreddits to One Notion Database",
+      "type": "case_study",
+      "angle": "Structuring a relational database to link posts, users, and tags.",
+      "slug": "map-12-subreddits-to-one-notion-database"
+    },
+    {
+      "title": "Deduplicate 300 Reddit Exports with Hashing",
+      "type": "case_study",
+      "angle": "Identifying and removing identical posts across multiple data pulls.",
+      "slug": "deduplicate-300-reddit-exports-with-hashing"
+    },
+    {
+      "title": "Visualize 90-Day Engagement Trends in Excel",
+      "type": "case_study",
+      "angle": "Creating a line chart from raw timestamp data to spot activity spikes.",
+      "slug": "visualize-90-day-engagement-trends-in-excel"
+    },
+    {
+      "title": "Extract 25 User Personas from Raw Text",
+      "type": "case_study",
+      "angle": "Clustering comment authors by vocabulary to define distinct audience segments.",
+      "slug": "extract-25-user-personas-from-raw-text"
+    },
+    {
+      "title": "Automate 5 Daily Reddit Checks with Cron",
+      "type": "case_study",
+      "angle": "Setting up a scheduled job to fetch and alert on new keywords.",
+      "slug": "automate-5-daily-reddit-checks-with-cron"
+    },
+    {
+      "title": "Store 10GB of Reddit Data in SQLite",
+      "type": "case_study",
+      "angle": "Choosing a local database schema for offline querying of large archives.",
+      "slug": "store-10gb-of-reddit-data-in-sqlite"
+    },
+    {
+      "title": "Clean 400 HTML Tags from Reddit HTML",
+      "type": "case_study",
+      "angle": "Stripping markup to get plain text for NLP processing pipelines.",
+      "slug": "clean-400-html-tags-from-reddit-html"
     }
   ]
 }

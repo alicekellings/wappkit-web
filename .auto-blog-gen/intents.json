@@ -1701,7 +1701,16 @@
       "type": "troubleshooting",
       "date": "2026-12-16",
       "status": "published"
+    },
+    {
+      "id": "I-0190",
+      "intent": "500 csv json parse python reddit",
+      "title": "How to Parse 500 Reddit JSONs into CSV with Python",
+      "slug": "how-to-parse-500-reddit-jsons-into-csv-with-python",
+      "type": "case_study",
+      "date": "2026-12-19",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-16"
+  "updated": "2026-12-19"
 }
