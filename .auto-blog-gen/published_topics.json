@@ -244,7 +244,8 @@
     "ecom_image:topic:product image rejected for text overlay on main photo",
     "ecom_image:keyword:ebay image size",
     "reddit_toolbox:forged:parse 500 reddit jsons into csv with python",
-    "ecom_image:topic:ebay picture 1600px recommended resolution"
+    "ecom_image:topic:ebay picture 1600px recommended resolution",
+    "ecom_image:topic:temu listing image 3mb hard cap"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -497,7 +498,8 @@
     "remove-text-from-main-product-photos-in-3-steps",
     "ebay-1600x1600-image-specs-for-cassini-ranking",
     "how-to-parse-500-reddit-jsons-into-csv-with-python",
-    "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos"
+    "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos",
+    "temu-3-mb-image-cap-compress-photos-to-pass"
   ],
   "events": [
     {
@@ -2699,6 +2701,22 @@
       "source_type": "topic",
       "slug": "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos",
       "title": "Optimizing eBay Listings with 1600px Image Resolution for Sharp Photos"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "tiktok shop product image background rule",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'tiktok shop product image background rule' overlaps existing posts: Crop 1000px Product Images to Square with CSS object-fit (0.67); 10000px Amazon Image Compression Workflow (0.50); 2200px Square: Walmart Image Workflow (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "temu listing image 3mb hard cap",
+      "source_type": "topic",
+      "slug": "temu-3-mb-image-cap-compress-photos-to-pass",
+      "title": "Temu 3 MB Image Cap: Compress Photos to Pass"
     }
   ],
   "skipped_topics": [
@@ -2751,6 +2769,7 @@
     "reddit_toolbox:intent:find fast growing subreddits for a niche",
     "reddit_toolbox:intent:reddit reader dark mode and reading comfort",
     "reddit_toolbox:intent:reddit toolbox license activation on a new computer",
-    "ecom_image:keyword:temu product image requirements"
+    "ecom_image:keyword:temu product image requirements",
+    "ecom_image:topic:tiktok shop product image background rule"
   ]
 }

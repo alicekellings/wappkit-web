@@ -1719,7 +1719,16 @@
       "type": "glossary",
       "date": "2026-12-19",
       "status": "published"
+    },
+    {
+      "id": "I-0192",
+      "intent": "cap compres image pass photo temu",
+      "title": "Temu 3 MB Image Cap: Compress Photos to Pass",
+      "slug": "temu-3-mb-image-cap-compress-photos-to-pass",
+      "type": "comparison",
+      "date": "2026-12-20",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }

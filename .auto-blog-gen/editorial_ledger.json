@@ -266,6 +266,13 @@
       "type": "glossary",
       "template": "decision_matrix",
       "date": "2026-12-19"
+    },
+    {
+      "slug": "temu-3-mb-image-cap-compress-photos-to-pass",
+      "title": "Temu 3 MB Image Cap: Compress Photos to Pass",
+      "type": "comparison",
+      "template": "decision_matrix",
+      "date": "2026-12-20"
     }
   ],
   "attempts": [
