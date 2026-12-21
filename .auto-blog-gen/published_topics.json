@@ -246,7 +246,8 @@
     "reddit_toolbox:forged:parse 500 reddit jsons into csv with python",
     "ecom_image:topic:ebay picture 1600px recommended resolution",
     "ecom_image:topic:temu listing image 3mb hard cap",
-    "reddit_toolbox:forged:pushshift archive contains 1.2 billion historical posts"
+    "reddit_toolbox:forged:pushshift archive contains 1.2 billion historical posts",
+    "ecom_image:topic:etsy listing photo 2000px recommended width"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -501,7 +502,8 @@
     "how-to-parse-500-reddit-jsons-into-csv-with-python",
     "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos",
     "temu-3-mb-image-cap-compress-photos-to-pass",
-    "querying-1-2b-reddit-posts-via-pushshift"
+    "querying-1-2b-reddit-posts-via-pushshift",
+    "optimizing-etsy-photos-at-2000px-width-workflow-tools-seo-benefits"
   ],
   "events": [
     {
@@ -2726,6 +2728,31 @@
       "source_type": "forged",
       "slug": "querying-1-2b-reddit-posts-via-pushshift",
       "title": "Querying 1.2B Reddit Posts via Pushshift"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "remove a grey background from a product photo before upload",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'remove a grey background from a product photo before upload' overlaps existing posts: Remove Text from Main Product Photos in 3 Steps (0.57); Audit 500 Listing Images for Rejection Risks Using Python (0.43); Fix Blurry JPEGs on Etsy: 3 Upload Settings (0.43)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "amazon product image requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'amazon product image requirements' overlaps existing posts: 10000px Amazon Image Compression Workflow (0.75); Crop 1000px Product Images to Square with CSS object-fit (0.75); Fixing Amazon's 2000px Main Image Requirement (0.75)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "etsy listing photo 2000px recommended width",
+      "source_type": "topic",
+      "slug": "optimizing-etsy-photos-at-2000px-width-workflow-tools-seo-benefits",
+      "title": "Optimizing Etsy Photos at 2000px Width: Workflow, Tools & SEO Benefits"
     }
   ],
   "skipped_topics": [
@@ -2779,6 +2806,8 @@
     "reddit_toolbox:intent:reddit reader dark mode and reading comfort",
     "reddit_toolbox:intent:reddit toolbox license activation on a new computer",
     "ecom_image:keyword:temu product image requirements",
-    "ecom_image:topic:tiktok shop product image background rule"
+    "ecom_image:topic:tiktok shop product image background rule",
+    "ecom_image:topic:remove a grey background from a product photo before upload",
+    "ecom_image:keyword:amazon product image requirements"
   ]
 }
