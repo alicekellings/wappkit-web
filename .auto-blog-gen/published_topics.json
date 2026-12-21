@@ -245,7 +245,8 @@
     "ecom_image:keyword:ebay image size",
     "reddit_toolbox:forged:parse 500 reddit jsons into csv with python",
     "ecom_image:topic:ebay picture 1600px recommended resolution",
-    "ecom_image:topic:temu listing image 3mb hard cap"
+    "ecom_image:topic:temu listing image 3mb hard cap",
+    "reddit_toolbox:forged:pushshift archive contains 1.2 billion historical posts"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -499,7 +500,8 @@
     "ebay-1600x1600-image-specs-for-cassini-ranking",
     "how-to-parse-500-reddit-jsons-into-csv-with-python",
     "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos",
-    "temu-3-mb-image-cap-compress-photos-to-pass"
+    "temu-3-mb-image-cap-compress-photos-to-pass",
+    "querying-1-2b-reddit-posts-via-pushshift"
   ],
   "events": [
     {
@@ -2717,6 +2719,13 @@
       "source_type": "topic",
       "slug": "temu-3-mb-image-cap-compress-photos-to-pass",
       "title": "Temu 3 MB Image Cap: Compress Photos to Pass"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "Pushshift archive contains 1.2 billion historical posts",
+      "source_type": "forged",
+      "slug": "querying-1-2b-reddit-posts-via-pushshift",
+      "title": "Querying 1.2B Reddit Posts via Pushshift"
     }
   ],
   "skipped_topics": [

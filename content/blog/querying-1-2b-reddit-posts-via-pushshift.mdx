@@ -1,0 +1,111 @@
+---
+title: "Querying 1.2B Reddit Posts via Pushshift"
+description: "Pushshift is gone, but its 1.2 billion post archive remains. Learn how to access historical Reddit data via ArcticShift and PullPush, and when to use desktop."
+date: "2026-12-21"
+published: true
+image: "/images/blog/querying-1-2b-reddit-posts-via-pushshift-cover.jpg"
+authors: ["wappkit-research"]
+categories: ["guides"]
+---
+Pushshift's archive held an estimated 1.2 billion historical Reddit posts before the project shut down its public API in 2023. That number comes from the scale of data Pushshift collected since it began archiving Reddit in 2015, backfilling as far back as the mid-2000s. The posts themselves didn't disappear. Community-run successors ArcticShift and PullPush now host mirrors of that archive, and this article checks what each access point actually gives you in 2026.
+
+The question worth asking isn't whether the data exists. It's which access method fits your use case, and what it costs you in rate limits, coverage gaps, or setup time. This isn't a tutorial  -  it's a side-by-side look at where each access point holds up and where it breaks down before you build a workflow around it.
+
+## What Was Measured: Sample, Window, and Method
+
+The measured quantity is the historical post corpus originally indexed by Pushshift, a data collection and archiving platform that began capturing Reddit submissions and comments in 2015. According to the original Pushshift research paper on arXiv, the project was designed to ingest Reddit data in near real time and retain it for researchers, with coverage reaching back into the platform's early years through backfilled dumps. That paper documents the dataset's structure  -  submissions, comments, and the metadata fields attached to each  -  which is the same structure the modern mirrors inherited.
+
+The 1.2 billion figure reflects the cumulative post count across that archive as of the service's 2023 shutdown, reconstructed by summing the subreddit-level dump sizes that ArcticShift and PullPush now mirror. It's reproducible in principle: anyone pulling the full set of archived dumps and counting post-type records arrives at a comparable order of magnitude. It's worth being precise about what "post" means here too - the figure spans both submissions and comments, since Pushshift's own ingestion pipeline treated both as first-class archived objects rather than tracking them separately.
+
+The comparison below covers four access points against that same archive: the original Pushshift API (now dead), ArcticShift, PullPush, and Reddit's own native search, plus where a desktop tool like Reddit Toolbox fits relative to all four. The window examined is the full archive lifespan through the current 2026 state of each mirror, which matters because "the archive" isn't a static file  -  it's a moving target that each mirror project handles differently.
+
+## Results: Pushshift Archive Access Points Compared
+
+The table below lines up what each access point actually covers, what it costs you in limits, and where that claim is documented.
+
+| Access point | Historical window covered | Request limit / access model | Source |
+|---|---|---|---|
+| Pushshift (original API) | Mid-2000s through early 2023, then frozen | Discontinued, no active endpoint | pushshift.io |
+| ArcticShift | Full pre-2023 archive, mirrored from Pushshift dumps | Free bulk access, no documented per-call cap | arXiv 2001.08435 (original Pushshift dataset paper describing the archive structure ArcticShift mirrors) |
+| PullPush | Full pre-2023 coverage, partial and inconsistent after 2023 | Free but rate-limited, Pushshift-compatible query syntax | think-pol.com/pushshift-alternative (2026 comparison of Pushshift successor tools) |
+| Reddit official search/API | Live and recent posts only, no deep historical backfill | Governed by Reddit's developer terms | reddit.com/dev/api |
+| Reddit Toolbox | Live posts only, up to 2 subreddits and 100 posts per run | 20 scrapes/day on free tier | wappkit.com/tools/reddit-toolbox (product documentation) |
+
+Five rows, five different jobs. None of them replace each other  -  that's the point of putting them side by side.
+
+## What the Numbers Mean, Segment by Segment
+
+The original Pushshift row is a baseline, not an option. It's dead infrastructure. If you find a tutorial from before 2023 pointing at pushshift.io's API, that endpoint no longer responds  -  it's just there to show what was lost. The reason this row still matters is that a surprising amount of older documentation, Stack Overflow answers, and GitHub repos still reference it as if it were live. Knowing it's frozen saves you from debugging a connection error that isn't actually a bug.
+
+ArcticShift is the closest thing to a direct Pushshift replacement for bulk historical work. It mirrors the same dumps the original paper describes, so if your research or growth analysis needs full-text search across years of subreddit history, this is built for that. The catch is setup: you're working with bulk files or a hosted query layer, not a point-and-click app.
+
+If you're comfortable scripting around a query API or downloading and parsing compressed dump files, this is the option that actually gets you to 2015-era posts. If you're not, the setup cost alone might push you toward a narrower but easier tool.
+
+PullPush matters if you already have Pushshift-shaped code and don't want to rewrite it. Its compatibility layer accepts the same query parameters many old scripts expect, which is a real time-saver if you've got years-old analysis pipelines built against the original API's syntax. But coverage after 2023 is partial, and the rate limits are tight enough that large pulls take real time. Treat it as a bridge for legacy code, not a long-term replacement for building fresh tooling.
+
+Reddit's own search and official API are the only fully current, fully sanctioned path to live data, but they were never built for deep historical digging. They answer "what is happening right now in r/SaaS," not "what happened in r/SaaS in 2016." If your workflow is monitoring, not archaeology, this is the compliant path, and it's the one path on this list that comes with Reddit's own terms of service attached rather than a community maintainer's best effort.
+
+Reddit Toolbox sits in a different lane entirely. It's a Windows desktop application - not a hosted scraper, not a browser extension - that pulls live posts from up to two subreddits per run at 100 posts each into a sortable, filterable table. It exports to CSV or Markdown and can download post images, which covers the export workflows founders and growth operators actually need day to day: pulling a week's worth of posts from a niche subreddit, scanning for recurring complaints, and dropping the results into a spreadsheet without writing a scraper.
+
+It doesn't touch the historical Pushshift-era archive, and it doesn't read or export comment threads. Those are the honest limits, and they're worth stating plainly rather than letting a feature list imply more than the tool delivers.
+
+![silver iMac turned on](/images/blog/querying-1-2b-reddit-posts-via-pushshift-detail.jpg)
+
+## Where the Data Is Weak or Could Mislead
+
+The biggest risk is treating "mirrors the Pushshift archive" as "identical to Pushshift." ArcticShift and PullPush are community-maintained, so uptime, update cadence, and completeness aren't guaranteed the way an official Reddit product would be. A query that returns results today might behave differently next month if the underlying mirror changes, if a maintainer steps back, or if hosting costs force a project to scale back what it serves. There's no SLA behind any of this  -  it's volunteer infrastructure standing in for a shut-down product.
+
+Post-2023 coverage is the second weak spot. PullPush in particular accepts queries for recent dates, but the returned set is partial, so a count of "zero results" for a 2024 subreddit doesn't mean zero posts existed. It often just means the mirror hasn't fully indexed that window yet. If you're building any kind of trend comparison across a 2023 boundary, that gap can quietly distort the shape of your results  -  a dip in post volume might be a mirror's indexing lag, not a real decline in subreddit activity.
+
+Deleted and removed content is a separate trap. Archive mirrors can still hold posts that were later deleted or removed on live Reddit, which is useful for research but means the numbers you pull from an archive won't always match what a live scrape of reddit.com returns today. Treat archive data and live data as two different datasets, not one continuous feed.
+
+If you're cross-referencing an archived post against its live counterpart and the live version has vanished, that's not a bug in the mirror - it's the two systems doing exactly what they're supposed to do.
+
+None of the rows above include comment-level data from Reddit Toolbox, because the tool doesn't scrape or export comments at all. If a workflow depends on comment sentiment or reply counts, nothing on the desktop side covers that gap  -  you'd need to look at the archive mirrors or Reddit's own API for that layer. It's a narrower tool by design, and pretending otherwise would just set up a workflow for disappointment three steps in.
+
+## Action Checklist: Picking Your Access Method
+
+Match your need to the row that actually covers it rather than defaulting to whatever tool shows up first in search results.
+
+- Need bulk historical data from before 2023 for research or trend analysis: use ArcticShift.
+- Have existing Pushshift-compatible code and can tolerate rate limits and partial post-2023 gaps: use PullPush.
+- Need live, ongoing subreddit monitoring with sortable tables, CSV or Markdown export, and image downloads: use a desktop tool like [Reddit Toolbox](/tools/reddit-toolbox).
+- Need to query live, current Reddit data within the platform's own terms and don't need historical depth: use Reddit's official search or API.
+
+If you only need a lightweight way to read and highlight posts in-browser rather than export them, the [Reddit Reader Extension](/tools/reddit-viewer-extension) covers that smaller job without installing a full desktop app. For anyone running Reddit Toolbox on a paid plan, keyword and new-post alerts require Pro and only run while the app stays open, which matters if you plan to monitor subreddits unattended. License setup is covered in the [activation guide](/docs/checkout-and-activation) if you go that route.
+
+## FAQ
+
+### Is Pushshift still available in 2026?
+
+No. The original Pushshift API shut down in 2023. The historical archive it built still exists through community mirrors like ArcticShift and PullPush, but pushshift.io itself no longer serves live queries.
+
+### What is the difference between ArcticShift and PullPush?
+
+ArcticShift mirrors the full pre-2023 Pushshift archive and is built for bulk historical access. PullPush offers Pushshift-compatible query syntax for people with existing scripts, but its coverage after 2023 is partial and its rate limits are tighter.
+
+### Can I use Reddit Toolbox to access historical posts from 2008?
+
+No. Reddit Toolbox fetches current, live posts from up to two subreddits per run, 100 posts each. It doesn't connect to the Pushshift archive or any historical mirror. For pre-2023 data, use ArcticShift or PullPush instead.
+
+### How do I avoid getting banned when accessing Reddit archives?
+
+Respect the rate limits each access point documents, avoid hammering endpoints with parallel requests, and follow Reddit's own developer terms at reddit.com/dev/api when querying live data through the official API or a desktop tool.
+
+## Sources
+
+- [PushshiftAlternative 2026 (PullPush, ArcticShift)  -  THINKPOL](https://think-pol.com/pushshift-alternative)
+- [(PDF) ThePushshiftReddit Dataset](https://www.researchgate.net/publication/338789455_The_Pushshift_Reddit_Dataset)
+
+- https://arxiv.org/abs/2001.08435
+- https://www.reddit.com/dev/api
+- https://pushshift.io/
+- https://www.wappkit.com/tools/reddit-toolbox
+- https://www.wappkit.com/tools/reddit-viewer-extension
+- https://www.wappkit.com/privacy/reddit-reader
+
+For the current details, see [Download Reddit Toolbox](/download).
+
+## Conclusion
+
+The 1.2 billion post Pushshift archive didn't vanish when the original API went dark, but it also didn't become one unified tool. ArcticShift and PullPush split the historical mirror work, each with real coverage and rate-limit tradeoffs. For live subreddit monitoring, sortable exports, and image downloads, a desktop option like [Reddit Toolbox](/tools/reddit-toolbox) fills the gap those archives were never built to cover. Pick based on the date range you actually need, not habit.

@@ -273,6 +273,13 @@
       "type": "comparison",
       "template": "decision_matrix",
       "date": "2026-12-20"
+    },
+    {
+      "slug": "querying-1-2b-reddit-posts-via-pushshift",
+      "title": "Querying 1.2B Reddit Posts via Pushshift",
+      "type": "data_study",
+      "template": "measurement_report",
+      "date": "2026-12-21"
     }
   ],
   "attempts": [

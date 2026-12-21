@@ -1,12 +1,6 @@
 {
   "candidates": [
     {
-      "title": "Pushshift archive contains 1.2 billion historical posts",
-      "type": "data_study",
-      "angle": "Cites the exact volume of data available in the public academic dataset.",
-      "slug": "pushshift-archive-contains-1-2-billion-historical-posts"
-    },
-    {
       "title": "Reddit JSON endpoints return 25 items per page",
       "type": "data_study",
       "angle": "Details the pagination limit found in the public developer docs.",
