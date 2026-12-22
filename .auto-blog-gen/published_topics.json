@@ -247,7 +247,8 @@
     "ecom_image:topic:ebay picture 1600px recommended resolution",
     "ecom_image:topic:temu listing image 3mb hard cap",
     "reddit_toolbox:forged:pushshift archive contains 1.2 billion historical posts",
-    "ecom_image:topic:etsy listing photo 2000px recommended width"
+    "ecom_image:topic:etsy listing photo 2000px recommended width",
+    "reddit_toolbox:forged:"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -503,7 +504,8 @@
     "optimizing-ebay-listings-with-1600px-image-resolution-for-sharp-photos",
     "temu-3-mb-image-cap-compress-photos-to-pass",
     "querying-1-2b-reddit-posts-via-pushshift",
-    "optimizing-etsy-photos-at-2000px-width-workflow-tools-seo-benefits"
+    "optimizing-etsy-photos-at-2000px-width-workflow-tools-seo-benefits",
+    "assess-startup-ideas-using-5-key-reddit-signals"
   ],
   "events": [
     {
@@ -2753,6 +2755,13 @@
       "source_type": "topic",
       "slug": "optimizing-etsy-photos-at-2000px-width-workflow-tools-seo-benefits",
       "title": "Optimizing Etsy Photos at 2000px Width: Workflow, Tools & SEO Benefits"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "",
+      "source_type": "forged",
+      "slug": "assess-startup-ideas-using-5-key-reddit-signals",
+      "title": "Assess Startup Ideas Using 5 Key Reddit Signals"
     }
   ],
   "skipped_topics": [

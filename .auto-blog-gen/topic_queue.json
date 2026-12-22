@@ -77,6 +77,30 @@
       "type": "case_study",
       "angle": "Stripping markup to get plain text for NLP processing pipelines.",
       "slug": "clean-400-html-tags-from-reddit-html"
+    },
+    {
+      "title": "Obsidian: Why 500 Notes Beat Dashboards",
+      "type": "opinion",
+      "angle": "Argues for local markdown knowledge bases over hosted analytics for small teams.",
+      "slug": "obsidian-why-500-notes-beat-dashboards"
+    },
+    {
+      "title": "RES vs Native: 2 Latency Gaps in Reddit",
+      "type": "opinion",
+      "angle": "Contrasts extension performance against native web rendering to justify tool choice.",
+      "slug": "res-vs-native-2-latency-gaps-in-reddit"
+    },
+    {
+      "title": "JSON Parsing: 4 Fields That Break CSVs",
+      "type": "opinion",
+      "angle": "Identifies specific data structure pitfalls when converting Reddit exports to spreadsheets.",
+      "slug": "json-parsing-4-fields-that-break-csvs"
+    },
+    {
+      "title": "Chrome Extensions: 2 Privacy Leaks in Readers",
+      "type": "opinion",
+      "angle": "Exposes specific security risks in popular Reddit viewer extensions to defend privacy-first tools.",
+      "slug": "chrome-extensions-2-privacy-leaks-in-readers"
     }
   ]
 }

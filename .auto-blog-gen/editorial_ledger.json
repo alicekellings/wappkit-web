@@ -287,6 +287,13 @@
       "type": "teardown",
       "template": "diagnostic_tree",
       "date": "2026-12-21"
+    },
+    {
+      "slug": "assess-startup-ideas-using-5-key-reddit-signals",
+      "title": "Assess Startup Ideas Using 5 Key Reddit Signals",
+      "type": "opinion",
+      "template": "narrative_argument",
+      "date": "2026-12-22"
     }
   ],
   "attempts": [
