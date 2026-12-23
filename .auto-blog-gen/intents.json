@@ -1755,7 +1755,16 @@
       "type": "opinion",
       "date": "2026-12-22",
       "status": "published"
+    },
+    {
+      "id": "I-0196",
+      "intent": "1600px amazon etsy image mismatch spec",
+      "title": "Etsy vs Amazon: 1600px Image Spec Mismatch",
+      "slug": "etsy-vs-amazon-1600px-image-spec-mismatch",
+      "type": "opinion",
+      "date": "2026-12-23",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }

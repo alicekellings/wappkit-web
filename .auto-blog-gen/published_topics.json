@@ -248,7 +248,8 @@
     "ecom_image:topic:temu listing image 3mb hard cap",
     "reddit_toolbox:forged:pushshift archive contains 1.2 billion historical posts",
     "ecom_image:topic:etsy listing photo 2000px recommended width",
-    "reddit_toolbox:forged:"
+    "reddit_toolbox:forged:",
+    "ecom_image:topic:why the same product image passes one marketplace and fails another"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -505,7 +506,8 @@
     "temu-3-mb-image-cap-compress-photos-to-pass",
     "querying-1-2b-reddit-posts-via-pushshift",
     "optimizing-etsy-photos-at-2000px-width-workflow-tools-seo-benefits",
-    "assess-startup-ideas-using-5-key-reddit-signals"
+    "assess-startup-ideas-using-5-key-reddit-signals",
+    "etsy-vs-amazon-1600px-image-spec-mismatch"
   ],
   "events": [
     {
@@ -2762,6 +2764,49 @@
       "source_type": "forged",
       "slug": "assess-startup-ideas-using-5-key-reddit-signals",
       "title": "Assess Startup Ideas Using 5 Key Reddit Signals"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "tiktok shop product image size",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'tiktok shop product image size' overlaps existing posts: Crop 1000px Product Images to Square with CSS object-fit (0.80); TikTok Shop 600px Image Minimum: Why It Fails (0.60); 10000px Amazon Image Compression Workflow (0.40)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "shopify product media 25 megapixel limit",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'shopify product media 25 megapixel limit' overlaps existing posts: Shopify Product Image Size: Why 5000px Is Rarely the Right Choice (0.60); 10000px Amazon Image Compression Workflow (0.40); Compress 2200px Walmart Images Under 5MB (0.40)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image size guide",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'product image size guide' overlaps existing posts: 10000px Amazon Image Compression Workflow (0.67); 2048px Rule: Keep Product Photos Under 10MB (0.67); Compress 2200px Walmart Images Under 5MB (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "etsy listing image 635px search ranking threshold",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'etsy listing image 635px search ranking threshold' overlaps existing posts: eBay 1600x1600 Image Specs for Cassini Ranking (0.57); Compress 2200px Walmart Images Under 5MB (0.43); Fixing Amazon Secondary Images: The 1000px Zoom Trigger Workflow (0.43)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "why the same product image passes one marketplace and fails another",
+      "source_type": "topic",
+      "slug": "etsy-vs-amazon-1600px-image-spec-mismatch",
+      "title": "Etsy vs Amazon: 1600px Image Spec Mismatch"
     }
   ],
   "skipped_topics": [
@@ -2817,6 +2862,10 @@
     "ecom_image:keyword:temu product image requirements",
     "ecom_image:topic:tiktok shop product image background rule",
     "ecom_image:topic:remove a grey background from a product photo before upload",
-    "ecom_image:keyword:amazon product image requirements"
+    "ecom_image:keyword:amazon product image requirements",
+    "ecom_image:keyword:tiktok shop product image size",
+    "ecom_image:topic:shopify product media 25 megapixel limit",
+    "ecom_image:keyword:product image size guide",
+    "ecom_image:topic:etsy listing image 635px search ranking threshold"
   ]
 }
