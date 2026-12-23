@@ -58,6 +58,40 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
 
       <div className="border-t py-4">
         <div className="container max-w-6xl space-y-3">
+          {/* Directory badges: kept in the site-wide footer so they show up on
+              the homepage and on every product landing page. */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a
+              href="https://fazier.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Launched on Fazier"
+              className="inline-flex shrink-0"
+            >
+              <img
+                src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&theme=light"
+                width={120}
+                height={40}
+                alt="Fazier badge"
+                style={{ height: "auto" }}
+              />
+            </a>
+            <a
+              href="https://openhunts.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="OpenHunts Club"
+              className="inline-flex shrink-0"
+            >
+              <img
+                src="https://cdn.openhunts.com/badges/club.webp"
+                width={486}
+                height={105}
+                alt="OpenHunts Club Member"
+                style={{ width: 195, height: "auto" }}
+              />
+            </a>
+          </div>
           {/*
             Trademark disclaimer. Wappkit ships tools that read Reddit, and the
             pages name Reddit throughout; stating the relationship once here
