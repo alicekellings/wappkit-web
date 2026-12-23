@@ -744,6 +744,149 @@ function getToolMarketingContent(
     };
   }
 
+  if (tool.slug === "locallens") {
+    return {
+      eyebrow: "Google Maps business lead extractor for Windows",
+      heroTitle: "Turn a Google Maps search into a clean lead list in seconds.",
+      heroDescription:
+        "LocalLens is a lightweight Windows desktop app that collects the publicly visible details of local businesses on Google Maps into a clean table: name, category, address, phone, website, rating and reviews. Type a business type and a city, choose up to 500 results, filter or sort the list, then export to CSV or a formatted Excel workbook.",
+      trustPoints: [
+        "Free trial: export up to 20 listings per search to CSV",
+        "$3.99 one-time for the full version — no subscription",
+        "Portable .exe: no install, no admin rights, data stays on your PC",
+      ],
+      stats: [
+        {
+          label: "Core task",
+          value: "Google Maps to CSV / Excel",
+        },
+        {
+          label: "Export",
+          value: "CSV + Excel (.xlsx)",
+        },
+        {
+          label: "Price",
+          value: "$3.99 one-time",
+        },
+      ],
+      showcaseItems: [
+        {
+          label: "Keyword + location search",
+          description:
+            "Search any business type in any city, state, postcode or country — or leave the location empty to search worldwide.",
+        },
+        {
+          label: "Up to 500 listings per search",
+          description:
+            "Pick 20, 40, 60, 100, 150, 200, 300 or 500 results. Listings load page by page while you watch, and duplicates are removed automatically.",
+        },
+        {
+          label: "Filter and sort before exporting",
+          description:
+            "Narrow the table with a live text filter and sort by rating, reviews, name or category.",
+        },
+        {
+          label: "Rich, tidy columns",
+          description:
+            "Business name, category, address, phone, website, rating, reviews, price level, coordinates, Google Maps link and Place ID.",
+        },
+        {
+          label: "Optional public email lookup",
+          description:
+            "Off by default. Turn it on and LocalLens checks each business's own website, recording a contact email only if the business publishes one there.",
+        },
+      ],
+      freeFeatures: [
+        "Collect up to 20 listings per search (LocalLens Trial)",
+        "CSV export (UTF-8, opens cleanly in Excel or Google Sheets)",
+        "Keyword + location search, filter, sort, copy rows and optional email lookup",
+        "Portable single .exe — no install, no admin rights",
+      ],
+      proFeatures: [
+        "Up to 500 listings per search (20–500, loaded page by page)",
+        "Formatted Excel (.xlsx) export: frozen header, auto-filter, clickable links",
+        "Free 1.x updates",
+        "One-time $3.99 — no subscription",
+      ],
+      workflow: [
+        {
+          title: "Type a business type",
+          description:
+            "For example coffee shop, dentist, plumber or real estate agency.",
+        },
+        {
+          title: "Add a location",
+          description:
+            "A city, state, postcode or country — or leave it empty to search worldwide, and pick how many results you want.",
+        },
+        {
+          title: "Search and export",
+          description:
+            "Filter or sort the results, then save a CSV or a formatted Excel workbook.",
+        },
+      ],
+      assurances: [
+        {
+          title: "Your data stays on your PC",
+          description:
+            "No account, no Google login, no API key, no subscription. Results are held in memory and only written to the file you choose when you export.",
+        },
+        {
+          title: "Reads only public listings",
+          description:
+            "LocalLens only reads the publicly visible Google Maps listings any visitor can see. It never logs in, never bypasses any access control and never sells data.",
+        },
+        {
+          title: "Windows 10 / 11 (64-bit)",
+          description:
+            "A portable desktop app — no installation and no administrator rights. It uses your Windows system proxy automatically, or you can set a custom HTTP or SOCKS proxy in Settings.",
+        },
+      ],
+      faq: [
+        {
+          question: "Is there a free trial?",
+          answer:
+            "Yes — LocalLens Trial collects up to 20 listings per search and exports to CSV. The full version is a one-time $3.99 with up to 500 listings per search and formatted Excel export.",
+        },
+        {
+          question: "Do I need a Google Maps API key or a Google account?",
+          answer:
+            "No. LocalLens reads the same publicly visible listings a visitor sees on Google Maps — no API key, no account, no login.",
+        },
+        {
+          question: "How many results can I get?",
+          answer:
+            "Choose up to 500 per search. Google Maps decides how many listings exist for your keyword and area, so a narrow search may return fewer.",
+        },
+        {
+          question: "Is email lookup included?",
+          answer:
+            "Yes — it is an optional switch in Settings, off by default. It only records an email address that the business publishes on its own website.",
+        },
+        {
+          question: "Why do some rows have no phone or website?",
+          answer:
+            "Because the business has not published them on its Google Maps listing. LocalLens never invents data.",
+        },
+        {
+          question: "Is LocalLens affiliated with Google?",
+          answer:
+            "No. LocalLens is an independent product and is not affiliated with, endorsed by or sponsored by Google LLC. Google Maps is a trademark of Google LLC.",
+        },
+      ],
+      workspacePrimaryLabel: "Main window",
+      workspacePrimaryDescription:
+        "Enter a business type and a location, then search, filter and export to CSV or Excel.",
+      workspaceSecondaryLabel: "Settings",
+      workspaceSecondaryDescription:
+        "Proxy, result language and region, pause between pages, and the optional website email lookup.",
+      freeSectionTitle: "LocalLens Trial — free",
+      proSectionTitle: "LocalLens Full — $3.99 one-time",
+      finalCtaTitle: "Turn a Google Maps search into a spreadsheet.",
+      finalCtaDescription:
+        "Get LocalLens on Gumroad for $3.99 one-time — or start with the free trial and export up to 20 listings to CSV.",
+    };
+  }
   return {
     eyebrow: `${tool.category} tool`,
     heroTitle: tool.name,
@@ -1225,6 +1368,61 @@ export default function ToolDetailPage({
           </section>
         ) : null}
 
+        {tool.slug === "locallens" ? (
+          <section className="mt-10 rounded-[2rem] border bg-card p-6 shadow-[0_24px_80px_-42px_rgba(15,23,42,0.28)] md:p-8">
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  Product screenshots
+                </p>
+                <h2 className="mt-3 font-heading text-3xl text-foreground">
+                  From a Google Maps search to a clean lead list.
+                </h2>
+              </div>
+              <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+                Type a business type and a location, collect the public listing
+                details, filter or sort the table, then export to CSV or a
+                formatted Excel workbook.
+              </p>
+            </div>
+
+            <div className="mt-6 grid gap-5">
+              {[
+                {
+                  title: "Enter a business type and a location, then press Search",
+                  src: "/tools/locallens/01-start.png",
+                },
+                {
+                  title: "100 coffee shops in Austin, TX — phone, website, rating, reviews and address in one table",
+                  src: "/tools/locallens/02-results.png",
+                },
+                {
+                  title: "Optional website email lookup: a contact email only when the business publishes one",
+                  src: "/tools/locallens/03-emails.png",
+                },
+              ].map((screenshot) => (
+                <figure
+                  key={screenshot.src}
+                  className="overflow-hidden rounded-[1.4rem] border bg-background"
+                >
+                  <Image
+                    src={screenshot.src}
+                    alt={`${tool.name}: ${screenshot.title}`}
+                    width={1920}
+                    height={1050}
+                    className="h-auto w-full"
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 1024px, 100vw"
+                  />
+                  <figcaption className="border-t bg-muted/40 px-4 py-3 text-sm font-medium text-foreground">
+                    {screenshot.title}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <section className="mt-10 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-[1.8rem] border bg-card p-8">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
@@ -1323,14 +1521,16 @@ export default function ToolDetailPage({
             <h2 className="mt-3 font-heading text-3xl text-foreground">
               {tool.slug === "reddit-toolbox"
                 ? "Three steps from a subreddit search to an exportable post table."
-                : "A simple purchase and activation loop that feels like real software."}
+                : tool.slug === "locallens"
+                  ? "Three steps from a Google Maps search to an exported lead list."
+                  : "A simple purchase and activation loop that feels like real software."}
             </h2>
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {marketing.workflow.map((step, index) => {
               const WorkflowIcon =
-                tool.slug === "reddit-toolbox"
+                tool.slug === "reddit-toolbox" || tool.slug === "locallens"
                   ? [Search, SlidersHorizontal, FileDown][index] ?? FileDown
                   : [Download, CreditCard, KeyRound][index] ?? KeyRound;
 
