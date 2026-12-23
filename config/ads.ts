@@ -1,19 +1,22 @@
 /**
  * Ad slot registry - the ONLY file to touch when switching ad networks.
  *
- * How to use:
+ * How to use it:
  *  1. Register on Adsterra / Monetag, create a Banner (or Native) unit.
  *  2. Paste the HTML snippet they give you into `html` of a slot below.
  *  3. Set `enabled: true`, rebuild, deploy.
  *
+ * 2026-12-23: Adsterra's support confirmed (Intercom) that ad codes must be
+ * inserted directly into the site's source code, NOT inside an iframe - they
+ * return an empty 403 script when the code runs in an iframe, so every unit
+ * showed 0 impressions. AdSlot now injects `html` into the main document
+ * (see components/ads/ad-slot.tsx). The snippets below are the "JS async"
+ * variants Adsterra added to the account for this.
+ *
  * Rules (protect rankings and the ad account):
  *  - Banner / Native only. NO popunder, NO redirect, NO Social Bar.
  *  - Empty `html` or `enabled: false` renders nothing (safe default).
- *  - One unit per page. The same Adsterra key twice on one page risks no-fill.
- *
- * Each snippet is rendered inside a sandboxed iframe, so a network's
- * document.write / global variables can never break the page, and swapping
- * networks is a one-line change here.
+ *  - One unit per page while validating; add more slots once this serves.
  */
 export type AdSlotId = "article-top" | "article-bottom" | "sidebar";
 
@@ -21,7 +24,7 @@ export interface AdSlotConfig {
   enabled: boolean;
   /** Network name, for your own bookkeeping only. */
   provider: "adsterra" | "monetag" | "aads" | "none";
-  /** Raw HTML snippet from the network dashboard. */
+  /** Raw HTML snippet from the network dashboard. Executed in the main document. */
   html: string;
   width: number;
   height: number;
@@ -33,57 +36,39 @@ export interface AdSlotConfig {
 export const ADS_ENABLED = true;
 
 /**
- * Monetag floating formats. One slot, swappable between:
- *   In-Page Push (Banner): zone 12502707, https://nap5k.com/tag.min.js
- *   Vignette banner:       zone 12509813, https://n6wxm.com/vignette.min.js
- *
- * History:
- *  2026-12-17 In-Page Push served deceptive creatives twice (fake "security
- *  check" on a TW/HK IP, fake "Download is ready" prompt on a US IP), and two
- *  cards stacked on one page. Retired - do not switch back to it.
- *
- * Vignette is an interstitial on navigation. That is the format Google treats
- * most harshly on mobile, so it is limited to blog articles and to one load per
- * session (see components/ads/floating-ad.tsx).
- *
- * NOTE: public/sw.js is the Monetag site-verification file - never delete it.
+ * Monetag floating formats. Retired 2026-12-17: the demand pool served
+ * deceptive creatives (fake "security check" / "Download is ready" prompts).
+ * Do not switch back to it. public/sw.js stays only because Monetag requires
+ * it for site verification.
  */
 export const FLOATING_AD = {
-  // OFF 2026-12-17. Monetag's demand pool served deceptive creatives on every
-  // format tried, from both TW/HK and US IPs:
-  //   In-Page Push: fake "security check" card, then fake "Download is ready"
-  //                 prompt, twice stacked on one page.
-  //   Vignette:     the same fake "Download is ready / Tap to proceed" modal,
-  //                 centred with a large blue Continue button.
-  // These are prohibited deceptive-ad patterns and a malware risk. The site is
-  // not re-enabling any Monetag format; public/sw.js stays only because
-  // Monetag requires it for site verification.
   enabled: false,
   provider: "monetag" as const,
   format: "vignette" as const,
   zone: "12509813",
   src: "https://n6wxm.com/vignette.min.js",
   paths: ["/blog/"],
-  /** sessionStorage key - one impression per browser session. */
   storageKey: "wk-ad-vignette",
 };
 
 export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
-  // Adsterra Banner 300x250, ad unit 32887242 (site 6284094), 2026-12-16.
-  // Sits at the top of the article body so it reads as part of the flow.
+  // Adsterra Banner 300x250, ad unit 32887242 (site 6284094).
+  // "JS async" code from Adsterra (added 2026-12-23) - runs in the main
+  // document, NOT inside an iframe.
   "article-top": {
     enabled: true,
     provider: "adsterra",
-    html: `<script>
-  atOptions = {
-    'key' : '59337f7148c72344151a6053045940e3',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
+    html: `<script data-cfasync="false">
+  if (typeof atAsyncOptions !== 'object') var atAsyncOptions = [];
+  atAsyncOptions.push({
+    key: '59337f7148c72344151a6053045940e3',
+    format: 'js',
+    async: true,
+    container: 'atContainer-59337f7148c72344151a6053045940e3',
+    params: {},
+  });
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/59337f7148c72344151a6053045940e3"></script>`,
+<div id="atContainer-59337f7148c72344151a6053045940e3" style="min-width:300px;min-height:250px"></div>`,
     width: 300,
     height: 250,
     mobile: true,
