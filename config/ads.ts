@@ -67,6 +67,13 @@ export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
     container: 'atContainer-59337f7148c72344151a6053045940e3',
     params: {},
   });
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.async = true;
+  script.src = 'https://bauval.org/22/59337f7148c72344151a6053045940e3';
+  script.fetchPriority = 'high';
+  script.setAttribute('data-cfasync', 'false');
+  document.getElementsByTagName('head')[0].appendChild(script);
 </script>
 <div id="atContainer-59337f7148c72344151a6053045940e3" style="min-width:300px;min-height:250px"></div>`,
     width: 300,
