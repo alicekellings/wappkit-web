@@ -604,6 +604,146 @@ function getToolMarketingContent(
     };
   }
 
+  if (tool.slug === "commentlens") {
+    return {
+      eyebrow: "YouTube comment exporter for Windows",
+      heroTitle: "Export YouTube comments to CSV or Excel in two clicks.",
+      heroDescription:
+        "CommentLens saves the publicly visible comments of any YouTube video to a clean spreadsheet: replies, likes, pinned and creator-hearted flags, plus a direct link to every comment. Paste one or more links, click Fetch comments, filter or sort the results, then export to CSV or a formatted Excel workbook.",
+      trustPoints: [
+        "Free trial: export up to 30 comments per run to CSV",
+        "$3.99 one-time for the full version — no subscription",
+        "Runs locally: no login, no API key, no telemetry",
+      ],
+      stats: [
+        {
+          label: "Core task",
+          value: "YouTube to CSV / Excel",
+        },
+        {
+          label: "Export",
+          value: "CSV + Excel (.xlsx)",
+        },
+        {
+          label: "Price",
+          value: "$3.99 one-time",
+        },
+      ],
+      showcaseItems: [
+        {
+          label: "Every comment, not just the first page",
+          description:
+            "Pages through the comment section the same way your browser does and follows \"Show more replies\" to collect replies too.",
+        },
+        {
+          label: "Top comments or Newest first",
+          description:
+            "Both YouTube sort orders are built in — find the most-liked comments or the freshest reactions.",
+        },
+        {
+          label: "Filter and sort before exporting",
+          description:
+            "Search inside the collected comments and sort by likes, replies or date.",
+        },
+        {
+          label: "Rich, tidy columns",
+          description:
+            "Video title, comment text, author, likes, reply count, published time, pinned, creator-hearted, comment link and IDs.",
+        },
+        {
+          label: "Batch several videos",
+          description:
+            "Paste as many links as you like — watch, youtu.be, Shorts and live links all work.",
+        },
+      ],
+      freeFeatures: [
+        "Collect up to 30 comments per run (CommentLens Trial)",
+        "CSV export (UTF-8, opens cleanly in Excel or Google Sheets)",
+        "Replies, likes, pinned and creator-hearted flags included",
+        "Runs locally — no login, no API key, no telemetry",
+      ],
+      proFeatures: [
+        "No comment limit — collect as many comments as the video exposes",
+        "Formatted Excel (.xlsx) export: frozen header, auto-filter, clickable links",
+        "Batch several video links in one run",
+        "Free 1.x updates",
+        "One-time $3.99 — no subscription",
+      ],
+      workflow: [
+        {
+          title: "Paste your YouTube links",
+          description:
+            "One or more videos — watch, youtu.be, Shorts and live links all work.",
+        },
+        {
+          title: "Click Fetch comments",
+          description:
+            "Choose Top comments or Newest first, keep replies on, and set a max per video if you want.",
+        },
+        {
+          title: "Filter, sort and export",
+          description:
+            "Search or sort the results, then save a CSV or a formatted Excel workbook.",
+        },
+      ],
+      assurances: [
+        {
+          title: "Private by design",
+          description:
+            "CommentLens runs entirely on your PC. No account, no YouTube or Google login, no API key, no telemetry — nothing is uploaded to us.",
+        },
+        {
+          title: "Reads only public comments",
+          description:
+            "It only sees what is publicly visible on YouTube video pages. It never signs in, never touches private data, and never likes, replies or posts.",
+        },
+        {
+          title: "Windows 10 / 11 (64-bit)",
+          description:
+            "A lightweight desktop app. It uses your system proxy automatically, or you can set a custom proxy in Settings.",
+        },
+      ],
+      faq: [
+        {
+          question: "Is there a free trial?",
+          answer:
+            "Yes — CommentLens Trial collects up to 30 comments per run and exports to CSV. The full version is a one-time $3.99 with no comment limit and formatted Excel export.",
+        },
+        {
+          question: "Do I need a YouTube API key or a Google login?",
+          answer:
+            "No. CommentLens uses no API key and never asks you to sign in.",
+        },
+        {
+          question: "Does it include replies?",
+          answer:
+            "Yes — \"Include replies\" is on by default. Replies are marked as Reply in the export, with the parent comment ID.",
+        },
+        {
+          question: "Why are some comments missing?",
+          answer:
+            "YouTube hides comments it holds for review or marks as spam, and creators can turn comments off. CommentLens can only export what is publicly visible.",
+        },
+        {
+          question: "Is CommentLens affiliated with YouTube?",
+          answer:
+            "No. CommentLens is an independent product and is not affiliated with, endorsed by, or sponsored by Google LLC or YouTube.",
+        },
+      ],
+      workspacePrimaryLabel: "Main window",
+      workspacePrimaryDescription:
+        "Paste video links, press Fetch comments, then filter and export to CSV or Excel.",
+      workspaceSecondaryLabel: "Settings",
+      workspaceSecondaryDescription:
+        "Include replies, pause between comment pages, max comments, and system or custom proxy.",
+      freeSectionTitle: "CommentLens Trial — free",
+      proSectionTitle: "CommentLens Full — $3.99 one-time",
+      finalCtaTitle: "Turn any YouTube comment section into a spreadsheet.",
+      finalCtaDescription:
+        "Download the free trial, export up to 30 comments, then unlock the full version for $3.99 if it saves you time.",
+    };
+  }
+
   return {
     eyebrow: `${tool.category} tool`,
     heroTitle: tool.name,
@@ -1018,6 +1158,60 @@ export default function ToolDetailPage({
                     alt={`${tool.name}: ${screenshot.title}`}
                     width={1925}
                     height={1050}
+                    className="h-auto w-full"
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 1024px, 100vw"
+                  />
+                  <figcaption className="border-t bg-muted/40 px-4 py-3 text-sm font-medium text-foreground">
+                    {screenshot.title}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {tool.slug === "commentlens" ? (
+          <section className="mt-10 rounded-[2rem] border bg-card p-6 shadow-[0_24px_80px_-42px_rgba(15,23,42,0.28)] md:p-8">
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  Product screenshots
+                </p>
+                <h2 className="mt-3 font-heading text-3xl text-foreground">
+                  From a YouTube link to a clean spreadsheet.
+                </h2>
+              </div>
+              <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+                Paste one or more video links, fetch the comments, filter or sort
+                the table, then export to CSV or a formatted Excel workbook.
+              </p>
+            </div>
+
+            <div className="mt-6 grid gap-5">
+              {[
+                {
+                  title: "Paste one or more YouTube links and press Fetch comments",
+                  src: "/tools/commentlens/01-empty.png",
+                },
+                {
+                  title: "Results in a sortable table: replies, likes, pinned and creator-hearted flags",
+                  src: "/tools/commentlens/02-results.png",
+                },
+                {
+                  title: "Filter and sort the collected comments before exporting",
+                  src: "/tools/commentlens/03-filtered.png",
+                },
+              ].map((screenshot) => (
+                <figure
+                  key={screenshot.src}
+                  className="overflow-hidden rounded-[1.4rem] border bg-background"
+                >
+                  <Image
+                    src={screenshot.src}
+                    alt={`${tool.name}: ${screenshot.title}`}
+                    width={1920}
+                    height={1080}
                     className="h-auto w-full"
                     loading="lazy"
                     sizes="(min-width: 1024px) 1024px, 100vw"
