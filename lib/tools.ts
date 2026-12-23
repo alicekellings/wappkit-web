@@ -537,6 +537,44 @@ export const tools: Tool[] = [
     priceNote:
       "One-time purchase, no subscription. Free trial: up to 30 comments per run, CSV export.",
   },
+  {
+    slug: "locallens",
+    name: "LocalLens",
+    seoTitle: "LocalLens: Google Maps business lead extractor for Windows",
+    category: "Local Leads",
+    status: "live",
+    tagline:
+      "Turn a Google Maps search into a clean lead list on Windows — names, phones, websites, ratings and more, exported to CSV or Excel.",
+    shortDescription:
+      "A Windows desktop app that collects the publicly visible details of businesses on Google Maps — name, category, address, phone, website, rating and reviews — and exports them to CSV or formatted Excel. Optional public email lookup. $3.99 one-time with a free trial.",
+    longDescription:
+      "LocalLens is a Windows desktop app that turns a Google Maps search into a clean lead list. Type a business type (for example coffee shop, dentist or plumber) and a city or region, and LocalLens collects the publicly visible business listing details into a sortable table: name, category, address, phone, website, rating, reviews, price level, coordinates, Google Maps link and Place ID. Filter or sort the results, then export to CSV or a formatted Excel workbook. Up to 500 listings per search, automatic de-duplication, an optional public email lookup on business websites, and system or custom proxy support. No Google account, no API key, no subscription — everything runs on your PC. Windows 10/11 (64-bit), portable. $3.99 one-time with a free trial that exports up to 20 listings per search to CSV. Not affiliated with Google LLC.",
+    features: [
+      "Export business listings to CSV or Excel (.xlsx)",
+      "Up to 500 listings per search, loaded page by page",
+      "Names, phones, websites, ratings, reviews and addresses",
+      "Optional public email lookup on business websites",
+      "Filter, sort and copy rows before exporting",
+      "Runs locally: no account, no API key, portable .exe",
+    ],
+    audience: [
+      "Freelancers and agencies building local prospect lists",
+      "Sales teams researching businesses by city and niche",
+      "Small local businesses and marketers doing market research",
+    ],
+    platform: "Windows Desktop",
+    downloadLabel: "Get it on Gumroad",
+    buyLabel: "Buy for $3.99",
+    downloadHref: "https://webdeals.gumroad.com/l/locallens",
+    buyHref: "https://webdeals.gumroad.com/l/locallens",
+    docsHref: "https://webdeals.gumroad.com/l/locallens",
+    availabilityNote:
+      "LocalLens is available on Gumroad for $3.99 (one-time), with a free trial that exports up to 20 listings per search to CSV.",
+    checkoutEnabled: false,
+    priceLabel: "$3.99 one-time",
+    priceNote:
+      "One-time purchase, no subscription. Free trial: up to 20 listings per search, CSV export.",
+  },
 ];
 
 export function getFeaturedTools() {
