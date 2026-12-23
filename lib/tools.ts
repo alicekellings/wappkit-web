@@ -499,6 +499,44 @@ export const tools: Tool[] = [
     priceNote: "The app is free. Pro filters are a one-time $9 upgrade.",
     freeTool: true,
   },
+  {
+    slug: "commentlens",
+    name: "CommentLens",
+    seoTitle: "CommentLens: export YouTube comments to CSV or Excel on Windows",
+    category: "YouTube Tools",
+    status: "live",
+    tagline:
+      "Export the comments of any YouTube video to CSV or Excel on Windows — replies, likes, pinned flags and comment links included.",
+    shortDescription:
+      "A Windows desktop app that saves the publicly visible comments of any YouTube video to CSV or Excel: replies, likes, pinned and creator-hearted flags, plus a direct link to every comment. $3.99 one-time with a free trial.",
+    longDescription:
+      "CommentLens is a Windows desktop app that exports the publicly visible comments of any YouTube video to CSV or Excel — including replies, likes, pinned and creator-hearted flags, and a direct link to every comment. Paste one or more YouTube links, click Fetch comments, filter or sort the results, then export. Choose Top comments or Newest first, and batch several videos at once: watch, youtu.be, Shorts and live links all work. Everything runs on your PC: no login, no API key, no telemetry. Windows 10/11 (64-bit). $3.99 one-time with a free trial that exports up to 30 comments per run to CSV. Not affiliated with Google LLC or YouTube.",
+    features: [
+      "Export comments to CSV or Excel (.xlsx)",
+      "Replies, likes, pinned and creator-hearted flags",
+      "A direct link back to every comment",
+      "Top comments or Newest first, with instant filter and sort",
+      "Batch several video links at once (watch, youtu.be, Shorts, live)",
+      "Runs locally: no login, no API key, no telemetry",
+    ],
+    audience: [
+      "Creators reviewing audience feedback",
+      "Marketers and community managers tracking comments",
+      "Researchers and analysts archiving YouTube discussions",
+    ],
+    platform: "Windows Desktop",
+    downloadLabel: "Get it on Gumroad",
+    buyLabel: "Buy for $3.99",
+    downloadHref: "https://webdeals.gumroad.com/l/commentlens",
+    buyHref: "https://webdeals.gumroad.com/l/commentlens",
+    docsHref: "https://webdeals.gumroad.com/l/commentlens",
+    availabilityNote:
+      "CommentLens is available on Gumroad for $3.99 (one-time). A free trial exports up to 30 comments per run to CSV.",
+    checkoutEnabled: false,
+    priceLabel: "$3.99 one-time",
+    priceNote:
+      "One-time purchase, no subscription. Free trial: up to 30 comments per run, CSV export.",
+  },
 ];
 
 export function getFeaturedTools() {
