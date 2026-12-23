@@ -69,24 +69,25 @@ export const FLOATING_AD = {
 };
 
 export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
-  // Adsterra Banner 300x250, ad unit 32887242 (site 6284094), 2026-12-16.
-  // Sits at the top of the article body so it reads as part of the flow.
+  // Adsterra Banner 728x90, ad unit 33031841 (site 6284094), 2026-12-23 A/B test.
+  // Temporarily replaces the 300x250 unit at the top of the article body to
+  // find out whether the other Adsterra units serve. Revert after the test.
   "article-top": {
     enabled: true,
     provider: "adsterra",
     html: `<script>
   atOptions = {
-    'key' : '59337f7148c72344151a6053045940e3',
+    'key' : 'cf55059553a9d53dbd33c983e6b3e9b7',
     'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
+    'height' : 90,
+    'width' : 728,
     'params' : {}
   };
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/59337f7148c72344151a6053045940e3"></script>`,
-    width: 300,
-    height: 250,
-    mobile: true,
+<script data-cfasync="false" src="https://bauval.org/22/cf55059553a9d53dbd33c983e6b3e9b7"></script>`,
+    width: 728,
+    height: 90,
+    mobile: false,
   },
   "article-bottom": {
     enabled: false,
