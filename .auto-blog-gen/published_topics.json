@@ -250,7 +250,8 @@
     "ecom_image:topic:etsy listing photo 2000px recommended width",
     "reddit_toolbox:forged:",
     "ecom_image:topic:why the same product image passes one marketplace and fails another",
-    "reddit_toolbox:forged:reddit json endpoints return 25 items per page"
+    "reddit_toolbox:forged:reddit json endpoints return 25 items per page",
+    "ecom_image:topic:shopify image formats webp versus jpeg"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -509,7 +510,8 @@
     "optimizing-etsy-photos-at-2000px-width-workflow-tools-seo-benefits",
     "assess-startup-ideas-using-5-key-reddit-signals",
     "etsy-vs-amazon-1600px-image-spec-mismatch",
-    "reddit-json-25-item-pagination-workflow"
+    "reddit-json-25-item-pagination-workflow",
+    "jpeg-vs-webp-shopify-image-speed-tradeoffs"
   ],
   "events": [
     {
@@ -2816,6 +2818,22 @@
       "source_type": "forged",
       "slug": "reddit-json-25-item-pagination-workflow",
       "title": "Reddit JSON: 25-Item Pagination Workflow"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image checker",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'product image checker' overlaps existing posts: 10000px Amazon Image Compression Workflow (0.67); Compress 2200px Walmart Images Under 5MB (0.67); Crop 1000px Product Images to Square with CSS object-fit (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "shopify image formats webp versus jpeg",
+      "source_type": "topic",
+      "slug": "jpeg-vs-webp-shopify-image-speed-tradeoffs",
+      "title": "JPEG vs WebP: Shopify Image Speed Tradeoffs"
     }
   ],
   "skipped_topics": [
@@ -2875,6 +2893,7 @@
     "ecom_image:keyword:tiktok shop product image size",
     "ecom_image:topic:shopify product media 25 megapixel limit",
     "ecom_image:keyword:product image size guide",
-    "ecom_image:topic:etsy listing image 635px search ranking threshold"
+    "ecom_image:topic:etsy listing image 635px search ranking threshold",
+    "ecom_image:keyword:product image checker"
   ]
 }

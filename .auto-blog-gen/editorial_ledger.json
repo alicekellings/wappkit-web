@@ -308,6 +308,13 @@
       "type": "data_study",
       "template": "measurement_report",
       "date": "2026-12-24"
+    },
+    {
+      "slug": "jpeg-vs-webp-shopify-image-speed-tradeoffs",
+      "title": "JPEG vs WebP: Shopify Image Speed Tradeoffs",
+      "type": "troubleshooting",
+      "template": "diagnostic_tree",
+      "date": "2026-12-24"
     }
   ],
   "attempts": [

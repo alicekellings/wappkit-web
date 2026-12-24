@@ -1773,6 +1773,15 @@
       "type": "data_study",
       "date": "2026-12-24",
       "status": "published"
+    },
+    {
+      "id": "I-0198",
+      "intent": "image jpeg shopify speed tradeoff webp",
+      "title": "JPEG vs WebP: Shopify Image Speed Tradeoffs",
+      "slug": "jpeg-vs-webp-shopify-image-speed-tradeoffs",
+      "type": "troubleshooting",
+      "date": "2026-12-24",
+      "status": "published"
     }
   ],
   "updated": "2026-12-24"
