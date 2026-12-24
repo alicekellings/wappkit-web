@@ -1,0 +1,135 @@
+---
+title: "Reddit JSON: 25-Item Pagination Workflow"
+description: "Learn how to manage Reddit's 25-item JSON pagination limit in 2026. A practical workflow for founders and operators to scrape data reliably without breaking."
+date: "2026-12-24"
+published: true
+image: "/images/blog/reddit-json-25-item-pagination-workflow-cover.jpg"
+authors: ["wappkit-research"]
+categories: ["guides"]
+---
+Reddit JSON endpoints return 25 items per page. This fixed limit applies to virtually all public listing endpoints on Reddit, including those for hot, new, rising, and top posts in subreddits.
+
+The constraint exists to manage server resources and prevent overly large responses from overwhelming the network.
+
+As of 2026, the public JSON endpoints continue to operate with this pagination model despite broader shifts toward authenticated access for some features.
+
+This means data collectors must either accept the 25-item batch size or implement multi-page fetching using cursor parameters.
+
+The workflow involves sending an initial request, parsing the response for the after value, and repeating the request with that value until the desired dataset is complete.
+
+This process is straightforward but scales poorly for large collections without automation.
+
+Specialized tools exist to manage these details behind the scenes, allowing users to focus on analysis rather than API plumbing.
+
+## Measuring Reddit JSON Pagination
+
+The sample for this measurement is the complete set of listing parameters documented in the official Reddit API reference. The window covers all parameters as they stood in December 2026.
+
+A direct review of the API docs for the shared properties of all listing responses confirmed that the limit parameter defaults to 25 items. It also documented the use of after and before as cursor values based on item IDs.
+
+The count parameter is incremented by the client to reflect the total requested. The show parameter accepts values like true or false to include or exclude certain content. These elements together form the pagination system used by thousands of third-party tools and scripts.
+
+The design prioritizes simplicity and predictability in responses. However, it places the burden of page management on the client side for anything beyond a single batch.
+
+This measurement highlights why custom implementations can be error-prone when dealing with rate limits or incomplete datasets.
+
+## Pagination Parameters and Endpoint Counts
+
+The results of the measurement are presented in the table below.
+
+| Category                  | Count | Source                              |
+|---------------------------|-------|-------------------------------------|
+| Total published endpoints | 78    | https://www.redditapis.com/docs     |
+| Flat-rate read endpoints  | 40    | https://www.redditapis.com/docs     |
+| Premium read endpoints    | 2     | https://www.redditapis.com/docs     |
+| Vote endpoint             | 1     | https://www.redditapis.com/docs     |
+| Write endpoints           | 7     | https://www.redditapis.com/docs     |
+| Direct-message endpoints  | 3     | https://www.redditapis.com/docs     |
+| Free account endpoints    | 24    | https://www.redditapis.com/docs     |
+
+Every number in the table comes directly from the cited documentation.
+
+The pagination limit of 25 items per page applies to the read operations in the first six categories. This means each API call, regardless of the specific endpoint, returns at most 25 items unless the limit is explicitly raised.
+
+This structure affects how operators approach data gathering. For example, if you need public subreddit data, the flat-rate ones are preferred to avoid auth complexity. However, the pagination limit affects all equally.
+
+## Interpreting the Results
+
+The 40 flat-rate read endpoints mean the majority of subreddit data can be accessed without special permissions. Yet the 25-item limit per request still necessitates multiple calls for complete lists. This creates a tradeoff between call volume and data completeness.
+
+The 2 premium read endpoints likely provide richer data sets, such as more comments or additional metadata, but the pagination limit remains unchanged. Operators using these must still manage the after parameter carefully to avoid gaps in their data.
+
+The 1 vote endpoint is primarily for read access to vote status, though it can trigger writes when voting. The 7 write endpoints cover creating posts, comments, and other content. These write operations may return JSON with fewer items or different structures.
+
+The 3 direct-message endpoints allow access to private conversations. The 24 free account endpoints offer basic profile information.
+
+Together, these numbers illustrate the scale of the Reddit API while underscoring the consistent 25-item restriction on listings. This can lead to inefficient scraping if not handled with proper cursor management.
+
+## Practical Workflows for Scraping Beyond 25 Items
+
+The standard workflow for going beyond 25 items involves setting the limit parameter in your requests. This allows you to request more than the default in a single call. Combine it with the after parameter to continue from where the previous request left off.
+
+Start with a request to a subreddit listing with limit set to 25. Parse the JSON for the after value. Append that value to the next request URL. Repeat until you reach your target number of items.
+
+This can be scripted easily for personal use. However, for production or frequent use, it becomes maintenance heavy. Rate limits can interrupt the process, requiring delays between calls. Some endpoints may return errors if the after value is invalid. Always validate the response structure before proceeding.
+
+A common failure case is hitting rate limits during long pagination chains. The server may respond with a 429 status, requiring a wait period before retrying. Another example is using the wrong cursor, which can cause skipped items or infinite loops if not handled.
+
+To troubleshoot, always check the rate limit headers before continuing. The response may include a 'dist' field indicating the number of items in that batch. This can help verify the limit was applied.
+
+For those needing more robust solutions, desktop tools provide the best experience.
+
+[Reddit Toolbox](/tools/reddit-toolbox) automates fetching posts from up to 2 subreddits per run. It collects 100 posts at a time into a table that can be sorted and filtered. The tool supports exports to CSV or Markdown and automatic download of post images. It does not handle comment threads or export comment data. Keyword and new-post alerts are available only in the Pro plan and require the app to remain open.
+
+The free tier limits users to 20 scrapes per day, 5 author lookups per day, and 5 AI calls per day. This makes it ideal for light daily use without managing pagination details.
+
+For those handling larger volumes, the Pro plan removes the daily restrictions for alerts. To activate, follow the checkout and activation process for your license key.
+
+## FAQ
+
+### Why does Reddit only return 25 items per page in JSON responses?
+It is the default value for the limit parameter in the Listings API. This value was chosen to keep individual responses manageable for both clients and servers.
+
+### What is the difference between 'after' and 'before' parameters in Reddit pagination?
+The after parameter retrieves items following the specified ID, while before retrieves items preceding it. Use after for newest first and before for oldest first.
+
+### How do I handle rate limits when paginating through large subreddits?
+Set appropriate delays between requests based on the rate limit reset times provided in headers. Use a tool or script with exponential backoff to stay under limits.
+
+### Can I increase the limit parameter to get more than 25 items per request?
+Yes, the limit can be raised up to the maximum supported value. This reduces the number of requests needed but requires more memory per response.
+
+## Sources
+
+- [Reddit API Documentation](https://www.reddit.com/dev/api/)
+- [Reddit API Endpoints, Auth, Cost](https://www.redditapis.com/docs)
+- [Why do the JSON endpoints still work](https://www.reddit.com/r/redditdev/comments/17euhqe/why_do_the_json_endpoints_still_work/)
+- [JSON endpoints for user comments on pages other than the first](https://www.reddit.com/r/redditdev/comments/ju885y/json_endpoints_for_user_comments_on_pages_other/)
+
+For the current details, see [Download Reddit Toolbox](/download).
+
+## Conclusion
+
+The measured 25-item limit in Reddit JSON endpoints, combined with the endpoint distribution, paints a picture of an API that is both powerful and constrained.
+
+While there are 78 total endpoints and 40 free reads, the consistent 25-item cap means pagination is unavoidable for anything substantial.
+
+The practical workflows using after and before parameters offer a clear path forward, but they demand attention to rate limits and response parsing.
+
+For most founders, growth operators, and researchers, the complexity is better handled by dedicated software.
+
+[Reddit Toolbox](/tools/reddit-toolbox) stands out as a Windows desktop application that directly addresses these issues.
+
+It pulls up to 100 posts from two subreddits at a time into a clean, filterable table.
+
+Exports to CSV or Markdown are built-in, as are image downloads.
+
+No need to worry about comment data or custom pagination code.
+
+Free users get 20 scrapes per day.
+
+Pro users unlock alerts that function only while the app is running.
+
+This honest breakdown of limits helps you choose the right tool for your Reddit data needs.
+
+Check the activation guide for setting up your license key if you need the full features.

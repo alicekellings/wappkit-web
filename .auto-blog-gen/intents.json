@@ -1764,7 +1764,16 @@
       "type": "opinion",
       "date": "2026-12-23",
       "status": "published"
+    },
+    {
+      "id": "I-0197",
+      "intent": "item json pagination reddit workflow",
+      "title": "Reddit JSON: 25-Item Pagination Workflow",
+      "slug": "reddit-json-25-item-pagination-workflow",
+      "type": "data_study",
+      "date": "2026-12-24",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

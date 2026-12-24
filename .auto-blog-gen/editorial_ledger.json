@@ -301,6 +301,13 @@
       "type": "opinion",
       "template": "narrative_argument",
       "date": "2026-12-23"
+    },
+    {
+      "slug": "reddit-json-25-item-pagination-workflow",
+      "title": "Reddit JSON: 25-Item Pagination Workflow",
+      "type": "data_study",
+      "template": "measurement_report",
+      "date": "2026-12-24"
     }
   ],
   "attempts": [

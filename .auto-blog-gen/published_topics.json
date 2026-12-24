@@ -249,7 +249,8 @@
     "reddit_toolbox:forged:pushshift archive contains 1.2 billion historical posts",
     "ecom_image:topic:etsy listing photo 2000px recommended width",
     "reddit_toolbox:forged:",
-    "ecom_image:topic:why the same product image passes one marketplace and fails another"
+    "ecom_image:topic:why the same product image passes one marketplace and fails another",
+    "reddit_toolbox:forged:reddit json endpoints return 25 items per page"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -507,7 +508,8 @@
     "querying-1-2b-reddit-posts-via-pushshift",
     "optimizing-etsy-photos-at-2000px-width-workflow-tools-seo-benefits",
     "assess-startup-ideas-using-5-key-reddit-signals",
-    "etsy-vs-amazon-1600px-image-spec-mismatch"
+    "etsy-vs-amazon-1600px-image-spec-mismatch",
+    "reddit-json-25-item-pagination-workflow"
   ],
   "events": [
     {
@@ -2807,6 +2809,13 @@
       "source_type": "topic",
       "slug": "etsy-vs-amazon-1600px-image-spec-mismatch",
       "title": "Etsy vs Amazon: 1600px Image Spec Mismatch"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "Reddit JSON endpoints return 25 items per page",
+      "source_type": "forged",
+      "slug": "reddit-json-25-item-pagination-workflow",
+      "title": "Reddit JSON: 25-Item Pagination Workflow"
     }
   ],
   "skipped_topics": [
