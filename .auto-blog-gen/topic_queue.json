@@ -25,12 +25,6 @@
       "slug": "wappkit-vs-api-4-cost-factors-compared"
     },
     {
-      "title": "Filter 10k Comments by Sentiment Score in Pandas",
-      "type": "case_study",
-      "angle": "Using a simple lexicon to tag and sort large text datasets for analysis.",
-      "slug": "filter-10k-comments-by-sentiment-score-in-pandas"
-    },
-    {
       "title": "Map 12 Subreddits to One Notion Database",
       "type": "case_study",
       "angle": "Structuring a relational database to link posts, users, and tags.",

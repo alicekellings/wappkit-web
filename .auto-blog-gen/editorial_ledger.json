@@ -315,6 +315,13 @@
       "type": "troubleshooting",
       "template": "diagnostic_tree",
       "date": "2026-12-24"
+    },
+    {
+      "slug": "how-to-filter-10k-reddit-comments-by-sentiment-score-in-pandas",
+      "title": "How to Filter 10k Reddit Comments by Sentiment Score in Pandas",
+      "type": "case_study",
+      "template": "measurement_report",
+      "date": "2026-12-25"
     }
   ],
   "attempts": [

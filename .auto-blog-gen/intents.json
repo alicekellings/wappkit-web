@@ -1782,7 +1782,16 @@
       "type": "troubleshooting",
       "date": "2026-12-24",
       "status": "published"
+    },
+    {
+      "id": "I-0199",
+      "intent": "10k comment filter panda reddit score sentiment",
+      "title": "How to Filter 10k Reddit Comments by Sentiment Score in Pandas",
+      "slug": "how-to-filter-10k-reddit-comments-by-sentiment-score-in-pandas",
+      "type": "case_study",
+      "date": "2026-12-25",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
 }

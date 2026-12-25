@@ -251,7 +251,8 @@
     "reddit_toolbox:forged:",
     "ecom_image:topic:why the same product image passes one marketplace and fails another",
     "reddit_toolbox:forged:reddit json endpoints return 25 items per page",
-    "ecom_image:topic:shopify image formats webp versus jpeg"
+    "ecom_image:topic:shopify image formats webp versus jpeg",
+    "reddit_toolbox:forged:filter 10k comments by sentiment score in pandas"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -511,7 +512,8 @@
     "assess-startup-ideas-using-5-key-reddit-signals",
     "etsy-vs-amazon-1600px-image-spec-mismatch",
     "reddit-json-25-item-pagination-workflow",
-    "jpeg-vs-webp-shopify-image-speed-tradeoffs"
+    "jpeg-vs-webp-shopify-image-speed-tradeoffs",
+    "how-to-filter-10k-reddit-comments-by-sentiment-score-in-pandas"
   ],
   "events": [
     {
@@ -2834,6 +2836,13 @@
       "source_type": "topic",
       "slug": "jpeg-vs-webp-shopify-image-speed-tradeoffs",
       "title": "JPEG vs WebP: Shopify Image Speed Tradeoffs"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "Filter 10k Comments by Sentiment Score in Pandas",
+      "source_type": "forged",
+      "slug": "how-to-filter-10k-reddit-comments-by-sentiment-score-in-pandas",
+      "title": "How to Filter 10k Reddit Comments by Sentiment Score in Pandas"
     }
   ],
   "skipped_topics": [
