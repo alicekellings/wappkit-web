@@ -322,6 +322,13 @@
       "type": "case_study",
       "template": "measurement_report",
       "date": "2026-12-25"
+    },
+    {
+      "slug": "hit-the-85-fill-ratio-for-amazon-images",
+      "title": "Hit the 85% Fill Ratio for Amazon Images",
+      "type": "teardown",
+      "template": "diagnostic_tree",
+      "date": "2026-12-25"
     }
   ],
   "attempts": [
@@ -334,6 +341,11 @@
       "type": "comparison",
       "template": "decision_matrix",
       "at": "2026-12-19"
+    },
+    {
+      "type": "glossary",
+      "template": "decision_matrix",
+      "at": "2026-12-25"
     }
   ]
 }

@@ -1791,6 +1791,15 @@
       "type": "case_study",
       "date": "2026-12-25",
       "status": "published"
+    },
+    {
+      "id": "I-0200",
+      "intent": "amazon fill hit imag ratio",
+      "title": "Hit the 85% Fill Ratio for Amazon Images",
+      "slug": "hit-the-85-fill-ratio-for-amazon-images",
+      "type": "teardown",
+      "date": "2026-12-25",
+      "status": "published"
     }
   ],
   "updated": "2026-12-25"
