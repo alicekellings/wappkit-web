@@ -1654,6 +1654,19 @@ export default function ToolDetailPage({
                     </li>
                   ))}
                 </ul>
+                {tool.slug === "reviewlens" ? (
+                  <div className="mt-6">
+                    <Link href={tool.downloadHref}>
+                      <Button rounded="full" size="lg" variant="outline">
+                        <Download className="mr-2 size-4" />
+                        Download the free trial
+                      </Button>
+                    </Link>
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      Free Gumroad download: 30 reviews per export, CSV only. No account needed.
+                    </p>
+                  </div>
+                ) : null}
               </div>
 
               <div className="rounded-3xl border bg-slate-950 p-5 text-white">
