@@ -887,6 +887,150 @@ function getToolMarketingContent(
         "Get LocalLens on Gumroad for $3.99 one-time — or start with the free trial and export up to 20 listings to CSV.",
     };
   }
+  if (tool.slug === "reviewlens") {
+    return {
+      eyebrow: "Steam review exporter for Windows",
+      heroTitle: "Export any Steam game's public reviews to CSV or Excel.",
+      heroDescription:
+        "ReviewLens is a lightweight Windows desktop app that collects the publicly visible reviews of any Steam game into a clean table: recommendation, language, playtime, helpful votes, the full review text and more. Paste an App ID or the store page URL, fetch up to 20,000 reviews, filter or sort the list, then export to CSV or a formatted Excel workbook.",
+      trustPoints: [
+        "Free trial: export up to 30 reviews per run to CSV",
+        "$3.99 one-time for the full version — no subscription",
+        "No Steam login, no API key, no telemetry — runs locally on your PC",
+      ],
+      stats: [
+        {
+          label: "Core task",
+          value: "Steam reviews to CSV / Excel",
+        },
+        {
+          label: "Export",
+          value: "CSV + Excel (.xlsx)",
+        },
+        {
+          label: "Price",
+          value: "$3.99 one-time",
+        },
+      ],
+      showcaseItems: [
+        {
+          label: "Up to 20,000 reviews per export",
+          description:
+            "ReviewLens pages through Steam's public review feed, 100 reviews per page, and keeps going until it reaches the number you asked for.",
+        },
+        {
+          label: "Choose which reviews",
+          description:
+            "All reviews, positive only or negative only; all reviewers, Steam purchases only or non-Steam purchases only; all languages or one of 14 common languages.",
+        },
+        {
+          label: "Four orders",
+          description:
+            "Most recent first pages through the game's whole review history. Most helpful, recently updated and funniest first look back 30–365 days, as Steam allows.",
+        },
+        {
+          label: "25 tidy columns",
+          description:
+            "Recommendation, language, review text, hours total / at review / last two weeks, helpful and funny votes, comments, weighted score, dates, purchase, Early Access, Steam Deck and refunded flags, developer response and a link to every review.",
+        },
+        {
+          label: "Filter and sort before exporting",
+          description:
+            "Search inside the reviews you collected (for example update, farm or multiplayer) and sort by helpful votes, hours, comments or date.",
+        },
+      ],
+      freeFeatures: [
+        "Collect up to 30 reviews per export (ReviewLens Trial)",
+        "CSV export (UTF-8, opens cleanly in Excel or Google Sheets)",
+        "App ID or store URL search, review type, reviewer, language and order filters",
+        "Portable single .exe — no install, no admin rights",
+      ],
+      proFeatures: [
+        "Up to 20,000 reviews per export (100 per page)",
+        "Formatted Excel (.xlsx) export: frozen header, auto-filter, wrapped review text, clickable links",
+        "All four orders, review-type / reviewer / language filters and instant filter & sort",
+        "Free 1.x updates",
+        "One-time $3.99 — no subscription",
+      ],
+      workflow: [
+        {
+          title: "Paste an App ID or store URL",
+          description:
+            "Copy the number after /app/ from the game's Steam store page, or paste the whole URL — for example https://store.steampowered.com/app/413150/Stardew_Valley/",
+        },
+        {
+          title: "Pick how many and press Fetch reviews",
+          description:
+            "Choose review type, reviewer, language and order in Settings, then fetch up to the number of reviews you asked for.",
+        },
+        {
+          title: "Filter, sort and export",
+          description:
+            "Search or sort the results, then save a CSV or a formatted Excel workbook.",
+        },
+      ],
+      assurances: [
+        {
+          title: "Private by design",
+          description:
+            "ReviewLens runs entirely on your PC. No Steam login, no API key, no telemetry — nothing is uploaded to us.",
+        },
+        {
+          title: "Reads only public reviews",
+          description:
+            "It calls Steam's own public Web API, the same public review feed Steam's store pages use. It never signs in, never posts, votes or replies, and never touches private data.",
+        },
+        {
+          title: "Windows 10 / 11 (64-bit)",
+          description:
+            "A portable desktop app — no installation and no administrator rights. It uses your Windows system proxy automatically, or you can set a custom HTTP proxy in Settings.",
+        },
+      ],
+      faq: [
+        {
+          question: "Is there a free trial?",
+          answer:
+            "Yes — ReviewLens Trial exports up to 30 reviews per run to CSV. The full version is a one-time $3.99 with up to 20,000 reviews per export and formatted Excel export.",
+        },
+        {
+          question: "Do I need a Steam API key or a Steam login?",
+          answer:
+            "No. ReviewLens calls Steam's public review API without any key, developer account or sign-in.",
+        },
+        {
+          question: "Which games are supported?",
+          answer:
+            "Any released Steam game (or DLC / software) that has public reviews. Paste its store page URL — the number after /app/ is the App ID — or type the number.",
+        },
+        {
+          question: "Can I export only negative reviews, or only one language?",
+          answer:
+            "Yes. In Settings choose Review type (all / positive / negative), Reviewer (all / Steam purchases only / non-Steam), Language and Order before fetching.",
+        },
+        {
+          question: "Why does the date range look odd in Most helpful first?",
+          answer:
+            "Steam's Helpful order only serves reviews from the last 30–365 days. For the complete history newest-first, use Most recent first.",
+        },
+        {
+          question: "Is ReviewLens affiliated with Valve or Steam?",
+          answer:
+            "No. ReviewLens is an independent product and is not affiliated with, endorsed by or sponsored by Valve Corporation. Steam is a trademark of Valve Corporation.",
+        },
+      ],
+      workspacePrimaryLabel: "Main window",
+      workspacePrimaryDescription:
+        "Paste an App ID or store URL, press Fetch reviews, then filter and export to CSV or Excel.",
+      workspaceSecondaryLabel: "Settings",
+      workspaceSecondaryDescription:
+        "Review type, reviewer, language, order, max reviews, pause between pages, and system or custom proxy.",
+      freeSectionTitle: "ReviewLens Trial — free",
+      proSectionTitle: "ReviewLens Full — $3.99 one-time",
+      finalCtaTitle: "Turn a Steam game's reviews into a spreadsheet.",
+      finalCtaDescription:
+        "Get ReviewLens on Gumroad for $3.99 one-time — or start with the free trial and export up to 30 reviews to CSV.",
+    };
+  }
   return {
     eyebrow: `${tool.category} tool`,
     heroTitle: tool.name,
@@ -1423,6 +1567,61 @@ export default function ToolDetailPage({
           </section>
         ) : null}
 
+        {tool.slug === "reviewlens" ? (
+          <section className="mt-10 rounded-[2rem] border bg-card p-6 shadow-[0_24px_80px_-42px_rgba(15,23,42,0.28)] md:p-8">
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  Product screenshots
+                </p>
+                <h2 className="mt-3 font-heading text-3xl text-foreground">
+                  From a Steam store page to a clean review spreadsheet.
+                </h2>
+              </div>
+              <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+                Paste an App ID or the store page URL, fetch the public
+                reviews, filter or sort the table, then export to CSV or a
+                formatted Excel workbook.
+              </p>
+            </div>
+
+            <div className="mt-6 grid gap-5">
+              {[
+                {
+                  title: "Paste a Steam App ID or store page URL, pick how many reviews to fetch and press Fetch reviews",
+                  src: "/tools/reviewlens/01-start.png",
+                },
+                {
+                  title: "200 Stardew Valley reviews in a sortable table: recommendation, language, hours, helpful votes, comments and full review text",
+                  src: "/tools/reviewlens/02-results.png",
+                },
+                {
+                  title: "Filter inside the collected reviews before exporting to CSV or Excel",
+                  src: "/tools/reviewlens/03-filter.png",
+                },
+              ].map((screenshot) => (
+                <figure
+                  key={screenshot.src}
+                  className="overflow-hidden rounded-[1.4rem] border bg-background"
+                >
+                  <Image
+                    src={screenshot.src}
+                    alt={`${tool.name}: ${screenshot.title}`}
+                    width={1920}
+                    height={1050}
+                    className="h-auto w-full"
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 1024px, 100vw"
+                  />
+                  <figcaption className="border-t bg-muted/40 px-4 py-3 text-sm font-medium text-foreground">
+                    {screenshot.title}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <section className="mt-10 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-[1.8rem] border bg-card p-8">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
@@ -1523,14 +1722,16 @@ export default function ToolDetailPage({
                 ? "Three steps from a subreddit search to an exportable post table."
                 : tool.slug === "locallens"
                   ? "Three steps from a Google Maps search to an exported lead list."
-                  : "A simple purchase and activation loop that feels like real software."}
+                  : tool.slug === "reviewlens"
+                    ? "Three steps from a Steam store page to an exportable review table."
+                    : "A simple purchase and activation loop that feels like real software."}
             </h2>
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {marketing.workflow.map((step, index) => {
               const WorkflowIcon =
-                tool.slug === "reddit-toolbox" || tool.slug === "locallens"
+                tool.slug === "reddit-toolbox" || tool.slug === "locallens" || tool.slug === "reviewlens"
                   ? [Search, SlidersHorizontal, FileDown][index] ?? FileDown
                   : [Download, CreditCard, KeyRound][index] ?? KeyRound;
 
