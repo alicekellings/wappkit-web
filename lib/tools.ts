@@ -575,6 +575,44 @@ export const tools: Tool[] = [
     priceNote:
       "One-time purchase, no subscription. Free trial: up to 20 listings per search, CSV export.",
   },
+  {
+    slug: "reviewlens",
+    name: "ReviewLens",
+    seoTitle: "ReviewLens: Steam review exporter for Windows — CSV or Excel",
+    category: "Game Analytics",
+    status: "live",
+    tagline:
+      "Export the public reviews of any Steam game to CSV or Excel on Windows — recommendation, language, playtime, helpful votes and the full review text.",
+    shortDescription:
+      "A Windows desktop app that collects the publicly visible reviews of any Steam game — recommendation, language, playtime, helpful and funny votes, dates, developer replies and the full review text — and exports up to 20,000 per run to CSV or formatted Excel. $3.99 one-time with a free trial.",
+    longDescription:
+      "ReviewLens is a Windows desktop app that exports the publicly visible reviews of any Steam game to CSV or Excel. Paste a Steam App ID or the store page URL, click Fetch reviews, and ReviewLens pages through Steam's public review feed — newest first, most helpful, recently updated or funniest — collecting up to 20,000 reviews per export. Filter or sort the results (all / positive / negative, Steam purchases only, one of 14 languages) and export 25 tidy columns: recommendation, language, hours total / at review / last two weeks, helpful and funny votes, comments, weighted score, dates, purchase and platform flags, reviewer ID, developer response, response date and a link to every review. CSV is UTF-8; the Excel workbook has a frozen header, auto-filter, wrapped text and clickable review links. No Steam login, no API key, no telemetry. Windows 10/11 (64-bit). $3.99 one-time with a free trial that exports up to 30 reviews per run to CSV. Not affiliated with Valve Corporation. Steam is a trademark of Valve Corporation.",
+    features: [
+      "Export the public reviews of any Steam game to CSV or Excel (.xlsx)",
+      "Up to 20,000 reviews per export, fetched page by page",
+      "25 columns: recommendation, language, playtime, votes, dates, developer replies, review link",
+      "All / positive / negative, Steam purchases only, and one of 14 languages",
+      "Most recent, most helpful, recently updated or funniest first, plus instant filter and sort",
+      "No Steam login, no API key, no telemetry — runs locally on your PC",
+    ],
+    audience: [
+      "Indie game developers and publishers reading player feedback in a spreadsheet",
+      "Game researchers, journalists and students analysing reviews",
+      "Marketers and community managers reporting on player sentiment",
+    ],
+    platform: "Windows Desktop",
+    downloadLabel: "Get it on Gumroad",
+    buyLabel: "Buy for $3.99",
+    downloadHref: "https://webdeals.gumroad.com/l/reviewlens",
+    buyHref: "https://webdeals.gumroad.com/l/reviewlens",
+    docsHref: "https://webdeals.gumroad.com/l/reviewlens",
+    availabilityNote:
+      "ReviewLens is available on Gumroad for $3.99 (one-time), with a free trial that exports up to 30 reviews per run to CSV.",
+    checkoutEnabled: false,
+    priceLabel: "$3.99 one-time",
+    priceNote:
+      "One-time purchase, no subscription. Free trial: up to 30 reviews per run, CSV export.",
+  },
 ];
 
 export function getFeaturedTools() {
