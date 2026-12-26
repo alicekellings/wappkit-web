@@ -601,9 +601,9 @@ export const tools: Tool[] = [
       "Marketers and community managers reporting on player sentiment",
     ],
     platform: "Windows Desktop",
-    downloadLabel: "Get it on Gumroad",
+    downloadLabel: "Free trial (30 reviews)",
     buyLabel: "Buy for $3.99",
-    downloadHref: "https://webdeals.gumroad.com/l/reviewlens",
+    downloadHref: "https://webdeals.gumroad.com/l/reviewlens-trial",
     buyHref: "https://webdeals.gumroad.com/l/reviewlens",
     docsHref: "https://webdeals.gumroad.com/l/reviewlens",
     availabilityNote:
