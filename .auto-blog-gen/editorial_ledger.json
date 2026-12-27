@@ -329,6 +329,13 @@
       "type": "teardown",
       "template": "diagnostic_tree",
       "date": "2026-12-25"
+    },
+    {
+      "slug": "500px-ebay-photo-rule-fix-size-and-boost-visibility",
+      "title": "500px eBay Photo Rule: Fix Size and Boost Visibility",
+      "type": "comparison",
+      "template": "decision_matrix",
+      "date": "2026-12-27"
     }
   ],
   "attempts": [

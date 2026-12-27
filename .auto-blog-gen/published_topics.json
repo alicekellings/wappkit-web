@@ -253,7 +253,8 @@
     "reddit_toolbox:forged:reddit json endpoints return 25 items per page",
     "ecom_image:topic:shopify image formats webp versus jpeg",
     "reddit_toolbox:forged:filter 10k comments by sentiment score in pandas",
-    "ecom_image:topic:amazon product image 85 percent fill ratio"
+    "ecom_image:topic:amazon product image 85 percent fill ratio",
+    "ecom_image:topic:ebay photo 500px minimum requirement"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -515,7 +516,8 @@
     "reddit-json-25-item-pagination-workflow",
     "jpeg-vs-webp-shopify-image-speed-tradeoffs",
     "how-to-filter-10k-reddit-comments-by-sentiment-score-in-pandas",
-    "hit-the-85-fill-ratio-for-amazon-images"
+    "hit-the-85-fill-ratio-for-amazon-images",
+    "500px-ebay-photo-rule-fix-size-and-boost-visibility"
   ],
   "events": [
     {
@@ -2870,6 +2872,13 @@
       "source_type": "topic",
       "slug": "hit-the-85-fill-ratio-for-amazon-images",
       "title": "Hit the 85% Fill Ratio for Amazon Images"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "ebay photo 500px minimum requirement",
+      "source_type": "topic",
+      "slug": "500px-ebay-photo-rule-fix-size-and-boost-visibility",
+      "title": "500px eBay Photo Rule: Fix Size and Boost Visibility"
     }
   ],
   "skipped_topics": [

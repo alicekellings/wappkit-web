@@ -1800,7 +1800,16 @@
       "type": "teardown",
       "date": "2026-12-25",
       "status": "published"
+    },
+    {
+      "id": "I-0201",
+      "intent": "500px boost ebay fix photo rule size visibility",
+      "title": "500px eBay Photo Rule: Fix Size and Boost Visibility",
+      "slug": "500px-ebay-photo-rule-fix-size-and-boost-visibility",
+      "type": "comparison",
+      "date": "2026-12-27",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-27"
 }
