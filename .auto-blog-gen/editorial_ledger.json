@@ -343,6 +343,13 @@
       "type": "teardown",
       "template": "diagnostic_tree",
       "date": "2026-12-28"
+    },
+    {
+      "slug": "squeeze-etsy-photos-under-1mb-without-quality-loss",
+      "title": "Squeeze Etsy Photos Under 1MB Without Quality Loss",
+      "type": "opinion",
+      "template": "narrative_argument",
+      "date": "2026-12-28"
     }
   ],
   "attempts": [

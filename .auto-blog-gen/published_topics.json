@@ -255,7 +255,8 @@
     "reddit_toolbox:forged:filter 10k comments by sentiment score in pandas",
     "ecom_image:topic:amazon product image 85 percent fill ratio",
     "ecom_image:topic:ebay photo 500px minimum requirement",
-    "reddit_toolbox:forged:flair css: 3 selector pitfalls in old reddit"
+    "reddit_toolbox:forged:flair css: 3 selector pitfalls in old reddit",
+    "ecom_image:topic:etsy image 1mb upload advisory"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -519,7 +520,8 @@
     "how-to-filter-10k-reddit-comments-by-sentiment-score-in-pandas",
     "hit-the-85-fill-ratio-for-amazon-images",
     "500px-ebay-photo-rule-fix-size-and-boost-visibility",
-    "fixing-3-css-selector-pitfalls-in-old-reddit-flair"
+    "fixing-3-css-selector-pitfalls-in-old-reddit-flair",
+    "squeeze-etsy-photos-under-1mb-without-quality-loss"
   ],
   "events": [
     {
@@ -2897,6 +2899,13 @@
       "source_type": "forged",
       "slug": "fixing-3-css-selector-pitfalls-in-old-reddit-flair",
       "title": "Fixing 3 CSS Selector Pitfalls in Old Reddit Flair"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "etsy image 1mb upload advisory",
+      "source_type": "topic",
+      "slug": "squeeze-etsy-photos-under-1mb-without-quality-loss",
+      "title": "Squeeze Etsy Photos Under 1MB Without Quality Loss"
     }
   ],
   "skipped_topics": [

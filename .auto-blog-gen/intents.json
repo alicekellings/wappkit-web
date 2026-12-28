@@ -1818,6 +1818,15 @@
       "type": "teardown",
       "date": "2026-12-28",
       "status": "published"
+    },
+    {
+      "id": "I-0203",
+      "intent": "1mb etsy loss photo quality squeeze under",
+      "title": "Squeeze Etsy Photos Under 1MB Without Quality Loss",
+      "slug": "squeeze-etsy-photos-under-1mb-without-quality-loss",
+      "type": "opinion",
+      "date": "2026-12-28",
+      "status": "published"
     }
   ],
   "updated": "2026-12-28"
