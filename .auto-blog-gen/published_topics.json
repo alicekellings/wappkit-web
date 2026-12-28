@@ -254,7 +254,8 @@
     "ecom_image:topic:shopify image formats webp versus jpeg",
     "reddit_toolbox:forged:filter 10k comments by sentiment score in pandas",
     "ecom_image:topic:amazon product image 85 percent fill ratio",
-    "ecom_image:topic:ebay photo 500px minimum requirement"
+    "ecom_image:topic:ebay photo 500px minimum requirement",
+    "reddit_toolbox:forged:flair css: 3 selector pitfalls in old reddit"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -517,7 +518,8 @@
     "jpeg-vs-webp-shopify-image-speed-tradeoffs",
     "how-to-filter-10k-reddit-comments-by-sentiment-score-in-pandas",
     "hit-the-85-fill-ratio-for-amazon-images",
-    "500px-ebay-photo-rule-fix-size-and-boost-visibility"
+    "500px-ebay-photo-rule-fix-size-and-boost-visibility",
+    "fixing-3-css-selector-pitfalls-in-old-reddit-flair"
   ],
   "events": [
     {
@@ -2879,6 +2881,22 @@
       "source_type": "topic",
       "slug": "500px-ebay-photo-rule-fix-size-and-boost-visibility",
       "title": "500px eBay Photo Rule: Fix Size and Boost Visibility"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "Filter 500 Comments by Upvote Ratio",
+      "source_type": "forged",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.50 >= 0.50, shared=3): 'How to Parse 500 Reddit JSONs into CSV with Python' [how-to-parse-500-reddit-jsons-into-csv-with-python]. Candidate: 'Filter 500 Reddit Comments by Upvote Ratio in Python'"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "Flair CSS: 3 Selector Pitfalls in Old Reddit",
+      "source_type": "forged",
+      "slug": "fixing-3-css-selector-pitfalls-in-old-reddit-flair",
+      "title": "Fixing 3 CSS Selector Pitfalls in Old Reddit Flair"
     }
   ],
   "skipped_topics": [
@@ -2941,6 +2959,7 @@
     "ecom_image:topic:etsy listing image 635px search ranking threshold",
     "ecom_image:keyword:product image checker",
     "ecom_image:topic:how to prepare one product photo set for several marketplaces",
-    "ecom_image:topic:product photo drop shadow versus pure white background"
+    "ecom_image:topic:product photo drop shadow versus pure white background",
+    "reddit_toolbox:forged:filter 500 comments by upvote ratio"
   ]
 }

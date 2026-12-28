@@ -89,6 +89,30 @@
       "type": "opinion",
       "angle": "Exposes specific security risks in popular Reddit viewer extensions to defend privacy-first tools.",
       "slug": "chrome-extensions-2-privacy-leaks-in-readers"
+    },
+    {
+      "title": "Export 20 Subreddits to CSV in 5 Steps",
+      "type": "tutorial",
+      "angle": "Converting nested Reddit API data into a flat spreadsheet structure.",
+      "slug": "export-20-subreddits-to-csv-in-5-steps"
+    },
+    {
+      "title": "Validate 10 Reddit URLs with curl",
+      "type": "tutorial",
+      "angle": "Checking link availability and status codes before processing data.",
+      "slug": "validate-10-reddit-urls-with-curl"
+    },
+    {
+      "title": "Deduplicate 1000 Reddit Posts with Pandas",
+      "type": "tutorial",
+      "angle": "Removing duplicate entries from large datasets using data manipulation libraries.",
+      "slug": "deduplicate-1000-reddit-posts-with-pandas"
+    },
+    {
+      "title": "RES 10.0: Script Injection Failure Modes",
+      "type": "teardown",
+      "angle": "Analyzes how user scripts conflict with the new React-based frontend rendering.",
+      "slug": "res-10-0-script-injection-failure-modes"
     }
   ]
 }

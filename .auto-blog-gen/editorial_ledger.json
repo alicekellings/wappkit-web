@@ -336,6 +336,13 @@
       "type": "comparison",
       "template": "decision_matrix",
       "date": "2026-12-27"
+    },
+    {
+      "slug": "fixing-3-css-selector-pitfalls-in-old-reddit-flair",
+      "title": "Fixing 3 CSS Selector Pitfalls in Old Reddit Flair",
+      "type": "teardown",
+      "template": "diagnostic_tree",
+      "date": "2026-12-28"
     }
   ],
   "attempts": [
@@ -353,6 +360,11 @@
       "type": "glossary",
       "template": "decision_matrix",
       "at": "2026-12-25"
+    },
+    {
+      "type": "tutorial",
+      "template": "step_sequence",
+      "at": "2026-12-28"
     }
   ]
 }
