@@ -35,7 +35,7 @@ The exported files can be directly imported into analysis tools, preserving the 
 
 Old Reddit renders flair through dedicated HTML elements for text and images.
 
-Text flair is typically wrapped in a <span> element with the class "flair", while image flair uses an <img> tag with the same class to display custom icons or avatars.
+Text flair is typically wrapped in a `<span>` element with the class "flair", while image flair uses an `<img>` tag with the same class to display custom icons or avatars.
 
 CSS styles are applied using specific selectors that match the legacy DOM.
 
@@ -55,7 +55,7 @@ Once the page loads, the flair elements are fixed, so any subsequent script or C
 
 To see this in action, open a subreddit in Old Reddit and use the dev tools to explore the flair divs.
 
-You can inspect elements like <span class="flair">Moderator Flair</span> or the img for custom icons, revealing the exact hierarchy under .thing or .link wrappers.
+You can inspect elements like `<span class="flair">Moderator Flair</span>` or the `<img>` tag for custom icons, revealing the exact hierarchy under .thing or .link wrappers.
 
 Note that flair can include text, colors, and images, each with its own styling rules.
 
@@ -92,39 +92,6 @@ Skipping proper descendant selectors to reach the flair elements is the third.
 Using .flair alone may not suffice if the flair is nested deeper under other elements like .usertext or .link, preventing the CSS from propagating correctly.
 
 These pitfalls line up with the CSS selector categories at https://www.w3schools.com/css/css_selectors.asp.
-
-The table stays, but perhaps I can add a paragraph before or after explaining each row.
-
-To make it deeper.
-
-## The Three CSS Selector Pitfalls
-
-Three frequent mistakes occur when debugging Old Reddit flair.
-
-These mistakes are common among users transitioning from New Reddit or general web development who overlook platform-specific differences.
-
-They often stem from assuming the interface behaves like New Reddit.
-
-Many assume Old Reddit is just an older version with similar classes, but the DOM is quite different, requiring targeted adjustments.
-
-Using selectors from the redesigned version is one pitfall.
-
-Selectors like .post .flair from the new interface won't work because Old Reddit uses .thing instead of .post, as highlighted in redesign discussions.
-
-Overly specific selectors that fail with multiple flair instances is another.
-
-A selector that targets only one specific flair might not apply if there are several flairs on the page, like in a list of posts, leading to inconsistent styling.
-
-Skipping proper descendant selectors to reach the flair elements is the third.
-
-Using .flair alone may not suffice if the flair is nested deeper under other elements like .usertext or .link, preventing the CSS from propagating correctly.
-
-These pitfalls line up with the CSS selector categories at https://www.w3schools.com/css/css_selectors.asp.
-
-| Symptom Variant | Cause | Confirming Signal |
-| Flair text or images missing | Selector fails to target the correct container | Dev tools shows the element but no CSS rule applies |
-| Flair styling inconsistent | Overly narrow or incorrect combinator used | Some posts show styled flair, others do not |
-| Preview works but live page fails | Ignoring interface-specific structure | Old Reddit page has the element but styles ignored |
 
 ## Ranked Fixes by Cost and Risk
 
