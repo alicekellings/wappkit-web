@@ -257,7 +257,8 @@
     "ecom_image:topic:ebay photo 500px minimum requirement",
     "reddit_toolbox:forged:flair css: 3 selector pitfalls in old reddit",
     "ecom_image:topic:etsy image 1mb upload advisory",
-    "reddit_toolbox:trend:monitor reddit api changes with 120-day google deal context"
+    "reddit_toolbox:trend:monitor reddit api changes with 120-day google deal context",
+    "ecom_image:topic:batch resize product photos for several marketplaces"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -523,7 +524,8 @@
     "500px-ebay-photo-rule-fix-size-and-boost-visibility",
     "fixing-3-css-selector-pitfalls-in-old-reddit-flair",
     "squeeze-etsy-photos-under-1mb-without-quality-loss",
-    "track-reddit-api-shifts-under-the-120-day-google-deal"
+    "track-reddit-api-shifts-under-the-120-day-google-deal",
+    "efficient-5-step-batch-resize-for-amazon-etsy-shopify-tiktok"
   ],
   "events": [
     {
@@ -2915,6 +2917,13 @@
       "source_type": "trend",
       "slug": "track-reddit-api-shifts-under-the-120-day-google-deal",
       "title": "Track Reddit API shifts under the 120-day Google deal"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "batch resize product photos for several marketplaces",
+      "source_type": "topic",
+      "slug": "efficient-5-step-batch-resize-for-amazon-etsy-shopify-tiktok",
+      "title": "Efficient 5‑Step Batch Resize for Amazon, Etsy, Shopify & TikTok"
     }
   ],
   "skipped_topics": [
