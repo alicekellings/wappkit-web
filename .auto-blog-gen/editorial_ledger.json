@@ -350,6 +350,13 @@
       "type": "opinion",
       "template": "narrative_argument",
       "date": "2026-12-28"
+    },
+    {
+      "slug": "track-reddit-api-shifts-under-the-120-day-google-deal",
+      "title": "Track Reddit API shifts under the 120-day Google deal",
+      "type": "data_study",
+      "template": "measurement_report",
+      "date": "2026-12-29"
     }
   ],
   "attempts": [

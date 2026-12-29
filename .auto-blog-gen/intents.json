@@ -1827,7 +1827,16 @@
       "type": "opinion",
       "date": "2026-12-28",
       "status": "published"
+    },
+    {
+      "id": "I-0204",
+      "intent": "120 api day deal google reddit shift track under",
+      "title": "Track Reddit API shifts under the 120-day Google deal",
+      "slug": "track-reddit-api-shifts-under-the-120-day-google-deal",
+      "type": "data_study",
+      "date": "2026-12-29",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }

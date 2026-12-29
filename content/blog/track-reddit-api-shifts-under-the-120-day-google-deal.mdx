@@ -1,0 +1,97 @@
+---
+title: "Track Reddit API shifts under the 120-day Google deal"
+description: "Reddit's public API closes in March 2026. Learn how to secure your data pipelines now using local monitoring workflows and avoid losing critical market."
+date: "2026-12-29"
+published: true
+image: "/images/blog/track-reddit-api-shifts-under-the-120-day-google-deal-cover.jpg"
+authors: ["wappkit-research"]
+categories: ["guides"]
+---
+Reddit's public API closes in March 2027. The Google deal with Reddit entered its final 120-day period around mid-December 2026. If you're using automated data access, you now have roughly 90 days to lock in continuity before restrictions hit. The changes include limits on new requests starting October 31, 2026, and full closure by March 2027. This affects anyone relying on Reddit data for market insights and opportunity spotting - founders, growth operators, creators, and researchers alike.
+
+By understanding the timeline and preparing alternatives, you can navigate these changes smoothly and maintain your data-driven strategies without interruption.
+
+## Measuring the API Timeline
+
+To track these shifts effectively, we have compiled five key dates and events drawn from public announcements and news reports. This compilation covers the period from December 2026 through March 2027, offering a structured view of when changes will occur and how they might affect different types of users and workflows.
+
+## API Change Timeline
+
+| Date              | Event                                              | Source |
+|-------------------|----------------------------------------------------|--------|
+| December 18, 2026 | Google data deal enters final 120-day period       | https://finance.yahoo.com/markets/stocks/articles/reddit-shares-slip-google-deal-022901059.html?fr=sycsrp_catchall |
+| October 31, 2026  | No new public API requests permitted                | https://www.cyberredd.com/en/blog/reddit-api-changes |
+| November 13, 2026 | RSS feed support ends                              | https://www.cyberredd.com/en/blog/reddit-api-changes |
+| January 12, 2027  | Public API access removal for third-party apps      | https://www.cyberredd.com/en/blog/reddit-api-changes |
+| March 2027        | Full closure of public Data API                     | https://cryptobriefing.com/reddit-google-data-deal-final-120-days/ |
+
+## Interpreting the Timeline Numbers
+
+These dates represent the key pressure points where changes will begin to impact your ability to access Reddit data through the public API. The December 2026 entry into the final 120-day period provides teams with approximately 90 days to finalize their plans and preparations. This period is crucial because it allows operators to test out alternative solutions, conduct thorough audits of their current API usage patterns, and make necessary adjustments to their data pipelines before the restrictions start to tighten further.
+
+The October 31, 2026 cutoff on new public API requests is a significant milestone that will force existing scripts and integrations to either migrate to new methods or cease operations. Without the ability to make new requests, maintaining continuous data flow becomes challenging, especially for dynamic monitoring needs. Researchers who are compiling large datasets will need to refactor their workflows immediately to avoid gaps in their data collection that could skew their insights or market analyses.
+
+The November 13, 2026 end to RSS feed support marks the conclusion of traditional feed-based monitoring approaches. This change will impact users who rely on RSS for keeping up with subreddit updates and new posts, requiring a shift to other methods for ongoing data retrieval. The January 12, 2027 removal of access for third-party apps signals the end of most third-party functionality that many have depended on for enhanced features and integrations.
+
+Finally, the full closure of the public Data API in March 2027 will definitively end automated data retrieval from Reddit's public endpoints, leaving only local or alternative solutions as viable options.
+
+By marking these dates, the timeline helps users prioritize their preparations based on their specific use cases and the urgency of each change. It also underscores the need to act early, as the window from December 2026 onward is finite and the restrictions escalate progressively through the listed events.
+
+## Data Limitations
+
+It is important to note that these dates are compiled from news summaries rather than every official statement, which means they could potentially miss exceptions or additional details outlined in the Google deal. Therefore, it is always recommended to verify the latest information directly on the official Reddit developer site for accuracy and completeness.
+
+The sample size of five events is limited to those publicly reported changes and may not capture every internal adjustment that Reddit might make during this period. Additionally, the Google deal specifically targets data for AI training purposes, meaning that not all API uses are affected equally. Some applications that do not involve training AI models or handling large datasets for that purpose might experience less impact, but it is prudent to assume that restrictions could apply broadly to maintain compliance and avoid any surprises.
+
+This targeted focus on AI training data highlights why certain monitoring workflows, especially those involving large-scale scraping or frequent updates, may require more immediate attention to alternative approaches.
+
+## Local Monitoring Alternatives
+
+Desktop apps offer a reliable independent option for accessing Reddit content without depending on the public API, making them especially valuable as the timeline approaches and restrictions loom. Reddit Toolbox, a Windows desktop app, enables users to pull posts from up to two subreddits at a time, with each containing up to 100 posts. The results are displayed in a sortable and filterable table, which makes it easy to review recent activity, identify trends, or spot opportunities relevant to your market insights.
+
+From this table, you can select the data and export it to CSV or Markdown formats for your records or further analysis. Additionally, you can download post images directly, which is useful for visual monitoring or content archiving.
+
+The free tier of Reddit Toolbox supports 20 scrapes per day, 5 author lookups per day, and 5 AI calls per day. This level of usage is adequate for initial testing, monitoring a limited number of subreddits, and conducting basic analyses without incurring costs. However, for more advanced features such as setting up alerts based on keywords or detecting new posts, the Pro features are required.
+
+These paid plan features necessitate the app to be open and running, which can limit automation but ensures you stay within the free tier limits when not using advanced capabilities.
+
+To maximize the utility of Reddit Toolbox in the context of the upcoming API changes, consider starting your evaluation and setup well before the October 31, 2026 cutoff. For example, you might run daily checks on subreddits like r/gadgets and r/startups to gather data on market trends or emerging opportunities. By reviewing the exported data regularly, you can identify any signals that could inform your strategies. Everything remains local and private on your machine, which helps in bypassing any browser-imposed limits and maintaining data security.
+
+While this approach has clear benefits, it is important to acknowledge some drawbacks. The app is Windows-only, so users on other operating systems may need to seek out alternative desktop solutions or web-based tools that support their environment. Additionally, since it requires manual runs for each fetch, it can be time-consuming if you manage multiple subreddits or require frequent data exports. In such scenarios, opting for the Pro tier may provide the necessary automation for alerts and ongoing monitoring, even if it means the app stays open.
+
+For more information on the features and to begin using Reddit Toolbox, visit [Reddit Toolbox](/tools/reddit-toolbox). For the current details on downloading the tool, see [Download Reddit Toolbox](/download).
+
+## FAQ
+
+### What exactly is shutting down in March 2027?
+The public Data API access closes in March 2027, ending automated data retrieval from Reddit's public endpoints. This will affect all users who have been relying on these endpoints for their data needs, making local alternatives like desktop apps essential for continued monitoring.
+
+### Can I still use Reddit's RSS feeds for monitoring?
+No, RSS support ends November 13, 2026, so feeds will not be available after that date. Users will need to transition to other methods, such as direct API calls (where still permitted) or local desktop tools, to keep their monitoring processes running smoothly.
+
+### Is Reddit Toolbox a replacement for the public API?
+Reddit Toolbox serves as a local desktop alternative that directly accesses subreddit content without using the public API. This makes it a viable option for users looking to maintain their data access during the transition period leading up to the full closure.
+
+### How do I export data from Reddit Toolbox for long-term storage?
+Select the data in the table and export it to CSV or Markdown formats for your records. This process allows you to save the posts, images, and other details locally for future reference or integration into your own systems.
+
+## Sources
+
+- [Reddit Just Bought Itself 120 More Days. Is Its $60 Million ...](https://finance.yahoo.com/markets/stocks/articles/reddit-just-bought-itself-120-123457094.html?fr=sycsrp_catchall)
+- https://www.reddit.com/dev/api
+- https://www.wappkit.com/tools/reddit-toolbox
+- https://cryptobriefing.com/reddit-google-data-deal-final-120-days/
+- https://finance.yahoo.com/markets/stocks/articles/reddit-shares-slip-google-deal-022901059.html?fr=sycsrp_catchall
+- https://www.cyberredd.com/en/blog/reddit-api-changes
+- https://www.analystmarkets.com/news/315238/reddits-google-risk-explained-as-data-deal-enters-final-120-day-stage/
+- https://medium.com/@alex_79882/reddits-api-is-officially-dead-in-2026-here-s-what-i-use-instead-f88ee5b809c8
+
+For the current details, see [Download Reddit Toolbox](/download).
+
+## Conclusion
+
+The 120-day Google deal and the associated API changes provide a clear window for adaptation before the full impact sets in. The timeline table acts as an essential reference point for planning your monitoring strategies around these critical dates. By utilizing local tools such as Reddit Toolbox, you can pull subreddit data directly and bypass the public API, ensuring uninterrupted access to the information you need.
+
+Founders, growth operators, creators, and researchers who depend on Reddit for insights should review their current workflows in light of the October 2026 cutoff and implement local data fetching mechanisms as soon as possible. This proactive approach will help you maintain your competitive advantage and prevent any loss of critical market data.
+
+A test run with the free tier of Reddit Toolbox can help determine if it meets your requirements before the March 2027 deadline arrives. By taking these steps now, you can ensure your data pipelines remain robust and your insights stay sharp. The compiled timeline and practical alternatives discussed here equip you with the knowledge to monitor Reddit API shifts effectively and secure your operations through the transition period.
