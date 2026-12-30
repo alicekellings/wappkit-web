@@ -364,6 +364,13 @@
       "type": "troubleshooting",
       "template": "diagnostic_tree",
       "date": "2026-12-29"
+    },
+    {
+      "slug": "ebay-image-backgrounds-white-vs-grey-for-compliance",
+      "title": "eBay Image Backgrounds: White vs. Grey for Compliance",
+      "type": "case_study",
+      "template": "measurement_report",
+      "date": "2026-12-30"
     }
   ],
   "attempts": [

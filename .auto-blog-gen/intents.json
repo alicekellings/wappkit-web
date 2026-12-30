@@ -1845,7 +1845,16 @@
       "type": "troubleshooting",
       "date": "2026-12-29",
       "status": "published"
+    },
+    {
+      "id": "I-0206",
+      "intent": "background compliance ebay grey image white",
+      "title": "eBay Image Backgrounds: White vs. Grey for Compliance",
+      "slug": "ebay-image-backgrounds-white-vs-grey-for-compliance",
+      "type": "case_study",
+      "date": "2026-12-30",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
 }

@@ -258,7 +258,8 @@
     "reddit_toolbox:forged:flair css: 3 selector pitfalls in old reddit",
     "ecom_image:topic:etsy image 1mb upload advisory",
     "reddit_toolbox:trend:monitor reddit api changes with 120-day google deal context",
-    "ecom_image:topic:batch resize product photos for several marketplaces"
+    "ecom_image:topic:batch resize product photos for several marketplaces",
+    "ecom_image:topic:ebay image background white versus grey"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -525,7 +526,8 @@
     "fixing-3-css-selector-pitfalls-in-old-reddit-flair",
     "squeeze-etsy-photos-under-1mb-without-quality-loss",
     "track-reddit-api-shifts-under-the-120-day-google-deal",
-    "efficient-5-step-batch-resize-for-amazon-etsy-shopify-tiktok"
+    "efficient-5-step-batch-resize-for-amazon-etsy-shopify-tiktok",
+    "ebay-image-backgrounds-white-vs-grey-for-compliance"
   ],
   "events": [
     {
@@ -2924,6 +2926,22 @@
       "source_type": "topic",
       "slug": "efficient-5-step-batch-resize-for-amazon-etsy-shopify-tiktok",
       "title": "Efficient 5‑Step Batch Resize for Amazon, Etsy, Shopify & TikTok"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "white background checker",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'white background checker' overlaps existing posts: 2200px Square: Walmart Image Workflow (0.67); Fixing Amazon's 2000px Main Image Requirement (0.67); PNG vs JPEG: 3 Marketplace Photo Rules (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "ebay image background white versus grey",
+      "source_type": "topic",
+      "slug": "ebay-image-backgrounds-white-vs-grey-for-compliance",
+      "title": "eBay Image Backgrounds: White vs. Grey for Compliance"
     }
   ],
   "skipped_topics": [
@@ -2987,6 +3005,7 @@
     "ecom_image:keyword:product image checker",
     "ecom_image:topic:how to prepare one product photo set for several marketplaces",
     "ecom_image:topic:product photo drop shadow versus pure white background",
-    "reddit_toolbox:forged:filter 500 comments by upvote ratio"
+    "reddit_toolbox:forged:filter 500 comments by upvote ratio",
+    "ecom_image:keyword:white background checker"
   ]
 }
