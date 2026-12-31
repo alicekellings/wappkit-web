@@ -260,7 +260,8 @@
     "reddit_toolbox:trend:monitor reddit api changes with 120-day google deal context",
     "ecom_image:topic:batch resize product photos for several marketplaces",
     "ecom_image:topic:ebay image background white versus grey",
-    "reddit_toolbox:trend:track r/all visibility shifts in chrome extensions"
+    "reddit_toolbox:trend:track r/all visibility shifts in chrome extensions",
+    "ecom_image:topic:etsy listing image formats jpg gif png svg heic"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -529,7 +530,8 @@
     "track-reddit-api-shifts-under-the-120-day-google-deal",
     "efficient-5-step-batch-resize-for-amazon-etsy-shopify-tiktok",
     "ebay-image-backgrounds-white-vs-grey-for-compliance",
-    "track-r-all-visibility-shifts-with-chrome-extensions"
+    "track-r-all-visibility-shifts-with-chrome-extensions",
+    "etsy-listing-image-formats-jpg-png-svg-heic-gif"
   ],
   "events": [
     {
@@ -2951,6 +2953,31 @@
       "source_type": "trend",
       "slug": "track-r-all-visibility-shifts-with-chrome-extensions",
       "title": "Track r/all Visibility Shifts with Chrome Extensions"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "tiktok shop nine square images per listing",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'tiktok shop nine square images per listing' overlaps existing posts: Crop 1000px Product Images to Square with CSS object-fit (0.57); TikTok Shop 600px Image Minimum: Why It Fails (0.43); Audit 500 Listing Images for Rejection Risks Using Python (0.29)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "check product photo file size before uploading to a marketplace",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'check product photo file size before uploading to a marketplace' overlaps existing posts: 2048px Rule: Keep Product Photos Under 10MB (0.62); eBay 1600x1600 Image Specs for Cassini Ranking (0.62); 800px Square Minimums: Why Temu Product Images Fail (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "etsy listing image formats jpg gif png svg heic",
+      "source_type": "topic",
+      "slug": "etsy-listing-image-formats-jpg-png-svg-heic-gif",
+      "title": "Etsy Listing Image Formats: JPG, PNG, SVG, HEIC, GIF"
     }
   ],
   "skipped_topics": [
@@ -3015,6 +3042,8 @@
     "ecom_image:topic:how to prepare one product photo set for several marketplaces",
     "ecom_image:topic:product photo drop shadow versus pure white background",
     "reddit_toolbox:forged:filter 500 comments by upvote ratio",
-    "ecom_image:keyword:white background checker"
+    "ecom_image:keyword:white background checker",
+    "ecom_image:topic:tiktok shop nine square images per listing",
+    "ecom_image:topic:check product photo file size before uploading to a marketplace"
   ]
 }

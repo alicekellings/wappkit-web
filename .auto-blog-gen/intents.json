@@ -1863,6 +1863,15 @@
       "type": "case_study",
       "date": "2026-12-31",
       "status": "published"
+    },
+    {
+      "id": "I-0208",
+      "intent": "etsy format gif heic image jpg list png svg",
+      "title": "Etsy Listing Image Formats: JPG, PNG, SVG, HEIC, GIF",
+      "slug": "etsy-listing-image-formats-jpg-png-svg-heic-gif",
+      "type": "glossary",
+      "date": "2026-12-31",
+      "status": "published"
     }
   ],
   "updated": "2026-12-31"
