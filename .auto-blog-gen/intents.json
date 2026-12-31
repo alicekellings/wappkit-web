@@ -1854,7 +1854,16 @@
       "type": "case_study",
       "date": "2026-12-30",
       "status": "published"
+    },
+    {
+      "id": "I-0207",
+      "intent": "all chrome extension shift track visibility",
+      "title": "Track r/all Visibility Shifts with Chrome Extensions",
+      "slug": "track-r-all-visibility-shifts-with-chrome-extensions",
+      "type": "case_study",
+      "date": "2026-12-31",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
 }

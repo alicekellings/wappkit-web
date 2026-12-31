@@ -371,6 +371,13 @@
       "type": "case_study",
       "template": "measurement_report",
       "date": "2026-12-30"
+    },
+    {
+      "slug": "track-r-all-visibility-shifts-with-chrome-extensions",
+      "title": "Track r/all Visibility Shifts with Chrome Extensions",
+      "type": "case_study",
+      "template": "measurement_report",
+      "date": "2026-12-31"
     }
   ],
   "attempts": [

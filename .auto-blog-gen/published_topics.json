@@ -259,7 +259,8 @@
     "ecom_image:topic:etsy image 1mb upload advisory",
     "reddit_toolbox:trend:monitor reddit api changes with 120-day google deal context",
     "ecom_image:topic:batch resize product photos for several marketplaces",
-    "ecom_image:topic:ebay image background white versus grey"
+    "ecom_image:topic:ebay image background white versus grey",
+    "reddit_toolbox:trend:track r/all visibility shifts in chrome extensions"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -527,7 +528,8 @@
     "squeeze-etsy-photos-under-1mb-without-quality-loss",
     "track-reddit-api-shifts-under-the-120-day-google-deal",
     "efficient-5-step-batch-resize-for-amazon-etsy-shopify-tiktok",
-    "ebay-image-backgrounds-white-vs-grey-for-compliance"
+    "ebay-image-backgrounds-white-vs-grey-for-compliance",
+    "track-r-all-visibility-shifts-with-chrome-extensions"
   ],
   "events": [
     {
@@ -2942,6 +2944,13 @@
       "source_type": "topic",
       "slug": "ebay-image-backgrounds-white-vs-grey-for-compliance",
       "title": "eBay Image Backgrounds: White vs. Grey for Compliance"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "Track r/all visibility shifts in Chrome extensions",
+      "source_type": "trend",
+      "slug": "track-r-all-visibility-shifts-with-chrome-extensions",
+      "title": "Track r/all Visibility Shifts with Chrome Extensions"
     }
   ],
   "skipped_topics": [
