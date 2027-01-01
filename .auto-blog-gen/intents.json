@@ -1881,6 +1881,15 @@
       "type": "teardown",
       "date": "2027-01-01",
       "status": "published"
+    },
+    {
+      "id": "I-0210",
+      "intent": "boost ctr ebay limit list master photo",
+      "title": "Boosting eBay CTR by Mastering the 24-Photo Listing Limit",
+      "slug": "boosting-ebay-ctr-by-mastering-the-24-photo-listing-limit",
+      "type": "opinion",
+      "date": "2027-01-01",
+      "status": "published"
     }
   ],
   "updated": "2027-01-01"

@@ -262,7 +262,8 @@
     "ecom_image:topic:ebay image background white versus grey",
     "reddit_toolbox:trend:track r/all visibility shifts in chrome extensions",
     "ecom_image:topic:etsy listing image formats jpg gif png svg heic",
-    "reddit_toolbox:trend:reddit forced login changes ad performance and csv export pipelines"
+    "reddit_toolbox:trend:reddit forced login changes ad performance and csv export pipelines",
+    "ecom_image:topic:ebay 24 photos per listing cap"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -533,7 +534,8 @@
     "ebay-image-backgrounds-white-vs-grey-for-compliance",
     "track-r-all-visibility-shifts-with-chrome-extensions",
     "etsy-listing-image-formats-jpg-png-svg-heic-gif",
-    "navigating-reddit-forced-login-accurate-ad-tracking-csv-export"
+    "navigating-reddit-forced-login-accurate-ad-tracking-csv-export",
+    "boosting-ebay-ctr-by-mastering-the-24-photo-listing-limit"
   ],
   "events": [
     {
@@ -2987,6 +2989,40 @@
       "source_type": "trend",
       "slug": "navigating-reddit-forced-login-accurate-ad-tracking-csv-export",
       "title": "Navigating Reddit Forced Login: Accurate Ad Tracking & CSV Export"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "etsy image requirements",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'etsy image requirements' overlaps existing posts: 2200px Square: Walmart Image Workflow (0.67); Crop 1000px Product Images to Square with CSS object-fit (0.67); eBay 1600x1600 Image Specs for Cassini Ranking (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "etsy listing image size",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'etsy listing image size' overlaps existing posts: eBay 1600x1600 Image Specs for Cassini Ranking (0.75); 500px eBay Photo Rule: Fix Size and Boost Visibility (0.50); Audit 500 Listing Images for Rejection Risks Using Python (0.50)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "walmart image bmp format support",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'walmart image bmp format support' overlaps existing posts: Compress 2200px Walmart Images Under 5MB (0.60); 2200px Square: Walmart Image Workflow (0.40); 800px Square Minimums: Why Temu Product Images Fail (0.40)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "ebay 24 photos per listing cap",
+      "source_type": "topic",
+      "slug": "boosting-ebay-ctr-by-mastering-the-24-photo-listing-limit",
+      "title": "Boosting eBay CTR by Mastering the 24-Photo Listing Limit"
     }
   ],
   "skipped_topics": [
@@ -3053,6 +3089,9 @@
     "reddit_toolbox:forged:filter 500 comments by upvote ratio",
     "ecom_image:keyword:white background checker",
     "ecom_image:topic:tiktok shop nine square images per listing",
-    "ecom_image:topic:check product photo file size before uploading to a marketplace"
+    "ecom_image:topic:check product photo file size before uploading to a marketplace",
+    "ecom_image:keyword:etsy image requirements",
+    "ecom_image:keyword:etsy listing image size",
+    "ecom_image:topic:walmart image bmp format support"
   ]
 }
