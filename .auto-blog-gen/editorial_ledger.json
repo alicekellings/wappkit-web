@@ -385,6 +385,13 @@
       "type": "glossary",
       "template": "decision_matrix",
       "date": "2026-12-31"
+    },
+    {
+      "slug": "navigating-reddit-forced-login-accurate-ad-tracking-csv-export",
+      "title": "Navigating Reddit Forced Login: Accurate Ad Tracking & CSV Export",
+      "type": "teardown",
+      "template": "diagnostic_tree",
+      "date": "2027-01-01"
     }
   ],
   "attempts": [

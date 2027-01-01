@@ -261,7 +261,8 @@
     "ecom_image:topic:batch resize product photos for several marketplaces",
     "ecom_image:topic:ebay image background white versus grey",
     "reddit_toolbox:trend:track r/all visibility shifts in chrome extensions",
-    "ecom_image:topic:etsy listing image formats jpg gif png svg heic"
+    "ecom_image:topic:etsy listing image formats jpg gif png svg heic",
+    "reddit_toolbox:trend:reddit forced login changes ad performance and csv export pipelines"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -531,7 +532,8 @@
     "efficient-5-step-batch-resize-for-amazon-etsy-shopify-tiktok",
     "ebay-image-backgrounds-white-vs-grey-for-compliance",
     "track-r-all-visibility-shifts-with-chrome-extensions",
-    "etsy-listing-image-formats-jpg-png-svg-heic-gif"
+    "etsy-listing-image-formats-jpg-png-svg-heic-gif",
+    "navigating-reddit-forced-login-accurate-ad-tracking-csv-export"
   ],
   "events": [
     {
@@ -2978,6 +2980,13 @@
       "source_type": "topic",
       "slug": "etsy-listing-image-formats-jpg-png-svg-heic-gif",
       "title": "Etsy Listing Image Formats: JPG, PNG, SVG, HEIC, GIF"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "Reddit forced login changes ad performance and CSV export pipelines",
+      "source_type": "trend",
+      "slug": "navigating-reddit-forced-login-accurate-ad-tracking-csv-export",
+      "title": "Navigating Reddit Forced Login: Accurate Ad Tracking & CSV Export"
     }
   ],
   "skipped_topics": [

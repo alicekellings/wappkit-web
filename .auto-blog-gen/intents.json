@@ -1872,7 +1872,16 @@
       "type": "glossary",
       "date": "2026-12-31",
       "status": "published"
+    },
+    {
+      "id": "I-0209",
+      "intent": "accurate csv export forc login navigat reddit track",
+      "title": "Navigating Reddit Forced Login: Accurate Ad Tracking & CSV Export",
+      "slug": "navigating-reddit-forced-login-accurate-ad-tracking-csv-export",
+      "type": "teardown",
+      "date": "2027-01-01",
+      "status": "published"
     }
   ],
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }
