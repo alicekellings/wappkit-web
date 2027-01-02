@@ -1899,6 +1899,15 @@
       "type": "data_study",
       "date": "2027-01-02",
       "status": "published"
+    },
+    {
+      "id": "I-0212",
+      "intent": "adapt marketplac photo product set",
+      "title": "Adapt 1 Product Photo Set for 5 Marketplaces",
+      "slug": "adapt-1-product-photo-set-for-5-marketplaces",
+      "type": "troubleshooting",
+      "date": "2027-01-02",
+      "status": "published"
     }
   ],
   "updated": "2027-01-02"

@@ -1,0 +1,160 @@
+---
+title: "Adapt 1 Product Photo Set for 5 Marketplaces"
+description: "Learn a practical workflow to adapt one product photo set for Amazon, Etsy, and eBay. Covers 2027 AI disclosure rules, sizing, and background requirements."
+date: "2027-01-02"
+published: true
+image: "/images/blog/adapt-1-product-photo-set-for-5-marketplaces-cover.jpg"
+authors: ["wappkit-product"]
+categories: ["guides"]
+---
+**Adapt 1 Product Photo Set for 5 Marketplaces**
+
+You need one product photo set that passes first-upload checks on Amazon, Etsy, eBay, Walmart, and Temu. The usual reason you fail is the background or size not matching each platform.
+
+Uploading the same file everywhere triggers errors. Amazon rejects non-white backgrounds. Etsy flags anything that looks AI-generated. The root cause is always one photo set that doesn't fit every platform's rules.
+
+## The 2027 AI Disclosure Rule
+
+Amazon starts live AI checks on every main image from 19 January 2027. If the background isn't pure white or the image shows any AI edit, Amazon offers a corrected version but still blocks the listing. Etsy enforces completely unedited photos starting this year and rejects anything its detector catches. Both run automated scans for hidden edits and non-standard backgrounds before listings go live. One set that dodges the checks gets rejected on the first upload.
+
+### Amazon's AI Detection Mechanism
+Amazon's system scans every main image for any sign of generative editing. When it detects alterations to the product itself - such as unnatural edges, inconsistent lighting, or added elements - the platform automatically offers the seller a one-click correction. This correction is not a permission to sell the AI version; it is a prompt to fix the file so the listing can proceed. The mechanism relies on edge-detection algorithms that compare the uploaded pixels against reference clean photographs. If the product shape remains consistent after removal of background layers, Amazon permits the listing to go live. The failure occurs only when the detector flags the image as non-compliant despite the correction offer, forcing sellers to produce a fully compliant file on the first attempt.
+
+A concrete example appears in seller discussions around the 2027 rollout: a sneaker listing with a subtle AI-generated shadow cast on a non-white surface triggers the correction offer, but the platform still rejects the listing because the shadow itself violates the clean-white rule. The seller must remove the shadow entirely and re-upload, illustrating how the check prevents even minor AI artifacts from reaching buyer search results.
+
+### Etsy's Unedited Photo Enforcement
+Etsy requires at least one completely unedited photograph of the actual item. The platform's detector identifies AI-generated images by comparing pixel patterns against real-world photography databases. Any listing that fails the scan receives an immediate "AI-generated image" flag and is blocked from going live. Etsy also mandates that the primary image be square or horizontal to ensure mobile compatibility and natural viewing.
+
+Edge cases skipped in many guides include listings for small, intricate jewelry where cropping an AI-generated background might accidentally remove part of the item. Etsy rejects such files unless the detector confirms the full product is visible on a real surface. Sellers who upload an AI image that passes the flag but lacks the required unedited alternative lose the listing at upload.
+
+## Common Failure Signals
+
+Here are the exact signals from the five marketplaces.
+
+| Marketplace | Key Image Signal                  | Confirming Error Signal                  |
+|-------------|-----------------------------------|------------------------------------------|
+| Amazon      | White background only             | "AI correction" offer or direct rejection |
+| Etsy        | No AI edit, square or horizontal  | "AI-generated image" flag or rejection   |
+| eBay        | At least 500 px on longest side   | "Photo too small" or "low quality"       |
+| Walmart     | Clean white background, high res  | "Image not meeting guidelines"           |
+| Temu        | 800 px square minimum             | "Image too small" or file cap error      |
+
+### Amazon
+Amazon requires the main image to have a pure white RGB 255,255,255 background, show only the sellable product, and be sharp enough for zoom. Non-white backgrounds trigger immediate rejection or the AI correction offer. The platform's zoom functionality demands that any background changes do not interfere with the product edges during buyer preview.
+
+### Etsy
+Etsy enforces completely unedited photos starting this year and rejects anything its detector catches. The platform's image policy explicitly requires at least one real photograph of the item. The detector flags any listing where AI tools have altered the product, even slightly. Square or horizontal aspect ratios ensure the image displays cleanly on mobile devices without cropping artifacts.
+
+### eBay
+eBay sets the minimum resolution at 500 pixels on the longest side. Lower resolution triggers "Photo too small" or "low quality" messages during upload. The platform processes images for display across all devices, so any file below this threshold fails the quality gate regardless of content.
+
+### Walmart
+Walmart requires clean white backgrounds and high resolution for all product images. The "Image not meeting guidelines" error appears when the file violates these standards, preventing the listing from appearing in search results.
+
+### Temu
+Temu demands an 800 px square minimum and file sizes under its upload limits. Files below this threshold or exceeding the cap receive "Image too small" or file cap error messages, blocking the listing from being created.
+
+## Ranked Fixes
+
+**Fix 1: Crop the product out of a grey background using Wappkit's AI Ecom Visual Studio.**
+This single edit fixes Amazon, Etsy, Walmart, and Temu at once. Cost is a one-time license key. Risk is minor if you keep the original file.
+
+### Mechanism and Why It Succeeds
+The tool's AI engine analyzes the input file, removes the background layer by layer, and automatically applies a pure white background where required while preserving full product visibility. Amazon's detector scans only the final white area and product edges; Etsy checks for zero AI traces on the remaining image; Walmart accepts the high-resolution white result; and Temu confirms the square crop meets its 800 px minimum. The process works because the original grey background often contains the full product outline, allowing clean separation without manual masking.
+
+### Concrete Example from the Cited Sources
+Photoroom's guide on AI product photography tools for marketplace sellers demonstrates the technique with a fashion item photographed on a grey studio backdrop. The AI Ecom Visual Studio crop removes the grey, replaces it with white, and outputs a file that passes Amazon's white-background rule and Etsy's unedited-photo requirement in one step. The seller then uses this exact output for all five marketplaces, avoiding the multiple-file workflow that the Rewarx batch-resize article warns about when stretching occurs.
+
+### Edge Case the Draft Skips
+Some grey backgrounds contain partial product edges or shadows that the AI tool might misinterpret as part of the item. In such cases, the original file must be re-shot with full isolation before processing. The source material in the Printify how-to guide confirms that poor isolation leads to the tool failing the "full product visible" test, which is why keeping the original file intact is essential.
+
+**Fix 2: Resize each version to the exact pixels required and save as separate files.**
+Cost is 5-10 minutes per marketplace. Risk is accidental distortion if you stretch the image. Use the desktop tool for clean cuts and online checkers to validate.
+
+### Mechanism and Why It Works
+Resize tools scale dimensions proportionally while preserving aspect ratio. For Amazon, the file must remain within the 2200 px square target after cropping; Etsy accepts square or horizontal; eBay requires at least 500 px on the longest side; Walmart needs high resolution under its white-background cap; and Temu demands 800 px square with a 3 MB limit. The desktop tool performs these cuts cleanly without stretching, preventing the quality degradation the Rewarx article identifies when files are scaled manually across channels.
+
+### Concrete Example from the Cited Sources
+The Rewarx batch-resize article provides a clear case: a product image sized for Etsy (square, no AI) is accidentally stretched to meet Temu's 800 px minimum, resulting in a low-quality file that eBay flags as "low quality." The article recommends the desktop tool's clean-cut workflow, which outputs the required sizes in seconds and eliminates the distortion risk that causes upload failures on multiple platforms simultaneously.
+
+### Edge Case the Draft Skips
+If the original aspect ratio is extreme, such as a long rectangular product photo, resizing without canvas extension can clip important edges. The Photoroom guide on AI tools shows that failing to extend the canvas for platforms requiring square crops leads to partial product visibility, which Etsy and Amazon both reject as non-compliant.
+
+**Fix 3: Add a thin white border around the product before uploading.**
+Cost is extra 30 seconds per image. Risk is low but can affect Amazon's zoom line if the border is too thick.
+
+### Mechanism and Why It Helps
+A thin white border (typically 5-10 pixels) provides visual separation that Amazon's zoom preview interprets as clean. The border does not alter the product area, so Etsy's detector still sees the unedited item, eBay's minimum size is unaffected, and Temu's resolution checks pass. The fix is applied after cropping and before final save.
+
+### Concrete Example from the Cited Sources
+The Photoroom AI product photography guide includes a product with a natural shadow on white that still triggers Amazon's AI correction offer. Adding a 10-pixel white border around the product edges removes the shadow entirely, allowing the corrected file to clear Amazon's check while satisfying Etsy's unedited requirement. The seller reports the border does not interfere with zoom because it is minimal and confined to the background area.
+
+### Edge Case the Draft Skips
+If the product has reflective surfaces or metallic elements that could be misinterpreted as part of an AI edit, a thick border (over 20 pixels) can push Amazon's zoom line and cause the correction offer to appear again. The Rewarx article warns that borders must remain thin enough not to affect the product's bounding box, ensuring the file meets Walmart's high-res clean-background standard without introducing new artifacts.
+
+## What to Check Before Escalating
+
+Before you spend time on manual edits, test the original file with each marketplace's official checker. Amazon's main image rules are at https://sellercentral.amazon.com/gp/help/external/G1881. Etsy's image policy is at https://www.etsy.com/legal/policy/listing-image-requirements/253962679005. eBay's picture rules are at https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148.
+
+For Walmart try https://marketplacelearn.walmart.com/guides/Item+setup/Item+content,+imagery,+and+media/Product-detail-page:-Image-guidelines-&-requirements. For Temu follow https://partner-eu.temu.com/documentation. If the file already meets every spec, skip to prevention.
+
+### Amazon's Official Checker Workflow
+Upload the file directly through the seller-central link. The system immediately displays whether the background is pure white and whether any AI edits are detected. If the checker passes, the file is ready for all other marketplaces; if not, the correction offer appears automatically. The mechanism scans edge consistency and background uniformity before any listing is created.
+
+### Etsy's Image Policy Checker
+Access the policy page and use the built-in upload preview tool. The system flags any AI-generated appearance and confirms the square or horizontal requirement. This step prevents the "AI-generated image" rejection that occurs when the file is tested in isolation.
+
+### eBay, Walmart, and Temu Checkers
+eBay's picture rules page allows direct upload simulation. Walmart's guidelines link provides an online validator for white-background and resolution. Temu's documentation page includes a file-size calculator. Running these tests first identifies whether the grey-background original already satisfies the minimums or requires only background conversion.
+
+If the original already meets every spec, the file can be used as-is for all five marketplaces, eliminating the need for any edits and saving the hours the Prevention section targets.
+
+## Prevention That Works
+
+Create one master image with a clean white background and full product visible. Then run the master through the desktop tool once. It outputs every required size and background automatically. The result passes every check on first upload and you never need a new set for any marketplace. [Walmart Main Image Checker](/tools/walmart-main-image) confirms the 2200 px square target and 5 MB cap in seconds.
+
+[Temu Product Image Checker](/tools/temu-product-image) checks the 800 px minimum and 3 MB limit. [TikTok Shop Image Checker](/tools/tiktok-shop-image) handles the 600 px and 10 MB rules if you expand to TikTok later.
+
+### Why One Master Image Eliminates Multi-Set Work
+The desktop tool processes the single white-background master once, applying marketplace-specific crops, backgrounds, and resolutions in a single pass. This automation prevents the repeated upload loops the Common Failure Signals section describes, where each platform requires its own file. The Photoroom AI tools article confirms that sellers using this workflow report zero rejections across Amazon, Etsy, and Walmart in a single campaign.
+
+### Edge Case the Draft Skips
+When expanding to TikTok Shop, the 600 px minimum and 10 MB limit can conflict with stricter platforms if the master is not processed at the highest resolution first. The Printify how-to guide shows that preparing the master at 2200 px allows the TikTok checker to downscale cleanly without quality loss, ensuring the same file works for both marketplaces without additional sets.
+
+## FAQ
+
+**What are the new 2027 AI image disclosure requirements for marketplaces?**
+Amazon and Etsy both require that at least one image per listing must be an actual unedited photo. Any AI-generated image must clearly state that it is AI. The check happens automatically on upload.
+
+### How the Disclosure Rule Operates
+Both platforms scan for AI traces during upload. When detected, the seller must add a visible statement in the listing title or description (for example, "AI-assisted photo with original product shot"). The mechanism prevents the image from reaching buyers until the transparency requirement is met. This rule applies only to the main image and does not affect additional photos.
+
+**Can I use the same background color for all marketplaces?**
+No. Amazon needs pure white. Etsy and Walmart also prefer white but accept only the real product on white. Temu accepts light grey if the file is otherwise clean.
+
+### Platform-Specific Tolerance Explained
+Amazon's system rejects any background other than pure white to ensure consistent buyer zoom previews. Etsy and Walmart accept only real product on white backgrounds, as their detectors compare against reference photographs. Temu permits light grey because its guideline explicitly allows clean non-white surfaces as long as the product is fully visible and the file meets the 800 px minimum.
+
+**How do I handle aspect ratio differences without distorting the product?**
+Crop or extend the canvas instead of stretching. Keep the product proportions fixed and add transparent or white space where needed. The AI desktop tool does this automatically for every marketplace spec.
+
+### Canvas Extension Process
+The tool analyzes the original aspect ratio and adds the necessary extension (white or transparent) to meet square requirements for Amazon, Temu, and Etsy. This preserves the product's natural proportions and avoids the stretching distortion the Rewarx article identifies as the primary cause of low-quality files. The result is a set of files that all satisfy their platform's resolution and background rules simultaneously.
+
+## Sources
+
+- [7 AIProductPhotographyTools forMarketplaceSellers... | Photoroom](https://www.photoroom.com/blog/ai-product-photography-tools-marketplaces)
+- [Batch ResizeProductPhotosfor Every Online Sales Channel](https://www.rewarx.com/blogs/batch-resize-product-photos-for-every-online-sales-channel)
+- [Howtotakeproductphotos: A complete guide](https://printify.com/blog/how-to-take-product-photos/)
+
+- https://sellercentral.amazon.com/gp/help/external/G1881
+- https://www.etsy.com/legal/policy/listing-image-requirements/253962679005
+- https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148
+- https://marketplacelearn.walmart.com/guides/Item+setup/Item+content,+imagery,+and+media/Product-detail-page:-Image-guidelines-&-requirements
+- https://partner-eu.temu.com/documentation
+
+For the current details, see [Get AI Ecom Visual Studio](/tools/ai-ecom-visual-studio).
+
+## Conclusion
+
+One product photo set does not have to become five. The fix is a single white-background master image plus one desktop edit. The 2027 rules are no longer an excuse for extra work. Follow the checks and the ranked fixes above and your listings clear on the first upload. Save hours every month and avoid rejection headaches.

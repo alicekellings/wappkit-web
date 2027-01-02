@@ -264,7 +264,8 @@
     "ecom_image:topic:etsy listing image formats jpg gif png svg heic",
     "reddit_toolbox:trend:reddit forced login changes ad performance and csv export pipelines",
     "ecom_image:topic:ebay 24 photos per listing cap",
-    "reddit_toolbox:topic:reddit permalink structure for power users"
+    "reddit_toolbox:topic:reddit permalink structure for power users",
+    "ecom_image:topic:how to prepare one product photo set for several marketplaces"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -537,7 +538,8 @@
     "etsy-listing-image-formats-jpg-png-svg-heic-gif",
     "navigating-reddit-forced-login-accurate-ad-tracking-csv-export",
     "boosting-ebay-ctr-by-mastering-the-24-photo-listing-limit",
-    "reddit-permalink-structure-5-steps-for-power-users"
+    "reddit-permalink-structure-5-steps-for-power-users",
+    "adapt-1-product-photo-set-for-5-marketplaces"
   ],
   "events": [
     {
@@ -3032,6 +3034,49 @@
       "source_type": "topic",
       "slug": "reddit-permalink-structure-5-steps-for-power-users",
       "title": "Reddit Permalink Structure: 5 Steps for Power Users"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "convert a product photo to webp or jpeg for marketplace upload",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'convert a product photo to webp or jpeg for marketplace upload' overlaps existing posts: Efficient 5‑Step Batch Resize for Amazon, Etsy, Shopify & TikTok (0.57); Fix Blurry JPEGs on Etsy: 3 Upload Settings (0.43); How to Calculate 85% Frame Fill for Ecommerce Product Images (0.43)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "grey cast in product photo background fix",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Intent already covered (0.50 >= 0.50, shared=3): 'Walmart Product Photos: 100% White Backgrounds in Photoshop' [walmart-product-photos-100-white-backgrounds-in-photoshop]. Candidate: 'grey cast in product photo background fix'"
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "shopify product image 2048px recommended width",
+      "source_type": "topic",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'shopify product image 2048px recommended width' overlaps existing posts: Shopify Product Image Size: Why 5000px Is Rarely the Right Choice (0.67); JPEG vs WebP: Shopify Image Speed Tradeoffs (0.50); 10000px Amazon Image Compression Workflow (0.33)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "product image resizer",
+      "source_type": "keyword",
+      "slug": "",
+      "title": "",
+      "status": "skipped",
+      "reason": "Duplicate topic risk: 'product image resizer' overlaps existing posts: 10000px Amazon Image Compression Workflow (0.67); Compress 2200px Walmart Images Under 5MB (0.67); Crop 1000px Product Images to Square with CSS object-fit (0.67)."
+    },
+    {
+      "theme": "ecom_image",
+      "topic": "how to prepare one product photo set for several marketplaces",
+      "source_type": "topic",
+      "slug": "adapt-1-product-photo-set-for-5-marketplaces",
+      "title": "Adapt 1 Product Photo Set for 5 Marketplaces"
     }
   ],
   "skipped_topics": [

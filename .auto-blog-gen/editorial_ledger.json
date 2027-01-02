@@ -406,6 +406,13 @@
       "type": "data_study",
       "template": "measurement_report",
       "date": "2027-01-02"
+    },
+    {
+      "slug": "adapt-1-product-photo-set-for-5-marketplaces",
+      "title": "Adapt 1 Product Photo Set for 5 Marketplaces",
+      "type": "troubleshooting",
+      "template": "diagnostic_tree",
+      "date": "2027-01-02"
     }
   ],
   "attempts": [
