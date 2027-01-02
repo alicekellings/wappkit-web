@@ -263,7 +263,8 @@
     "reddit_toolbox:trend:track r/all visibility shifts in chrome extensions",
     "ecom_image:topic:etsy listing image formats jpg gif png svg heic",
     "reddit_toolbox:trend:reddit forced login changes ad performance and csv export pipelines",
-    "ecom_image:topic:ebay 24 photos per listing cap"
+    "ecom_image:topic:ebay 24 photos per listing cap",
+    "reddit_toolbox:topic:reddit permalink structure for power users"
   ],
   "published_slugs": [
     "how-to-use-reddit-toolbox-for-pain-point-research-and-saas-validation",
@@ -535,7 +536,8 @@
     "track-r-all-visibility-shifts-with-chrome-extensions",
     "etsy-listing-image-formats-jpg-png-svg-heic-gif",
     "navigating-reddit-forced-login-accurate-ad-tracking-csv-export",
-    "boosting-ebay-ctr-by-mastering-the-24-photo-listing-limit"
+    "boosting-ebay-ctr-by-mastering-the-24-photo-listing-limit",
+    "reddit-permalink-structure-5-steps-for-power-users"
   ],
   "events": [
     {
@@ -3023,6 +3025,13 @@
       "source_type": "topic",
       "slug": "boosting-ebay-ctr-by-mastering-the-24-photo-listing-limit",
       "title": "Boosting eBay CTR by Mastering the 24-Photo Listing Limit"
+    },
+    {
+      "theme": "reddit_toolbox",
+      "topic": "reddit permalink structure for power users",
+      "source_type": "topic",
+      "slug": "reddit-permalink-structure-5-steps-for-power-users",
+      "title": "Reddit Permalink Structure: 5 Steps for Power Users"
     }
   ],
   "skipped_topics": [

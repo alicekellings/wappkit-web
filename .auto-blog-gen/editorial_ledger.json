@@ -399,6 +399,13 @@
       "type": "opinion",
       "template": "narrative_argument",
       "date": "2027-01-01"
+    },
+    {
+      "slug": "reddit-permalink-structure-5-steps-for-power-users",
+      "title": "Reddit Permalink Structure: 5 Steps for Power Users",
+      "type": "data_study",
+      "template": "measurement_report",
+      "date": "2027-01-02"
     }
   ],
   "attempts": [

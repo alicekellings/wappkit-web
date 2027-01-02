@@ -1890,7 +1890,16 @@
       "type": "opinion",
       "date": "2027-01-01",
       "status": "published"
+    },
+    {
+      "id": "I-0211",
+      "intent": "permalink power reddit step structure user",
+      "title": "Reddit Permalink Structure: 5 Steps for Power Users",
+      "slug": "reddit-permalink-structure-5-steps-for-power-users",
+      "type": "data_study",
+      "date": "2027-01-02",
+      "status": "published"
     }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }
